@@ -158,11 +158,11 @@ export const CopyPage: FC<{ sourceCode: string }> = ({ sourceCode }) => {
           `max-md:hidden` (equal specificity) and the button would stay visible
           on mobile — showing beside the FAB. The remaining `x:` classes don't
           set `display`, so they're safe to keep from the original. */}
-      <div className="phinma-copy-page max-md:hidden inline-flex x:border x:rounded-md x:items-stretch nextra-border x:float-end x:overflow-hidden">
+      <div className="phinma-copy-page max-md:hidden inline-flex shrink-0 x:border x:rounded-md x:items-stretch nextra-border x:float-end x:overflow-hidden">
         <Button
           className={({ hover }) =>
             [
-              'x:ps-2 x:pe-1 x:flex x:gap-2 x:text-sm x:font-medium x:items-center',
+              'whitespace-nowrap shrink-0 x:ps-2 x:pe-1 x:flex x:gap-2 x:text-sm x:font-medium x:items-center',
               isCopied && 'x:opacity-70',
               hover &&
                 'x:bg-gray-200 x:text-gray-900 x:dark:bg-primary-100/5 x:dark:text-gray-50'
