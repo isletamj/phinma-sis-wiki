@@ -97,13 +97,34 @@ and creates each question.
 | **Ans. Option Type** | Yes | **Objective** for MCQ-style answers, **Descriptive** for free text |
 | **Feedback Question** | Yes | The question text as students will see it — maximum 500 characters |
 | **Sequence No.** | Yes | Controls the order questions appear in on the form |
+| **Is this an NPS question?** | — | Shown only when the Type's Feedback Mode is **Course Teacher Feedback**. Turns the question into an NPS item — see **NPS questions** below |
 | **Check for Mandatory** | — | Checked by default. Makes the question required before a student can submit |
-| **Is Consider for Calculation?** | — | Checked by default. See the warning below |
 | **Active Status** | — | Checked by default. Unchecking takes the question out of circulation without deleting it |
 
 When **Ans. Option Type** is set to **Objective**, an **Answer Options** table
 appears where the admin defines each choice label and its internal value (for
 example `Excellent : 5`, `Good : 4`).
+
+**NPS questions.** Ticking **Is this an NPS question?** opens a **Bucket Configuration** grid under
+the question, with **Bucket Name**, **Min Value**, **Max Value** and **Weight**
+columns. Rows can be added and removed freely. On a fresh 0–10 scale the grid
+starts with the classic NPS buckets:
+
+| Bucket | Range | Weight |
+| --- | --- | --- |
+| **Detractor** | 0–6 | −1 |
+| **Passive** | 7–8 | 0 |
+| **Promoter** | 9–10 | +1 |
+
+The buckets divide whatever scale is set on the question's own Answer Options, so
+the scale and its labels are not fixed to 0–10. On an NPS question, **Value** is
+mandatory on every Answer Option row.
+
+The NPS score for each question is the sum of each bucket's weight multiplied by
+the percentage of respondents in that bucket. Weights and ranges are read live
+from the grid, so changing a bucket changes the score with no other setup. NPS
+questions are always left out of the **Top-box %** and **Final Rating**
+calculations and get their own section on the Course Teacher Feedback dashboard.
 
 The **Feedback Question List** below the form shows Feedback Type, Feedback
 Question, Ans. Option Type, Seq. No., Mandatory and Active Status for every saved
@@ -134,13 +155,6 @@ question records.
   the question here first.
 </Callout>
 
-<Callout type="warning">
-  **"Is Consider for Calculation?" has no effect today.** The checkbox is present
-  and saves, but nothing reads it yet — the scoring logic behind it has not been
-  built for PHINMA. It arrives checked by default; leave it there, since the
-  outcome is the same either way.
-</Callout>
-
 #### School Admin maps questions to Type + Semester
 
 On **FeedBack Question Mapping**, the admin picks a **Feedback Type**, picks the
@@ -167,13 +181,15 @@ presents when it goes live for that Type + Semester combination.
 #### School Admin schedules a Feedback Activity
 
 On **Feedback Activity**, the admin selects the **Feedback Type** and **Session**,
-picks a **College**, chooses the target population from the **Course** and
-**Semester** listboxes, and sets the **Start Date / End Date / Start Time / End
-Time** window. Dates are entered as **DD/MM/YYYY**; both dates are required, and
-the time fields default to 12:00 AM.
+picks a **Campus** and then a **College**, chooses the target population from the
+**Course** and **Semester** listboxes, and sets the **Start Date / End Date / Start
+Time / End Time** window. Dates are entered as **DD/MM/YYYY**; both dates are
+required, and the time fields default to 12:00 AM.
 
-The two listboxes are gated by the selections above them:
+The selections are gated top to bottom:
 
+- **Campus** is required, and the **College** list only shows colleges under the
+  selected campus.
 - **Course** shows *"Select College first"* until a College is chosen, then lists
   that college's courses.
 - **Semester** shows *"Select Feedback Type"* until a Type is chosen, then lists
@@ -183,6 +199,11 @@ The **Activity Status** toggle controls whether the survey is live. When set to
 **Started**, students in the mapped college, courses and semesters see the form
 between the start and end times. When set to **Stopped**, the form is blocked even
 inside the date window.
+
+The **SIS Notification** and **Email Notification** checkboxes choose how students
+are told the survey is open. The notice goes out on the activity's **Start Date**,
+not on the day the activity is saved, and includes the start and end dates. Tick
+either, both, or neither.
 
 After submission, the activity appears in the **Feedback Activity List** below the
 form, showing Feedback Type, College, Session, the date and time window, and
@@ -214,6 +235,11 @@ Courses, Session and Semester on the right — which should be checked against t
 student who made the request. The admin then picks the **Session** and **Feedback
 Type** from the dropdowns below, completes each question, and clicks **Submit
 Feedback**.
+
+A bar at the top of the form shows when the survey closes — for example *"Form is
+now open - closes Oct. 20, 2026"* — taken from the activity's End Date and Time. On
+a **Course Teacher Feedback** form, each subject column also shows the teacher's
+name under the subject code, taken from **Block Section Teacher**.
 
 The **Student Feedback** section is single-column and stacked: each question
 renders as a `* Q N.` block with an **Ans:** line directly beneath capturing the
@@ -250,9 +276,32 @@ There are three reporting paths, each answering a different question.
 **Academics → Feedback Dashboard** shows how far along collection is. The **Course
 Wise Report** lists each course with its submitted count against total eligible
 students and a **Completion %** column, calculated as Submitted / Total Eligible ×
-100. The report can be reviewed on screen or exported to Excel. This is the page
-to use when the question is *"who still needs to be followed up before the window
-closes?"*
+100 and shown with decimals rather than rounded to a whole number. The report can be reviewed on screen or
+exported to Excel. This is the page to use when the question is *"who still needs
+to be followed up before the window closes?"*
+
+The **Student Feedback Status** table on the same dashboard is where that
+follow-up happens. Use **Send Reminder** on a row to chase one pending student, or
+select several rows (or all of them) to remind them in one go. Each send asks which
+channel to use — SIS, email, or both — and the **Last Reminder Sent** column records
+when a student was last chased, so nobody is reminded twice in one day. A blank
+value means the student has never been reminded.
+
+**Reading the results — Feedback Dashboard by mode.** The dashboard also presents
+the answers themselves, laid out by Feedback Mode:
+
+- **Course Teacher Feedback** — pick a teacher or college and a subject (or *All
+  subjects*) to see the total respondents, a 100% stacked bar per question with
+  its **Top-box %** (the share choosing the highest-valued option), the overall
+  **Final Rating** (the average of those top-box percentages), and the option count
+  matrix. NPS questions appear in a separate section with their computed scores.
+- **General Feedback and Course Exit Feedback** — one dashboard serves both,
+  switched by the Feedback Type filter. It shows a participation strip (Total
+  Eligible, Submitted, Pending, Completion %), submissions over time across the
+  activity window, and one card per question: a stacked bar for ordered options, a
+  split bar for yes/no, and a searchable, exportable list for descriptive answers.
+  A College / Course / Year control re-splits the selected question. This dashboard
+  has no overall score.
 
 **Pulling the full raw dataset — Excel Report on Feedback Activity.** The **Excel
 Report** button on **Feedback Activity** downloads the complete response dataset
@@ -270,8 +319,14 @@ Registration Report** with **Report Type** set to **Feedback Report** generates 
 multi-sheet workbook for a chosen **Session**, **Campus** and **College**, with
 optional **Course**, **Semester**, **Subject Type** and **Subjects** filters. The
 workbook contains a **Feedback Report** sheet alongside per-type sheets such as
-**Course Teacher Feedback** and **General Feedback**. This is the output used for
-faculty review and accreditation submissions.
+**Course Teacher Feedback** (which includes a **Teacher** column) and **General
+Feedback**. This is the output used for faculty review and accreditation
+submissions.
+
+A **question-wise** report is also available for drilling into a single question:
+choose a survey and one of its questions, and the export lists every applicable
+student with their **Answer** and a **Status** of **Done** or **Pending**. Students
+who have not answered still appear, with the Answer left blank.
 
 </Steps>
 
@@ -378,12 +433,22 @@ formatted output, generate the **Feedback Report** from Academics → Subject
 Registration Report instead, or apply filters in Excel after download.
 
 **What is the difference between the Feedback Dashboard and the Feedback Report?**
-The Dashboard answers *"how far along are we?"* — completion counts and percentages
-per course while the window is open. The Feedback Report answers *"what did they
-say?"* — the actual response data, formatted for review and submission.
+The Dashboard is for working on screen — completion counts, reminders, and charts
+of the answers by Feedback Mode. The Feedback Report is the formatted workbook of
+the actual response data, used for review and submission.
 
-**Does the "Is Consider for Calculation?" toggle affect feedback scores?**
-No. The toggle is wired into the UI and saves, but the backend scoring logic that
-reads this flag has not been deployed for PHINMA. Setting it has no effect on any
-score, so it can be left at the default. This guide will be updated if the
-calculation feature ships.
+**How do I chase students who haven't answered yet?**
+Use the **Student Feedback Status** table on the Feedback Dashboard. Send a reminder
+to one pending student from their row, or select several rows and send in bulk,
+choosing SIS, email, or both each time. Check **Last Reminder Sent** first so the
+same student isn't reminded twice in a day.
+
+**What happened to the "Is Consider for Calculation?" checkbox?**
+It has been removed from Feedback Question Master. It never affected any score.
+Scoring now works from each question's Answer Option values, with NPS questions
+scored separately through their buckets.
+
+**Why don't NPS questions count toward the Final Rating?**
+By design. An NPS score measures something different from a top-box rating, so NPS
+questions are always excluded from **Top-box %** and **Final Rating** and shown in
+their own section on the Course Teacher Feedback dashboard instead.

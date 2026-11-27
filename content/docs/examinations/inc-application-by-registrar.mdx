@@ -116,8 +116,15 @@ release**.
 
 <Callout type="info">
   If the student returns no rows, the student most likely has no INC in that
-  session — or the grade for that subject has already been released. Check the
-  session first before assuming it is a system issue.
+  session. Check the session first before assuming it is a system issue.
+</Callout>
+
+<Callout type="important">
+  Once a student's grades have been released, the student can no longer be
+  opened on this page for editing — the registration number is disabled, and a
+  note on the page explains that the grades must be **unreleased** before any
+  change can be made. Unrelease them through **Examinations → Overall Unrelease
+  Grade**, then return here.
 </Callout>
 
 #### Apply the INC completion
@@ -243,6 +250,15 @@ and the per-subject fee, the payment or collection condition still applies, the
 same approval states are recorded, and the grade lands in the student's record
 and TOR through the same result processing.
 
+<Callout type="warning">
+  **INC grades do not wait indefinitely.** Schools can set an auto-conversion date
+  per Session, Campus, College, Course and Semester. On that date a scheduler
+  converts every INC still outstanding in that scope to **4.0**, and each
+  conversion is logged. Complete any INC you intend to resolve before the
+  configured date — once it has been converted, it is no longer an INC this page
+  can pick up.
+</Callout>
+
 <Callout type="important">
   This page is an exception path, not a replacement for the standard workflow.
   Because it bypasses faculty and Dean review entirely, use it only where the case
@@ -253,12 +269,16 @@ and TOR through the same result processing.
 ## Common Errors
 
 **The student cannot be selected, or returns no INC subjects.**
-There is no INC grade for that student in the selected session, or the only INC
-subject has already had its final grade released. Confirm the **Session** — INC
-grades are session-specific, and the student may have received the INC in an
-earlier semester. Check the student's Grade tab to confirm the subject is still
-flagged INC. If the grade was already released, the record is complete and no
-action is needed here.
+There is no INC grade for that student in the selected session. Confirm the
+**Session** — INC grades are session-specific, and the student may have received
+the INC in an earlier semester. Check the student's Grade tab to confirm the
+subject is still flagged INC.
+
+**The student's registration number is disabled.**
+The student's grades have already been released, and the note on the page says
+so. Released grades cannot be edited here. If a change is genuinely needed,
+unrelease the grades first through **Examinations → Overall Unrelease Grade**. If
+the released grade is correct, the record is complete and no action is needed.
 
 **The marks cannot be encoded after applying.**
 The INC payment collection for that subject has not been completed yet. Applying

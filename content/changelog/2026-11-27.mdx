@@ -1,0 +1,81 @@
+---
+title: INC auto-conversion, Query Management, and enlistment updates
+date: 2026-11-27
+---
+
+This release reworks the INC process end to end, with automatic conversion of
+lapsed INC grades, INC assigned during final grade computation, and a
+faculty-to-Dean release flow. It extends the Survey Module with NPS questions
+and reporting, brings real-time notifications and larger attachments to Query
+Management, and adds remaining-slot visibility and relaxed overloading rules to
+enlistment. It also delivers a round of new dashboards, a faculty name role,
+class schedule conflict control, and fixes across grade encoding, migration, and
+finance.
+
+<Section title="New">
+- **INC – automatic conversion:** An INC grade is now automatically converted to 4.0 once the configured date is reached, removing the manual follow-up coordinators were doing on lapsed INCs. The date is set on a new INC auto-conversion configuration page, scoped by Session, Campus, College, Course, and Semester, and is locked once it has passed. Reports log every configuration change and every converted grade.
+- **[INC – assigned during final grade computation](/docs/examinations/final-grade-release):** INC is now given as part of the final grade computation process, rather than against a specific grading component.
+- **INC – faculty-to-Dean release flow:** For students who receive INC in the final computation, faculty encode the grade and release it to the Dean's account for approval.
+- **INC – global subjects exam rule:** For global subjects, the exam rule can now convert a failing grade to INC.
+- **[Survey Module – NPS questions](/docs/processes/survey-feedback):** A Course Teacher Feedback question can now be flagged as an NPS question. Its scale is divided into configurable buckets — Detractor (0–6), Passive (7–8), and Promoter (9–10) by default, each with a weight — and its score appears in a separate NPS section of the dashboard, kept out of Top-box % and Final Rating. The unused **Is Consider for Calculation?** checkbox has been removed.
+- **Survey Module – notifications:** Students are notified by SIS and/or email on the activity's start date, and administrators can send reminders to pending students one at a time or in bulk, with a **Last Reminder Sent** column to avoid chasing the same student twice.
+- **Survey Module – reports and dashboards:** The Course Teacher Feedback dashboard now shows Top-box % per question, a Final Rating, and the option count matrix by teacher or college. A new dashboard covers General and Course Exit feedback, the Course Teacher Feedback export gains a Teacher column, and a question-wise report lists every student's answer to a chosen question.
+- **[Retention Policy – passing marks configuration](/docs/academics/retention-policy):** The GRR passing grade for each year level can now be set and updated from the Retention Policy configuration, instead of requiring a development request. Retention evaluation and enlistment validation both use the saved values.
+- **Faculty Name Update role:** A new restricted role lets specific users edit the faculty name field only — no adding, deleting, or other field access — with the change reflected system-wide.
+- **SIS Reports Usage Dashboard:** A school-level dashboard tracks how every SIS report (for example, the TOR) is used — report name, access count, unique users, last accessed date, module, and instance/school — with date, instance, school, and module filters.
+- **Student Examination Performance Dashboard:** A new dashboard presents each student's examination performance.
+- **Dashboard buttons on report pages:** The Subject Registration Report, Grade Encoding Reports, Attendance Report, and Accounts Report pages now each have a Dashboard button.
+- **Centralized report access:** A single Report dropdown in the PEHI instance lets one login download the Students Profile Status, Marketing, and Subject Registration reports for all schools. *(PEHI)*
+- **Exam Report Dashboard – PDF generation:** The Certificate of Enrollment, Grade Card, and Certificate of Grades can now be generated and downloaded as PDFs from the Exam Report Dashboard, filtered by session and college.
+- **Promotion/Demotion Logs report:** Semester promotion and demotion history now has its own report, separate from the Semester Promotion grid.
+- **City/Municipality mapping utility:** A new front-end utility maps each City/Municipality to its Country and Province.
+- **User Creation – Coach option:** A user can now be designated as a Coach during [account creation](/docs/configuration/user-creation).
+</Section>
+
+<Section title="Improvements">
+- **Add/Drop – Dean can edit requests:** The Dean can now edit a student's add/drop subject request.
+- **Add/Drop – reapply after rejection:** If the Dean rejects an add/drop request, the student can now reapply a second time.
+- **Survey Module – activity setup and student view:** A Campus selector now comes before College on the Feedback Activity screen, and the student survey form shows the closing date and the teacher's name under each subject.
+- **Feedback Dashboard – decimal completion:** The Course Wise Report on the Feedback Dashboard now shows completion percentages with decimals.
+- **Query Management – real-time notifications:** Notifications now appear in the SIS in real time, without refreshing the page.
+- **Query Management – automatic status update:** A ticket's status is set to **In Process** automatically once the first assignee replies.
+- **Query Management – email alerts:** An email notification is now sent for every message posted on a ticket.
+- **Query Management – attachments and formatting:** The attachment limit has been raised from 500 KB to 5–10 MB, multiple files can be attached at once, and each file shows its upload status — selected, then uploaded successfully. Instructions and messages now support rich text.
+- **Enlistment – remaining slots:** The Enlistment by Student page now shows the remaining slots per section, helping regular and irregular students choose sections that still have room (CR-2025-0015).
+- **Enlistment – overloading after Assessment Fee payment:** Students can now add overload subjects after paying the Assessment Fee, without cancelling their existing enlistment (CR-2026-0005).
+- **Enlistment – special subjects in the unit count:** The maximum curriculum unit limit during enlistment now counts special and off-term subjects along with regular and restudy subjects (CR-2026-0026).
+- **ORF – preview for students and admins:** Student accounts now show the ORF Preview, while admin accounts show both the ORF Preview and the ORF. The preview lists the weekly class schedule separately, and the ORF merges the Day, Room, and Slot columns.
+- **Direct Final Grade – restricted access:** Only faculty officially assigned to a subject can now encode, release, or unrelease its grades, closing off grade changes by unassigned users (CR-2026-0031).
+- **[Class schedule – conflict control](/docs/academics/create-class-schedule):** Keeping a conflicting class is now a per-user permission, set on a new **Conflict Management by User Type** tab on the Conflict Management page. On Create Class Schedule and Class Schedule Revision, a faculty, room, or time conflict now offers only **Remove** unless the user has been given override rights, in which case **Ok** is still available.
+- **Subject Revision – session-scoped units:** Revised units now apply only from the selected session onwards, with earlier sessions keeping the original units, and flow correctly to reports and finance. Revision is blocked once students are enlisted.
+- **[Session Creation – duplicate sequence numbers](/docs/academics/academic-session):** Saving a session with a duplicate sequence number is now blocked, with a message asking for a unique number.
+- **Special characters in names:** Accented vowels and consonants (such as á, é, ñ), combined diacritics, and the characters `` ` `` `‘` `-` `~` `(` `)` are now accepted, so names are recorded and displayed correctly (CR-2026-0002). Course Titles now also accept a dash ( - ).
+- **Faculty name format:** Faculty names now follow a single format — *Last Name, First Name Middle Name Extension Name* — across all schools, instances, and reports (except Horizon), including the Attendance Marked / Not Marked Report.
+- **[Add Employee](/docs/configuration/add-employee) and User Creation – two-way sync:** Email ID and Phone No. now stay in sync between the Add Employee and User Creation pages, whichever page they are edited on.
+- **Class List Report – Curriculum column:** A Curriculum column now follows the Course column, showing each student's enrolled curriculum for the selected session and subject.
+- **Teacher Wise Section Report – Home College:** A new **Home College** column (taken from the Add Employee department) sits alongside the renamed **Current College** column, for monitoring grade encoding by home college.
+- **Semester Promotion – current-semester grid and audit trail:** The Semester Promotion grid now shows students for the current semester only, excluding old logs, and every promotion change records the date and time, user, and previous and updated semester standing.
+- **Grade encoding – 0% weightage components:** Components with 0% weightage are now excluded from grade submission validation and hidden from grade encoding. Older records for them are ignored, including in reports.
+- **Grade Encoding Period – bulk date updates:** Grade encoding and Head/Dean approval due dates can now be bulk-updated even after encoding has started, completed, or been approved.
+- **[INC Application by Registrar – released grades](/docs/examinations/inc-application-by-registrar):** Once a student's grades have been released, their record can no longer be opened for editing on this page, and a note on the page explains that the grades must be unreleased before any change can be made.
+- **Grade migration – mandatory remarks:** Grade Remarks are now mandatory in grade migration for all study levels. Records with blank remarks are rejected in the validation report, and the remarks decide Pass/Fail.
+- **Legacy migration – placeholder grades:** A dash ( - ) now stands in for missing approved grades during legacy migration, and the Historical Grade Correction page lets the placeholder be replaced with the actual grade. Placeholder records are trackable.
+- **Exam data migration – subject tagging:** The subject tagging validation in exam data migration has been relaxed.
+- **Student Profile – photo and signature validation:** Uploaded photos and signatures on the Student Profile are now validated, including a passport-style background check.
+- **Applicant update – locked after ERP transfer:** The applicant update page can no longer be edited once the applicant has been transferred to the ERP.
+- **Installment Date Configuration – campus selection:** Installment dates can now be configured per campus (for example, UI Main and UI-Roxas separately), and each campus's dates are reflected on its ORF (CR-2026-0037).
+- **[External scholarships – Student Ledger and bulk tagging](/docs/academics/external-bulk-scholarship-tagging):** External scholarship details now appear on the Student Ledger, and bulk tagging supports selecting multiple semesters.
+- **[Payments – pending online payments](/docs/student-details/down-payment):** A pending online payment now blocks a new cash transaction until it clears.
+- **Demand Modification – Session label:** The **INTAKE** label on the Demand Modification page now reads **SESSION** for all schools.
+- **My Payment page – load time:** The My Payment page has been optimized to load faster.
+- **Attendance by Faculty – performance:** The Attendance by Faculty page has been rebuilt for better performance.
+</Section>
+
+<Section title="Bug fixes">
+- **INC approval status:** INC applications no longer stay **Pending** after the faculty has approved them.
+- **[Exam weightages for summer programs](/docs/examinations/final-grade-release):** The P1 (25%), P2 (25%), and FE (50%) weightages now reflect correctly in the Final Grade Release Report and at the Dean's end for summer programs.
+- **Transferee grades on Historical Grade Correction:** Migrated transferee student records now appear correctly on the Historical Grade Correction page.
+- **Subject Creation report – special characters:** Subject names no longer show incorrect special characters when the Subject Creation report is displayed or exported. Similar reports were checked for the same issue.
+- **DP receipt cancellation:** A DP receipt can now be cancelled after the student has been enlisted.
+- **Student Curriculum Allotment – prompt spelling:** The completion prompt now reads "Enlistment is done" instead of "Enlishment".
+</Section>

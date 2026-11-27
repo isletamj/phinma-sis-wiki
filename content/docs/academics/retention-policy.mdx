@@ -69,6 +69,7 @@ Form fields:
 | **Three Strike Rule** | Conditional | Tick to apply the Three-Strike Rule. At least one of the three rule checkboxes is required. |
 | **Fail-Twice Rule** | Conditional | Tick to apply the Fail-Twice Rule. |
 | **Retention Grades by Year** | Conditional | Tick to apply Grade Retention Requirement (GRR) thresholds per year level. |
+| **GRR passing grades (Year 1–4)** | — | The passing grade a student must reach in each year level for the GRR. Saved per configuration, and used by both retention evaluation and enlistment validation. See [Retention Grades by Year](#retention-grades-by-year-grr) for the starting values. |
 
 <Callout type="info">
   Hover over each rule label to see the system tooltip describing the rule (exact
@@ -183,17 +184,28 @@ the said course."*
 
 *"Students who fail to meet the GRR may re-enroll the subject."*
 
-The Grade Retention Requirement is evaluated per year level. The thresholds below
-come from the **BSA** template in the internal *Course-Wise Retention & Grading
-Policy* doc — and per Implementation Note 1 in that doc, GRR enforcement is
-currently **applicable to BSA only**.
+The Grade Retention Requirement is evaluated per year level. The thresholds come
+from the **BSA** template in the internal *Course-Wise Retention & Grading Policy*
+doc — and per Implementation Note 1 in that doc, GRR enforcement is currently
+**applicable to BSA only**.
+
+The passing grade for each year level is stored on the configuration itself, so
+it can be changed from the [Retention Policy Configuration](#retention-policy-configuration)
+tab without a development request. Configurations start with these values:
 
 | Year Level | GRR Threshold | Equivalent Grade |
 | --- | --- | --- |
 | Year 1 | ≥ 50 % | 3.0 |
 | Year 2 | ≥ 66.8 % | 2.25 |
-| Year 3 | ≥ 72.4 % | 2.0 |
-| Year 4 (incl. mock boards) | ≥ 75 % | 2.0 |
+| Year 3 | ≥ 66.8 % | 2.25 |
+| Year 4 (incl. mock boards) | ≥ 66.8 % | 2.25 |
+
+<Callout type="info">
+  Years 3 and 4 previously required **2.0** (≥ 72.4 % and ≥ 75 %). They now start
+  at **2.25**, matching Year 2. A changed value applies from the next retention
+  evaluation and enlistment validation, and only to the configuration it was
+  saved against.
+</Callout>
 
 A BSA student who falls below the GRR for their year level may re-enroll the
 affected subject **up to 2 retakes** (3 attempts total). On the **3rd attempt
@@ -391,7 +403,6 @@ are logged as improvement items rather than blockers.
 | **No edit capability for existing configurations** — once saved, a configuration row cannot be edited in place. Re-submitting the same combination returns *"Record already exists."* | Delete the row and recreate it with the corrected rule set. |
 | **No "Last Edited By" / "Last Edited Time" columns** in the configuration table. Created Date shows the date only, with no time. | Track configuration changes outside the system if an audit trail is required. |
 | **Field-validation loading loop** — submitting with missing required selections, dismissing the warning, then editing fields can leave the page in an indefinite loading state. | Refresh the page and re-enter the configuration cleanly. |
-| **GRR thresholds are not configurable per program** — the year-level thresholds are fixed to the BSA template. | Raised as an enhancement during the 2026-06-23 UAT sign-off. |
 | **Reminder email template is not editable** — the advisory wording is fixed and cannot be customised the way payment reminder templates can. | Raised as an enhancement during the 2026-06-23 UAT sign-off. |
 
 ## Common Errors

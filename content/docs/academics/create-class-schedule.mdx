@@ -179,8 +179,8 @@ day and time it should run.
 - A cell can be left with no room chosen; **Select Room** simply stays as it is.
 
 Each card sitting in a grid cell carries an **×** button in its upper-right corner —
-click it to take the class off the grid. This is separate from the Ok/Remove
-conflict confirmation below, which only appears when a drop causes a clash.
+click it to take the class off the grid. This is separate from the conflict alert
+below, which only appears when a drop causes a clash.
 
 #### Submit
 
@@ -203,19 +203,29 @@ out. It does not undo a schedule that has already been submitted — for that, u
 
 If the class you drop clashes with something already scheduled — a teacher
 double-booked, a room double-booked, or another schedule clash at that day and time
-— a confirmation appears with two buttons:
+— a conflict alert appears. Which buttons it offers depends on whether your
+account is allowed to override conflicts:
 
-| Button | What it does |
-| --- | --- |
-| **Ok** | Keeps the class in the cell you dropped it in, conflict and all. |
-| **Remove** | Takes the class back off the cell, leaving it empty. |
+| Button | Who sees it | What it does |
+| --- | --- | --- |
+| **Remove** | Everyone | Takes the class back off the cell, leaving it empty. |
+| **Ok** | Only users with conflict override enabled | Keeps the class in the cell you dropped it in, conflict and all. |
 
-This confirmation **only appears when there is a conflict**. A clean drop lands
+This alert **only appears when there is a conflict**. A clean drop lands
 silently.
 
-The system warns you but does not stop you — you can keep a conflicting class if
-that is genuinely intended. Review anything left outstanding in **Scheduling →
-Conflict Management** afterwards.
+Most users can only remove a conflicting class, so a schedule with an unresolved
+clash cannot be submitted. Keeping a conflict is reserved for the users a
+higher authority has enabled on the **Conflict Management by User Type** tab of
+**Scheduling → Conflict Management**. The same rule applies on **Class Schedule
+Revision**.
+
+<Callout type="info">
+  If you only see **Remove** but the overlap is genuinely intended — a shared
+  room, say, or a teacher deliberately covering two groups — ask a user with
+  conflict override to place that class, or have your account enabled on the
+  **Conflict Management by User Type** tab.
+</Callout>
 
 ## Reopening a Schedule You Already Created
 
@@ -297,13 +307,17 @@ or more. Wait for the **Class Schedule Slot** grid to appear rather than clickin
 again. If the page eventually returns you to the sign-in screen, your session has
 timed out — log in again and rebuild the selection.
 
-**An Ok / Remove confirmation appears when I drop a class**
+**A conflict alert appears when I drop a class**
 The class you dropped clashes with something already scheduled — a teacher, a room
-or the schedule itself can each trigger it. The confirmation only ever appears on a
+or the schedule itself can each trigger it. The alert only ever appears on a
 conflict. Click **Remove** to take the class back off the cell and drop it into a
-free slot instead, or **Ok** to keep it where it is if the overlap is intended.
-Either way, review what is left in **Scheduling → Conflict Management** before the
-term starts.
+free slot instead.
+
+**The conflict alert only offers Remove — there is no Ok button**
+Your account is not enabled for conflict override, so a conflicting class cannot
+be kept. Move the class to a free slot, or, if the overlap is intended, ask a user
+enabled on the **Conflict Management by User Type** tab of **Scheduling → Conflict
+Management** to place it.
 
 ## Frequently Asked Questions
 
