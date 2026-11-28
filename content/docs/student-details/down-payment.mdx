@@ -74,6 +74,12 @@ Confirm the down payment amount, then choose **Pay In Cash** (proceed to the
 University Counter) or **Pay Online** (click **Pay Online** to pay via the gateway).
 A confirmation appears once payment is verified.
 
+<Callout type="warning">
+  A **pending online payment** blocks any new cash transaction until it clears.
+  If a student started paying online and then goes to the counter, the cash
+  payment can't be posted until the online payment clears.
+</Callout>
+
 #### Confirm status
 
 Verify that the registration status has updated following the payment.
@@ -96,6 +102,12 @@ sync issue — raise a ticket with the student's ID and screenshots.
 Online payment can lag due to reconciliation with the gateway. Check for a Request ID
 or Order ID to perform a requery; if unavailable, coordinate with Finance to reflect
 the payment manually.
+
+**The counter can't post a cash payment for a student. Why?**
+The student most likely has an online payment still pending. A pending online
+payment blocks new cash transactions until it clears. Check for the online
+payment's Request ID or Order ID and requery it; once it clears (or is resolved
+with Finance), the cash payment can be posted.
 
 **Can a student pay DP even if the enlistment page shows "DP Pending"?**
 If they've already paid successfully (confirmed in Payment Collection), the "DP

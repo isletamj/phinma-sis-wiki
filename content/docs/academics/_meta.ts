@@ -16,6 +16,7 @@ export default {
   'section-offering': 'Section Offering',
   'block-section-teacher': 'Block Section Teacher',
   'create-class-schedule': 'Create Class Schedule',
+  'conflict-management': 'Conflict Management',
   'copy-section-offer': 'Copy Section Offer',
   'subject-wise-capacity-change': 'Subject Wise Capacity Change',
   'holiday-event-entry': 'Holiday/Event Entry',

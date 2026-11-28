@@ -1,0 +1,156 @@
+---
+title: Conflict Management
+---
+
+# Conflict Management
+
+## Overview
+
+The **Conflict Management** page controls how the SIS treats scheduling clashes on
+[Create Class Schedule](/docs/academics/create-class-schedule) and **Class Schedule
+Revision**. It has two tabs that do two different jobs:
+
+- **Conflict Management** — lists the **faculty** whose own double-bookings the
+  system should not flag. Use it for teachers who legitimately run overlapping
+  classes.
+- **Conflict Management By User Type** — lists the **users** allowed to keep a
+  conflicting class. Everyone else can only remove it.
+
+<Callout type="important">
+  The two tabs work together, and the second tab decides first. A scheduler who
+  is **not** enabled on **Conflict Management By User Type** always gets the
+  conflict alert with **Remove** only — even for a teacher exempted on the first
+  tab. A teacher's exemption only takes effect when the person scheduling them is
+  enabled on the second tab.
+</Callout>
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Scheduling**.
+3. From the dropdown, select **Conflict Management**.
+
+The page opens on the **Conflict Management** tab. Click **Conflict Management By
+User Type** to switch to the second tab.
+
+## Understanding the Page
+
+### Conflict Management tab
+
+| Field | Description |
+| --- | --- |
+| **Campus** | Required. The campus the teacher belongs to. |
+| **College** | Required. Populates based on the selected Campus. |
+| **Teacher** | Required. Populates based on the selected College. |
+| **Status – Check if Active** | On: clashes for this teacher are not flagged. Off: conflict checks apply to them as normal. |
+
+The buttons are **Show**, **Submit** and **Cancel**. Below the form, a table lists
+the teachers already configured, with **Campus**, **College**, **Faculty** and
+**Status** columns, plus an **Edit Record** icon in the **Action** column. Use
+**Search**, **Show entries** and **Export** to find and download records.
+
+### Conflict Management By User Type tab
+
+| Field | Description |
+| --- | --- |
+| **User Type** | Required. The kind of account to list — for example **Admin**, **Faculty** or **Registrar**. The options depend on the school's user types. |
+
+Click **Show** to list every user of that type. Each row has a toggle in the
+**Action** column, followed by **User ID**, **User Full Name**, **Created By**,
+**Created Date**, **Modified By** and **Modified Date**. The toggle in the
+**Action** column header switches every row at once. **Search** and **Export** work
+on the list, and **Submit** / **Cancel** save or discard your changes.
+
+## Exempting a Teacher from Conflict Checks
+
+<Steps>
+
+#### Select the teacher
+
+On the **Conflict Management** tab, choose the **Campus**, then the **College**,
+then the **Teacher**.
+
+#### Set the status
+
+Turn **Check if Active** on to stop the system flagging clashes for this teacher.
+Leave it off to keep normal conflict checks.
+
+#### Submit
+
+Click **Submit**. The teacher appears in the table with their status.
+
+</Steps>
+
+Once a teacher is **Active**, the system no longer raises a conflict when that same
+teacher is booked into overlapping classes, whatever the subject or room — **as
+long as the user doing the scheduling is enabled** on the **Conflict Management By
+User Type** tab. For anyone else, the alert still appears with **Remove** only.
+Conflicts between **different** teachers are checked exactly as before.
+
+To change an existing record, click **Edit Record** in its row, switch **Check if
+Active** on or off, and click **Submit**.
+
+## Allowing Users to Override Conflicts
+
+<Steps>
+
+#### Choose a user type
+
+On the **Conflict Management By User Type** tab, select the **User Type** and click
+**Show**.
+
+#### Turn the override on or off
+
+Find the user — **Search** helps on a long list — and switch their **Action**
+toggle on to let them keep conflicting classes, or off to take that right away.
+
+#### Submit
+
+Click **Submit** to save. **Modified By** and **Modified Date** record who made the
+change and when. If no user on the list is switched on, **Submit** shows an alert
+instead of saving.
+
+</Steps>
+
+## What Schedulers See
+
+Both tabs together decide what happens on **Create Class Schedule** and **Class
+Schedule Revision** when a drop double-books a teacher:
+
+| Scheduler on the User Type tab | Teacher on the Conflict Management tab | What happens |
+| --- | --- | --- |
+| **Off**, or not listed | Active or not | Conflict alert with **Remove** only. The class must be moved; the schedule cannot be saved with the conflict. |
+| **On** | Not listed, or Inactive | Conflict alert with **Ok** and **Remove**. The scheduler can keep the class and save. |
+| **On** | **Active** | No alert for that teacher's overlap. The schedule saves directly. |
+
+<Callout type="warning">
+  Override is meant for a small number of higher-authority users. Turning it on for
+  everyone brings back the old behaviour, where any scheduler could save a
+  timetable with known clashes.
+</Callout>
+
+## Frequently Asked Questions
+
+**A scheduler only sees Remove on the conflict alert. How do I let them keep the class?**
+Open the **Conflict Management By User Type** tab, select their **User Type**, click
+**Show**, switch their toggle on, and click **Submit**.
+
+**A teacher handles two groups at the same time on purpose. Do I need to override every time?**
+No. Add the teacher on the **Conflict Management** tab with **Check if Active** on.
+Their own overlapping classes then stop raising conflicts for schedulers who are
+enabled on the **Conflict Management By User Type** tab.
+
+**I exempted a teacher, but a conflict still appears — with only Remove.**
+The person scheduling isn't enabled on the **Conflict Management By User Type**
+tab. A teacher's exemption only applies to enabled users; everyone else still gets
+the alert with **Remove** only. Enable the scheduler, or have an enabled user place
+the class.
+
+**I exempted a teacher, but a conflict still appears — with Ok and Remove.**
+Check that the teacher's record shows **Active** in the table. Also note the
+exemption only covers that teacher's own double-bookings: a clash with a
+**different** teacher is still checked.
+
+**Does the override apply to Class Schedule Revision too?**
+Yes. Both tabs affect **Create Class Schedule** and **Class Schedule Revision** the
+same way.
