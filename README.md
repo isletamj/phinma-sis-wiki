@@ -3,7 +3,8 @@
 Changelog and docs site for the PHINMA SIS platform.
 
 Built with [Nextra 4](https://nextra.site) (Next.js App Router) + Tailwind CSS,
-exported as a static site and hosted on Cloudflare Pages.
+exported as a static site and hosted on Cloudflare Workers (static assets only —
+there is no Worker script).
 
 ## Development
 
@@ -58,12 +59,27 @@ Video is **not** self-hosted — upload to YouTube as Unlisted and embed with
 
 ## Deployment
 
-Pushes to `main` deploy automatically via Cloudflare Pages:
+The site deploys with **Cloudflare Workers Builds**, connected to this GitHub
+repo. `wrangler.jsonc` tells it to serve the static export in `out/` (with
+`out/404.html` for unmatched paths); there is no Worker script.
 
-| Setting          | Value           |
-| ---------------- | --------------- |
-| Build command    | `npm run build` |
-| Output directory | `out`           |
-| Node version     | `22`            |
+| Setting       | Value                                   |
+| ------------- | --------------------------------------- |
+| Worker name   | `phinma-sis-wiki`                       |
+| Build command | `npm run build`                         |
+| Assets        | `out/` (set in `wrangler.jsonc`)        |
+| Node version  | `22`                                    |
 
-Pull requests get preview URLs.
+Work lands on `dev`; `main` is what goes live.
+
+| Push to   | Result         | URL                                                  |
+| --------- | -------------- | ---------------------------------------------------- |
+| `main`    | Production     | https://phinma-sis-wiki.isletamj.workers.dev         |
+| `dev`     | Preview alias  | https://dev-phinma-sis-wiki.isletamj.workers.dev     |
+| any other | Preview alias  | `https://<branch>-phinma-sis-wiki.isletamj.workers.dev` |
+
+Every build also gets a one-off preview URL for that exact version
+(`https://<version-id>-phinma-sis-wiki.isletamj.workers.dev`). The URLs for a
+given commit are listed in the **Workers Builds** check on that commit in GitHub.
+
+To release, check the `dev` preview, then fast-forward `main` to `dev` and push.
