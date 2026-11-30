@@ -1,0 +1,655 @@
+---
+title: Feedback Dashboard
+---
+
+# Feedback Dashboard
+
+## Overview
+
+The **Feedback Dashboard** is where a survey is followed up and read on screen.
+Supervisors and admins use it for two jobs:
+
+- **While the survey is open** — see how many eligible students have answered,
+  and send reminders to the students who have not.
+- **Once responses are in** — read the answers as charts and tables, laid out to
+  suit the survey's Feedback Mode: a scored teacher evaluation for **Course
+  Teacher Feedback**, and a per-question summary for **General Feedback** and
+  **Course Exit Feedback**.
+
+It is Stage 6 of the
+[Survey / Feedback Module Process](/docs/processes/survey-feedback), and it
+reads everything from the stages before it: the survey from
+[Feedback Type](/docs/academics/feedback/feedback-type), the questions and their
+answer values from
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master),
+the eligible students from
+[Feedback Activity](/docs/academics/feedback/feedback-activity), and the answers
+from [FeedBack Form](/docs/academics/feedback/feedback-form).
+
+<Callout type="info">
+  The dashboard is for working on screen. For the formatted workbook of the
+  response data — the **Feedback Report** used for faculty review and
+  accreditation, and the question-wise report — see
+  [Feedback Report](/docs/academics/feedback/feedback-report).
+</Callout>
+
+### Which view answers which question
+
+| If you want to know… | Use |
+| --- | --- |
+| How far along collection is overall, and per college | **Dashboard** tab — the [participation tiles and Completion by College](#participation-tiles-and-completion-by-college) |
+| Which students still have not answered, and when they were last chased | **Dashboard** tab — [Student Feedback Status](#student-feedback-status-and-reminders) |
+| How a teacher, or a whole college, was rated | **Course Teacher Feedback** tab — [Final Rating and Top Box](#course-teacher-feedback-tab) |
+| How likely students are to recommend a teacher or subject | **Course Teacher Feedback** tab — [NPS items](#nps-items) |
+| How students answered a general or course exit survey, question by question | **General / Course Exit** tab — [question cards](#question-cards) |
+| Which colleges, courses or year levels are lagging on a general or course exit survey | **General / Course Exit** tab — [Breakdown by and Sort groups](#breakdown-by-and-sort-groups) |
+| Every student's answer as a file | [Feedback Report](/docs/academics/feedback/feedback-report) — not this page |
+
+## Prerequisites
+
+Before the dashboard has anything to show, make sure the following are in place:
+
+- The survey has been set up through the earlier stages: an **Active**
+  [Feedback Type](/docs/academics/feedback/feedback-type), questions on
+  [Feedback Question Master](/docs/academics/feedback/feedback-question-master)
+  mapped on
+  [FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping),
+  and a [Feedback Activity](/docs/academics/feedback/feedback-activity) that
+  defines which students are eligible.
+- Students have submitted responses. Only **Submit Feedback** records a
+  response; answers held with **Save Draft** are not counted anywhere on this
+  page.
+- For **Course Teacher Feedback**, every scored question has a **Value** on
+  each of its Answer Options. **Top Box** and **Final Rating** are worked out
+  from those values, not from the option labels.
+- For the teacher view, teachers are assigned to their subjects on
+  [Block Section Teacher](/docs/academics/block-section-teacher).
+- You have access to **Others → Feedback Dashboard**.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **Feedback Dashboard**.
+
+The page opens with the heading **FeedBack DashBoard** and the filters at the
+top.
+
+## Understanding the Page
+
+### Filters
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Session** | Yes | The academic session the survey ran in, for example *SY 25-26 SEM I*. |
+| **Feedback Type** | Yes | The survey to show. Lists the Types saved on [Feedback Type](/docs/academics/feedback/feedback-type); only **Active** Types appear. Its Feedback Mode decides which results tab you get. |
+| **Campus** | No | Narrows the results to one campus. |
+| **College** | No | Narrows the results to one college. Leave it at **Please Select** to cover every college. |
+
+Click **Search** to load the dashboard for the selection. **Reset** clears the
+filters.
+
+### Tabs
+
+The results sit on three tabs below the filters:
+
+| Tab | What it is for |
+| --- | --- |
+| **Dashboard** | Participation: the four tiles, **Completion by College**, and the **Student Feedback Status** table where reminders are sent. |
+| **Course Teacher Feedback** *or* **General / Course Exit** | The answers themselves. The tab's name and layout follow the Feedback Mode of the selected Type: **Course Teacher Feedback** for a Course Teacher Type, **General / Course Exit** for a General or Course Exit Type. |
+| **Excel Report** | Two downloadable reports: **Student Wise** (every eligible student with their status) and **Course Wise** (completion per course and semester). See [Excel Report tab](#excel-report-tab). |
+
+## Participation Tiles and Completion by College
+
+The **Dashboard** tab opens with four tiles. Each has an ⓘ icon that explains
+the figure when you hover over it:
+
+| Tile | Meaning |
+| --- | --- |
+| **TOTAL ELIGIBLE** | Students assigned this feedback for the selected session, counted once per student. |
+| **SUBMITTED** | Eligible students who have submitted the form. Drafts are not counted. |
+| **PENDING** | Total Eligible − Submitted. |
+| **COMPLETION %** | Submitted ÷ Total Eligible × 100. |
+
+**Completion %** is shown with two decimal places rather than rounded to a
+whole number. This matters most on large surveys early in the window: 6
+submissions out of 7,352 eligible students shows as **0.08%**, not **0%**, so a
+survey that has started collecting never looks as if it has not.
+
+Below the tiles, **Completion by College** lists each college in the selection
+with a progress bar and its completion percentage, so you can see at a glance
+which college is furthest behind.
+
+<Callout type="info">
+  **Total Eligible** comes from the scope of the
+  [Feedback Activity](/docs/academics/feedback/feedback-activity) — the
+  colleges, courses and semesters it was scheduled for. If a college is missing,
+  or its eligible count looks wrong, check the activity's scope before anything
+  else.
+</Callout>
+
+For completion **per course** or **per year level**, use **Breakdown by** on the
+General / Course Exit tab — see
+[Breakdown by and Sort groups](#breakdown-by-and-sort-groups).
+
+## Student Feedback Status and Reminders
+
+The **Student Feedback Status** table on the **Dashboard** tab lists every
+eligible student with their status. It is also where follow-up happens:
+reminders are sent from here, one student at a time or in bulk.
+
+| Column | Notes |
+| --- | --- |
+| **(checkbox)** | Selects the student for a bulk reminder. The checkbox in the header selects every row. Only **Pending** students can be ticked. |
+| **SR NO** | Row number. |
+| **STUDENT ID** | The student's registration number. |
+| **STUDENT NAME** | The student's name. |
+| **CAMPUS** | The student's campus. |
+| **COLLEGE** | The student's college. |
+| **COURSE** | The student's course. |
+| **STATUS** | **Pending** or **Submitted**. |
+| **SUBMITTED DATE** | When the student submitted. **—** while pending. |
+| **LAST REMINDER SENT** | The date the student was last reminded. **— means the student has never been reminded.** |
+| **REMINDER** | The **Send Reminder** button for that one student. It is dimmed on **Submitted** rows. |
+
+**Show entries**, **Search** and the page numbers below the table work as on any
+other SIS list, and every column can be sorted. Searching narrows the table
+before you select rows, which is the quickest way to pick out one course or
+batch of students.
+
+Every reminder, single or bulk, opens the **Send reminder** modal:
+
+| Part of the modal | Notes |
+| --- | --- |
+| **Recipients** | How many students the reminder will go to — for example *1 selected student*. |
+| **SIS Notification** | Sends the reminder to the student's notification tray in the SIS. |
+| **Email Notification** | Sends the reminder to the student's registered email address. |
+| **Cancel** / **Send** | Close without sending, or send. |
+
+Tick either channel or both. The choice is made each time you send; it does not
+follow the **SIS Notification** / **Email Notification** settings on the Feedback
+Activity, which govern only the automatic "form is open" notice on the
+activity's Start Date.
+
+### Reminding one student
+
+<Steps>
+
+#### Find the student
+
+On the **Dashboard** tab, find the pending student in **Student Feedback
+Status**. **Search** narrows the list.
+
+#### Check Last Reminder Sent
+
+If **LAST REMINDER SENT** already shows today's date, the student has been
+chased today — leave them for another day.
+
+#### Click Send Reminder
+
+Click **Send Reminder** on the student's row. The **Send reminder** modal opens
+with *1 selected student* under **Recipients**.
+
+#### Choose the channel and send
+
+Tick **SIS Notification**, **Email Notification**, or both, and click **Send**.
+A confirmation reports how many students the reminder was saved for and how many
+emails were sent — for example *Reminder saved for 1 student(s) - 1 email(s)
+sent*. Click **OK**. **LAST REMINDER SENT** now shows today's date.
+
+</Steps>
+
+### Reminding several students at once
+
+<Steps>
+
+#### Select the students
+
+Tick the checkbox on each pending student's row, or tick the header checkbox to
+select them all. Submitted students cannot be ticked. The button above the table
+counts the selection — **Send Reminder to Selected (5)**.
+
+#### Leave out anyone already chased today
+
+Scan **LAST REMINDER SENT** for the selected rows and untick anyone reminded
+today.
+
+#### Click Send Reminder to Selected
+
+The **Send reminder** modal opens with the number of selected students under
+**Recipients**.
+
+#### Choose the channel and send to the selection
+
+Tick **SIS Notification**, **Email Notification**, or both, and click **Send**.
+The channel applies to every selected student. Confirm the message with **OK**;
+**LAST REMINDER SENT** updates on each of their rows.
+
+</Steps>
+
+<Callout type="info">
+  Students who say they have not received an email reminder should check their
+  spam folder first, then confirm the email address on their record. An SIS
+  reminder appears in the student's notification tray when they log in.
+</Callout>
+
+## Course Teacher Feedback Tab
+
+When the selected Feedback Type is filed under **Course Teacher Feedback**, the
+middle tab reads **Course Teacher Feedback** and lays the results out as a scored
+evaluation: how students rated a teacher (or a whole college), question by
+question, rolled up into a **Final Rating**.
+
+### Report scope
+
+| Field | Notes |
+| --- | --- |
+| **Grouping level** | **Teacher View** shows the results for one teacher; **College Summary** shows them for the whole selection. The two views share one layout — only the heading and labels change. |
+| **Teacher** | The teacher to report on. Shown in **Teacher View** only. |
+| **Subject** | One subject. Leave it at **Please Select** to combine every subject in the selection. |
+| **Total Respondents** | How many students answered for the current scope. Read-only; refreshes when the scope changes. |
+
+<Steps>
+
+#### Load the survey
+
+Choose the **Session** and a Course Teacher **Feedback Type** (and **Campus** /
+**College** if needed), click **Search**, and open the **Course Teacher Feedback**
+tab.
+
+#### Choose the grouping
+
+Set **Grouping level** to **Teacher View** to evaluate one teacher, or **College
+Summary** for the whole selection.
+
+#### Pick the teacher and subject
+
+In **Teacher View**, pick the **Teacher**. Then pick a **Subject**, or leave it at
+**Please Select** for all of them. **Total Respondents** and everything below
+refresh to match.
+
+#### Read the results
+
+The results appear under the heading **Student Feedback Form - Teacher View**
+(or **- College Summary**): the **Final Rating** and question cards, the **Count
+matrix**, **Descriptive answers**, and **NPS items**.
+
+</Steps>
+
+### Question cards and Top Box
+
+Each scored question gets a card:
+
+- **Q number and question text**.
+- **TOP BOX** — the share of respondents who chose the question's
+  **highest-valued** option, the option with the largest **Value** configured on
+  [Feedback Question Master](/docs/academics/feedback/feedback-question-master).
+- A **100% stacked bar**, one segment per answer option, labelled with its share.
+- One chip per option giving its label, how many chose it and its share — for
+  example *excellent 5 · 55.56%*.
+- A footnote naming the denominator and the top box — for example *9 respondents
+  (answered this question) · Top box = answers valued 5 (excellent)*.
+
+<Callout type="important">
+  **Top Box is out of the students who answered that question**, not out of Total
+  Respondents. An optional question that only some students answered is scored
+  against those students only — so the respondent count can differ from one
+  question to the next.
+</Callout>
+
+<Callout type="important">
+  **The top box is found by Value, not by label.** Answers are matched to options
+  by the **Value** saved on Feedback Question Master, never by reading the option
+  text. Whatever option carries the highest value is the top box — so set values
+  so that the highest value is always the best answer. On a negatively worded
+  question (*"Did your teacher miss classes?"*), a high value on the bad answer
+  makes the bad answer the top box.
+</Callout>
+
+### Final Rating
+
+The **Final Rating** is the **plain average of the Top Box** of every scored
+question it covers:
+
+- It is a simple average of the percentages — every question counts equally,
+  however many students answered it.
+- **NPS questions are never part of it.** They are scored separately under
+  [NPS items](#nps-items).
+- Descriptive questions have no options, so they have no top box and do not
+  enter it.
+
+**When every scored question uses the same answer scale**, the Final Rating
+appears once, as the headline figure under the **Student Feedback Form** heading,
+with the question cards below it.
+
+**When the form uses more than one answer scale**, the dashboard does not average
+across them. A banner explains that the questions are grouped by scale, and each
+scale gets its own collapsible panel:
+
+- The panel header names the scale (**Scale 1**, **Scale 2** …), lists its values
+  and labels — for example *5 = excellent · 3 = good · 1 = bad* — and shows how
+  many questions use it and that scale's own **Final Rating**.
+- Click the header to open or close the panel and see its question cards.
+- Each scale also gets its own **Count matrix**.
+
+There is no single overall rating across scales: a 5-point question spreads its
+answers over more options than a 4-point one, so their top boxes are not
+comparable.
+
+### Worked example
+
+A teacher is evaluated by 50 students on three questions, all on the same
+4-point scale (*4 – Almost Always*, *3 – Often*, *2 – Sometimes*, *1 – Rarely*),
+plus one NPS question. Q3 is optional and 40 of the 50 students answered it.
+
+| Question | Almost Always (4) | Often (3) | Sometimes (2) | Rarely (1) | Answered | Top Box |
+| --- | --- | --- | --- | --- | --- | --- |
+| Q1 — Explains the lesson clearly | 40 | 6 | 3 | 1 | 50 | 40 ÷ 50 = **80%** |
+| Q2 — Starts and ends class on time | 35 | 10 | 4 | 1 | 50 | 35 ÷ 50 = **70%** |
+| Q3 — Gives useful feedback on work (optional) | 36 | 3 | 1 | 0 | 40 | 36 ÷ 40 = **90%** |
+| Q4 — How likely are you to recommend this teacher? (NPS) | — | — | — | — | — | Not counted |
+
+**Final Rating** = (80% + 70% + 90%) ÷ 3 = **80%**
+
+Q3's top box is out of the 40 students who answered it, not all 50. Q4 is an NPS
+question, so it is left out of the Final Rating and shown under NPS items
+instead.
+
+### Count matrix
+
+Below the question cards, the **Count matrix** gives the raw numbers behind them
+— "the table view of the chart above":
+
+- One row per answer option, labelled *value - label* (for example *5 - Yes*).
+- One column per question.
+- A **Total respondents** row — how many answered each question.
+- A **Top box %** row — each question's top box.
+
+Use it when you need actual counts rather than percentages, for example to check
+a top box by hand (top-box count ÷ Total respondents) or to quote figures in a
+faculty review. When the form uses several scales, each scale has its own matrix.
+
+### Descriptive answers
+
+Free-text questions appear under **Descriptive answers**, one card per question.
+Each card shows the number of responses, a scrollable list of the answers, a
+**Search responses** box, and an **Export** button that downloads the answers to
+Excel (a **Responses** sheet with the question at the top and one answer per
+row).
+
+## NPS Items
+
+NPS (Net Promoter Score) questions appear in their own **NPS items** section at
+the bottom of the Course Teacher Feedback tab, kept separate from the Final
+Rating and the Count matrix.
+
+An NPS question's answers are sorted into **buckets** by value, and each bucket
+carries a **weight**. The score is:
+
+**NPS score** = Σ (bucket weight × % of respondents in that bucket)
+
+Each NPS question gets a card showing:
+
+- The **Q number and question text**, and how many students answered it.
+- The score to one decimal place, labelled **weighted score**. Hovering over its
+  ⓘ icon shows the formula worked through with the actual percentages, and the
+  possible range for that question's weights.
+- A stacked bar split by bucket. Hovering over a segment shows how its share was
+  worked out — for example *Promoter: 5 ÷ 7 × 100 = 71.43%*.
+- One chip per bucket with its count and share — for example *Detractor 0 ·
+  0.00%*.
+
+**Bucket sets.** NPS questions that use different buckets or weights are not
+comparable, so the dashboard groups them. When the form uses more than one set, a
+banner explains that the questions are grouped by bucket set and that scores are
+only comparable within a set. Each set gets a collapsible panel — **Bucket set 1**,
+**Bucket set 2** … — whose header lists its buckets and weights (for example
+*Detractor (-1) · Passive (0) · Promoter (+1)*) and how many questions use it.
+
+### NPS worked example
+
+With the default buckets — **Detractor** 0–6 (weight −1), **Passive** 7–8
+(weight 0), **Promoter** 9–10 (weight +1) — the score is simply the percentage
+of promoters minus the percentage of detractors.
+
+100 students answer an NPS question: 50 are promoters, 30 are passives and 20
+are detractors.
+
+NPS score = (+1 × 50%) + (0 × 30%) + (−1 × 20%) = **+30.0**
+
+### Reading the score
+
+- With the default buckets, the score runs from **−100** (every respondent a
+  detractor) to **+100** (every respondent a promoter). Custom weights change the
+  range — a bucket weighted **+2** raises the ceiling to **+200** — which is why
+  the ⓘ tooltip states the range for each question.
+- **Above zero** means more promoters than detractors; **below zero**, the
+  reverse. Passives count towards the respondents but add nothing to the score,
+  so a large passive share pulls the score towards zero.
+- The score is not a percentage and is not on the same footing as the **Final
+  Rating** — don't average or compare the two.
+- Compare scores only within one bucket set.
+
+Flagging a question as NPS and setting its buckets is done on Feedback Question
+Master — see
+[NPS Questions](/docs/academics/feedback/feedback-question-master#nps-questions)
+for the bucket configuration.
+
+## General / Course Exit Tab
+
+When the selected Feedback Type is filed under **General Feedback** or **Course
+Exit Feedback**, the middle tab reads **General / Course Exit**. Both Modes share
+this one layout; the Type you select decides which survey it shows, and the two
+are never mixed.
+
+Unlike the Course Teacher Feedback tab, this one is a per-question summary of how
+students answered. **It has no overall or combined score** — there is no Final
+Rating here.
+
+### Controls
+
+| Field | Notes |
+| --- | --- |
+| **Showing** | Read-only. The selected Type and its Mode, for example *General - General Feedback* or *Exit Feedback - Course Exit Feedback*. |
+| **Breakdown by** | **None**, **College**, **Course** or **Year Level**. Adds a completion table split by that dimension. |
+| **Sort groups** | Orders the rows of that table: **Weakest First**, **Strongest First**, **Most Respondents** or **Name A–Z**. |
+
+### Participation tiles
+
+The same four tiles as the Dashboard tab — **TOTAL ELIGIBLE**, **SUBMITTED**,
+**PENDING** and **COMPLETION %** — sit at the top of this tab, with the same
+hover explanations.
+
+<Callout type="info">
+  Eligibility is counted **once per student**, not once per student × subject. A
+  student who takes six subjects counts once in **Total Eligible**, and once in
+  **Submitted** when they answer.
+</Callout>
+
+### Breakdown by and Sort groups
+
+Choosing **College**, **Course** or **Year Level** in **Breakdown by** adds a
+**Completion by College** (or **by Course**, or **by Year Level**) table below the
+tiles. The header shows how many groups it holds, for example *6 courses*.
+
+| Column | Notes |
+| --- | --- |
+| **COLLEGE** / **COURSE** / **YEAR LEVEL** | The group. The first row, **All students**, is the total for the whole selection. |
+| **ELIGIBLE** | Eligible students in the group. |
+| **SUBMITTED** | Students in the group who have submitted. |
+| **PENDING** | Eligible − Submitted. |
+| **COMPLETION** | A progress bar and the group's completion percentage. |
+
+**Sort groups** reorders the group rows; **All students** always stays at the
+top.
+
+| Sort groups | Order |
+| --- | --- |
+| **Weakest First** | Lowest completion first — the groups to chase. |
+| **Strongest First** | Highest completion first. |
+| **Most Respondents** | Most submissions first. |
+| **Name A–Z** | Alphabetical by group name. |
+
+Set **Breakdown by** back to **None** to hide the table.
+
+### Submissions over time
+
+A line chart plots submissions per day across the activity window, with the
+window's dates in the corner (for example *18 May - 5 Nov window*). Hover over a
+point to see that day's count. Use it to see when students answered — whether a
+reminder produced a jump, or whether submissions have stalled with days still
+left in the window.
+
+### Question cards
+
+Each question gets its own card, headed with its **Q number** and text:
+
+| Question's answers | What the card shows |
+| --- | --- |
+| **Options** (objective) | The number of respondents, a **TOP BOX** figure — the share choosing the highest-valued option — and a 100% stacked bar with one chip per option giving its count and share. A two-option question (*Yes / No*) shows as a two-segment bar. |
+| **Descriptive** (free text) | No chart. The number of responses, a scrollable list of the answers, a **Search responses** box, and an **Export** button that downloads the answers to Excel. |
+
+The **TOP BOX** on each card is read on its own. It is not rolled up with other
+questions into any overall figure on this tab.
+
+## Excel Report Tab
+
+The **Excel Report** tab holds two downloadable reports for the loaded survey.
+Switch between them with the **Student Wise** and **Course Wise** buttons; each has
+its own **Download Excel** button.
+
+**Student Wise Report** lists every eligible student — **SR NO**, **STUDENT ID**,
+**STUDENT NAME**, **CAMPUS**, **COLLEGE**, **COURSE**, **STATUS** and **SUBMITTED
+DATE**. Use it for a downloadable list of who has and has not answered.
+
+**Course Wise Report** gives completion per course and year-semester:
+
+| Column | Notes |
+| --- | --- |
+| **Campus** / **College** / **Course** | The group. |
+| **Semester** | The year-semester, for example **Y1S2**. A course appears once per semester in scope. |
+| **Total Eligible** | Eligible students in that course and semester. |
+| **Submitted** | How many of them have submitted. |
+| **Pending** | Total Eligible − Submitted. |
+| **Completion %** | Submitted ÷ Total Eligible × 100, shown with decimals — 4 of 6,630 reads **0.06%**, not 0%. |
+
+Until **Search** has been clicked, the tab shows *"Use the filters above and click
+Search to generate the report."*
+
+## Key Scenarios
+
+**Halfway through the window, completion is low.**
+On the **Dashboard** tab, check **Completion by College** to see which college is
+behind. In **Student Feedback Status**, search to narrow the list, tick the
+pending students, check **LAST REMINDER SENT**, and click **Send Reminder to
+Selected** with **SIS Notification** and **Email Notification** ticked.
+
+**A general or course exit survey needs chasing course by course.**
+On the **General / Course Exit** tab, set **Breakdown by** to **Course** and
+**Sort groups** to **Weakest First**. The courses at the top of the table are the
+ones to remind first.
+
+**A dean wants one teacher's evaluation for one subject.**
+On the **Course Teacher Feedback** tab, set **Grouping level** to **Teacher
+View**, pick the **Teacher** and the **Subject**. Read the **Final Rating**, each
+question's **TOP BOX**, and the **Count matrix**. Leave **Subject** at **Please
+Select** to see the teacher across every subject.
+
+**The VP Academics wants a college-wide picture.**
+Set **College** in the filters, click **Search**, and set **Grouping level** to
+**College Summary**.
+
+**The form mixes a 4-point and a 5-point scale.**
+Expect a **Scale 1** and a **Scale 2** panel, each with its own Final Rating and
+Count matrix. Report them separately — there is no combined rating.
+
+**Someone needs every student's answer in a file.**
+That is not this page. Generate the
+[Feedback Report](/docs/academics/feedback/feedback-report), or use its
+question-wise report for one question.
+
+## Common Errors
+
+**Nothing loads after choosing the filters.**
+**Session** and **Feedback Type** are both required, and the dashboard only loads
+when you click **Search**.
+
+**The Feedback Type dropdown is empty, or the survey I want is missing.**
+Only **Active** Types appear. Check the Type on
+[Feedback Type](/docs/academics/feedback/feedback-type) and make sure **Active
+Status** is ticked.
+
+**A student says they answered, but they still show as Pending.**
+Only submitted responses count. A student who pressed **Save Draft** but never
+**Submit Feedback** is still pending.
+
+**I can't tick a student, or their Send Reminder button is dimmed.**
+The student has already submitted. Reminders only go to **Pending** students.
+
+**The Top Box looks wrong for one question.**
+Check the question's Answer Options on Feedback Question Master. The top box is
+whichever option has the highest **Value** — if the values are reversed, or the
+best answer is not the highest value, the top box is the wrong option.
+
+**The respondent count differs between questions.**
+That is expected. Each question's Top Box and **Total respondents** count only
+the students who answered that question, so an optional question can have fewer.
+
+**There are several Final Ratings instead of one.**
+The form uses more than one answer scale, so the dashboard rates each scale
+separately. To get one Final Rating, put every scored question on the same scale
+on Feedback Question Master.
+
+**A student says they never got the reminder.**
+For email, ask them to check their spam folder and confirm the email address on
+their record. For SIS, the reminder appears in the notification tray when they
+log in.
+
+## Frequently Asked Questions
+
+**What is the difference between the Feedback Dashboard and the Feedback Report?**
+The dashboard is for working on screen — completion, reminders, and charts of the
+answers. The [Feedback Report](/docs/academics/feedback/feedback-report) is the
+formatted workbook of the response data, used for review and submission.
+
+**How is Completion % calculated?**
+Submitted ÷ Total Eligible × 100, shown to two decimal places.
+
+**Can I choose SIS or email for a reminder, or does it follow the activity's settings?**
+You choose each time. The **Send reminder** modal offers **SIS Notification** and
+**Email Notification** on every send. The activity's own notification toggles
+only control the automatic notice on the Start Date.
+
+**What does a blank Last Reminder Sent mean?**
+The student has never been reminded.
+
+**How often should I remind a student?**
+Not more than once a day. Check **LAST REMINDER SENT** before sending — that is
+what the column is for.
+
+**What is the difference between Teacher View and College Summary?**
+They are the same report, grouped differently. **Teacher View** shows one
+teacher's results; **College Summary** shows the whole selection's.
+
+**What does Top Box mean?**
+The share of the students who answered a question who chose its highest-valued
+option — on a 4-point scale, the share who chose the 4.
+
+**How is the Final Rating calculated?**
+It is the plain average of the Top Box of every scored question on one answer
+scale, with each question counting equally. NPS questions are left out, and a
+form with several scales gets one Final Rating per scale.
+
+**Why don't NPS questions count toward the Final Rating?**
+By design. An NPS score measures something different from a top-box rating, so
+NPS questions are always excluded from **Top Box** and **Final Rating** and shown
+under **NPS items** instead.
+
+**Why is there no overall score on the General / Course Exit tab?**
+By design. General and course exit surveys mix unrelated questions, so each
+question is read on its own card.
+
+**What does Sort groups do?**
+It orders the rows of the **Breakdown by** table — weakest or strongest
+completion first, most respondents first, or alphabetically. It needs **Breakdown
+by** set to something other than **None**.

@@ -1,0 +1,606 @@
+---
+title: Feedback Question Master
+---
+
+# Feedback Question Master
+
+## Overview
+
+The **Feedback Question Master** page is where the questions of a survey are
+written. Each question belongs to one **Feedback Type**, and carries its own
+answer format, its position on the form, whether it must be answered, and — for
+questions answered from a set of choices — the list of answers and their values.
+On a **Course Teacher Feedback** survey, a Linear Scale question can also be set up
+as an **NPS question**, with its own scoring buckets.
+
+It is Stage 2 of the [Survey / Feedback Module Process](/docs/processes/survey-feedback):
+the [Feedback Type](/docs/academics/feedback/feedback-type) must exist first, and
+the questions saved here are what
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping)
+attaches to a Type and Semester afterwards.
+
+<Callout type="important">
+  Saving a question here does not put it on anyone's form. A question only reaches
+  students once it has been mapped to a Feedback Type and Semester on **FeedBack
+  Question Mapping**, and a matching
+  [Feedback Activity](/docs/academics/feedback/feedback-activity) is **Started** and
+  inside its date window.
+</Callout>
+
+<Callout type="info">
+  The answers saved here are exactly what the student sees. The
+  [FeedBack Form](/docs/academics/feedback/feedback-form) renders each question's
+  own Answer Options — labels, order and scale — so the form is only as right as
+  the options entered on this page. The heading on the page itself reads
+  **Feedback Question master**; it is the same page.
+</Callout>
+
+## Prerequisites
+
+Before using this page, make sure the following are in place:
+
+- The **Feedback Type** the questions belong to has been created on
+  [Feedback Type](/docs/academics/feedback/feedback-type) and is **Active**. Inactive
+  Types do not appear in this page's dropdown.
+- To write NPS questions, that Feedback Type's **Feedback Mode** is **Course Teacher
+  Feedback**. The NPS option does not appear for any other Mode.
+- You know the answer scale each question should use — the answer labels and the
+  value behind each one — and, for NPS questions, how the scale divides into
+  buckets.
+- For bulk entry of Objective and Descriptive questions, the questions are prepared
+  in the blank sheet from the **Upload Feedback Question** panel (see
+  [Uploading Questions from Excel](#uploading-questions-from-excel)).
+- You have access to **Others → Feedback Question Master**.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **Feedback Question Master**.
+
+The page opens on the question form, with the **Upload Feedback Question** panel on
+the right and the **Feedback Question List** of saved questions below.
+
+## Understanding the Page
+
+The page has four parts: the question form at the top, the **Answer Options** (and,
+for NPS questions, **NPS Bucket Configuration**) sections under it, the **Upload
+Feedback Question** panel on the right, and the **Feedback Question List** at the
+bottom.
+
+### The question form
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Feedback Type** | Yes | The survey the question belongs to. Lists only **Active** Types from the Feedback Type page. |
+| **Feedback Question** | Yes | The question text exactly as students will see it. Maximum 500 characters — the box reads *Please Enter Feedback Question (Max. 500 char)* until you type. |
+| **Ans. Option Type :** | Yes | How the question is answered: **Objective**, **Descriptive** or **Linear Scale**. See the table below. |
+| **Sequence No. :** | Yes | The question's position on the form. Questions are shown in Sequence No. order. |
+| **Active Status** | — | Checked by default. Unchecking it takes the question out of circulation without deleting it. |
+| **Check for Mandatory** | — | Checked by default. A mandatory question must be answered before the student can submit. Uncheck it to make the question optional. |
+| **Is this an NPS question?** | — | Appears only when the selected Feedback Type's Mode is **Course Teacher Feedback** and **Ans. Option Type** is **Linear Scale**. Ticking it turns the question into an NPS item and opens the **NPS Bucket Configuration** grid. See [NPS Questions](#nps-questions). |
+
+A legend under the form — *Checked:Status - Active*, *UnChecked:Status -
+DeActive* — is a reminder of what the checkboxes mean. **Submit** saves the
+question, and **Cancel** clears the form. A saved question shows *Feedback
+Question added successfully!*.
+
+The three answer types:
+
+| Ans. Option Type | What the student does | Answer Options |
+| --- | --- | --- |
+| **Objective** | Picks one answer from a list. | Yes |
+| **Descriptive** | Types a free-text answer. | No — the student gets a text box. |
+| **Linear Scale** | Picks a point on a numbered rating scale — for example *On a scale of 0 to 10…*. Every answer carries a numeric value. This is the type NPS questions use. | Yes |
+
+### Answer Options
+
+For **Objective** and **Linear Scale** questions, an **Answer Options** section
+appears under the form. Each row is one answer the student can pick:
+
+| Column | Notes |
+| --- | --- |
+| **Sr.No.** | The row number. Answers appear on the form in this order. |
+| **Answers** | The label the student sees — for example *Excellent*. |
+| **Value** | The number behind that label — for example *5*. The box hints *0-100*. Values are what the dashboards and scores work from. |
+| *(delete icon)* | Removes the row. |
+
+Click **Add New Option** to add a row. A note above the table sets the rule for
+values:
+
+> **Note (Value Range):** Greater value = Higher rating | Lesser value = Lower rating
+
+with the example *Excellent = 5 (max), Very Poor = 1 (min)*. Always give the best
+answer the highest value. A typical five-point scale looks like this:
+
+| Answers | Value |
+| --- | --- |
+| Excellent | 5 |
+| Good | 4 |
+| Average | 3 |
+| Poor | 2 |
+| Very Poor | 1 |
+
+On an NPS question, **Value** is mandatory on every row — the buckets are value
+ranges, so an answer without a value could not be placed in one.
+
+<Callout type="info">
+  Fill in **Value** on every rated question. The Course Teacher Feedback dashboard's
+  **Top box %** is the share of respondents who chose a question's
+  **highest-value** answer, and the **Final Rating** is the average of those
+  percentages — both read the values entered here. If the values run the wrong way,
+  the top box is the worst answer.
+</Callout>
+
+### NPS Bucket Configuration
+
+The **NPS Bucket Configuration** section appears under **Answer Options** when **Is
+this an NPS question?** is ticked, and disappears again when it is unticked.
+
+| Column | Notes |
+| --- | --- |
+| **Bucket Name** | The name of the group of answers — for example *Promoter*. |
+| **Min Value** | The lowest answer **Value** that falls in this bucket. |
+| **Max Value** | The highest answer **Value** that falls in this bucket. |
+| **Weight** | How much this bucket counts towards the NPS score. Can be negative, zero or positive. |
+| *(delete icon)* | Removes the bucket. |
+
+Two buttons sit under the grid:
+
+- **+ Add Bucket** adds a row. There is no limit on how many buckets a question
+  has.
+- **Reset to classic NPS** puts the grid back to the three default buckets,
+  discarding any changes.
+
+The grid is pre-filled with the classic buckets the moment the box is ticked:
+
+| Bucket Name | Min Value | Max Value | Weight |
+| --- | --- | --- | --- |
+| **Detractor** | 0 | 6 | −1 |
+| **Passive** | 7 | 8 | 0 |
+| **Promoter** | 9 | 10 | 1 |
+
+These defaults suit a 0–10 scale. On any other scale, change the ranges to match
+the question's own Answer Option values.
+
+### Upload Feedback Question
+
+The panel on the right imports questions in bulk from Excel. It holds a note —
+*Only Objective and Descriptive Ans. Option Types are supported via Excel upload* —
+a **Download Blank Sheet** button, a file chooser, and **Upload(Excel)**. See
+[Uploading Questions from Excel](#uploading-questions-from-excel).
+
+### Feedback Question List
+
+Every saved question appears in the **Feedback Question List** at the bottom of the
+page:
+
+| Column | Notes |
+| --- | --- |
+| **Action** | The edit icon, which opens the question in the form above. |
+| **Feedback Type** | The survey the question belongs to. |
+| **Feedback Question** | The question text. |
+| **Ans. Option Type** | **Objective**, **Descriptive** or **LinearScale**. |
+| **Seq. No.** | The question's Sequence No. |
+| **Mandatory** | **YES** or **NO**. |
+| **NPS** | **YES** for NPS questions, **NO** otherwise. |
+| **Active Status** | **ACTIVE** or **INACTIVE**. |
+
+Use **Show entries** to change the page size, **Search** to find a question —
+searching on the Feedback Type name lists one survey's questions together — and
+**Export** to download the list.
+
+### Is Consider for Calculation? — removed
+
+Earlier versions of this page had an **Is Consider for Calculation?** checkbox
+between **Sequence No.** and **Active Status**. It has been removed. It saved a
+value but nothing ever read it, so it never changed any score — ticking or unticking
+it made no difference. Scoring works from each question's Answer Option **Values**
+instead, and NPS questions are scored separately through their buckets. If a
+training document or an old screenshot still shows the checkbox, it is out of date.
+
+## Adding a Question
+
+<Steps>
+
+#### Choose the Feedback Type
+
+Select the survey the question belongs to from **Feedback Type**. If the Type you
+need is missing, it is either not created yet or set to Inactive — fix it on
+[Feedback Type](/docs/academics/feedback/feedback-type) first.
+
+#### Write the question
+
+Type the question in **Feedback Question**, exactly as students should read it, in
+500 characters or fewer.
+
+#### Choose the answer format
+
+Set **Ans. Option Type** to **Objective** for a list of answers, **Linear Scale**
+for a numbered rating scale, or **Descriptive** for a free-text answer.
+
+#### Set its position and rules
+
+Enter the **Sequence No.** for where the question should sit on the form. Leave
+**Check for Mandatory** ticked if every student must answer it, and leave **Active
+Status** ticked so it can be mapped and shown.
+
+#### Enter the answer options
+
+For an **Objective** or **Linear Scale** question, fill the **Answer Options**
+table with one row per answer — the label under **Answers**, its number under
+**Value** — clicking **Add New Option** for each extra row. Enter them in the order
+they should appear, and give the best answer the highest value. Skip this step for
+a **Descriptive** question.
+
+#### Submit
+
+Click **Submit**. The question appears in the **Feedback Question List**.
+
+</Steps>
+
+Repeat for each question in the survey, then attach them to a Type and Semester on
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping).
+
+## NPS Questions
+
+An NPS (Net Promoter Score) question is one rated question whose answers are
+grouped into buckets — typically *Detractors*, *Passives* and *Promoters* — and
+turned into a single score, separate from the survey's other ratings. The classic
+example is *"On a scale of 0 to 10, how likely are you to recommend this class to
+other students?"*
+
+NPS is available only on **Course Teacher Feedback** surveys, and only on **Linear
+Scale** questions. On a Feedback Type whose Mode is **General Feedback** or
+**Course Exit Feedback**, the **Is this an NPS question?** checkbox is not shown.
+
+### Setting up an NPS question
+
+<Steps>
+
+#### Start a Course Teacher Feedback Linear Scale question
+
+Select a **Feedback Type** whose Mode is **Course Teacher Feedback**, write the
+question, and set **Ans. Option Type** to **Linear Scale**. The **Is this an NPS
+question?** checkbox appears on the form.
+
+#### Tick Is this an NPS question?
+
+The **NPS Bucket Configuration** grid opens under **Answer Options**, already
+filled with the Detractor, Passive and Promoter buckets.
+
+#### Enter the answer scale
+
+Fill the **Answer Options** table with the scale students will answer on. **Value**
+is mandatory on every row of an NPS question. The scale and its labels are yours to
+choose — a 0–10 scale with plain numbers, or a shorter scale with worded labels,
+both work. Students see exactly these answers on the form, not a fixed 0–10 set.
+
+#### Adjust the buckets
+
+Make the buckets cover the scale you entered. Edit **Min Value**, **Max Value** and
+**Weight** on each row, click **+ Add Bucket** for extra buckets, and delete any you
+don't need. Every answer value should fall in exactly one bucket, with no gaps and
+no overlaps. If the grid gets muddled, **Reset to classic NPS** restores the three
+defaults.
+
+#### Submit
+
+Click **Submit**. The question shows **YES** in the **NPS** column of the list, and
+is mapped and shown on the form like any other question.
+
+</Steps>
+
+### How the NPS score is calculated
+
+Each NPS question gets its own score, shown on the dashboard as a **weighted
+score**:
+
+> **NPS score = Σ (bucket weight × % of respondents in that bucket)**
+
+The percentages are out of the students who answered that question. The weights
+and ranges are read live from the question's **NPS Bucket Configuration** grid each
+time the score is calculated. Nothing is hardcoded: change a bucket's weight or
+range and the score changes with it, with no other setup.
+
+With the default buckets, the weights are −1, 0 and +1, so the formula comes out to
+the familiar *% Promoters − % Detractors*, on a scale from −100 to +100.
+
+### Worked example
+
+A Course Teacher Feedback survey asks *"On a scale of 0 to 10, how likely are you to
+recommend this class to other students?"*, with the default buckets. Forty students
+answer:
+
+| Bucket | Answers in range | Students | % of respondents | Weight | Weight × % |
+| --- | --- | --- | --- | --- | --- |
+| **Detractor** | 0–6 | 8 | 20% | −1 | −20 |
+| **Passive** | 7–8 | 12 | 30% | 0 | 0 |
+| **Promoter** | 9–10 | 20 | 50% | +1 | +50 |
+| **Total** | | 40 | 100% | | **+30** |
+
+The question's NPS score is **30.0**.
+
+Now suppose the college decides Passives should count for something and changes the
+**Passive** weight from 0 to 0.5. With the same forty answers, the Passive row
+becomes 0.5 × 30 = 15, and the score becomes −20 + 15 + 50 = **45.0**. No answers
+change — only the grid did.
+
+Buckets are not limited to three. A fourth bucket — say *Advocate*, 10 to 10, weight
+2, with Promoter narrowed to 9–9 — is added with **+ Add Bucket** and counted the
+same way.
+
+The same approach works on a shorter scale. On a five-point question valued 1–5,
+for example, buckets of 1–2 (Detractor, −1), 3 (Passive, 0) and 4–5 (Promoter, 1)
+cover the whole scale.
+
+### Where NPS questions appear — and where they don't
+
+- **They are always left out of Top box % and Final Rating.** An NPS score measures
+  something different from a top-box rating, so NPS questions are excluded from both
+  automatically. There is no setting to include them.
+- **They get their own section on the dashboard.** The Course Teacher Feedback tab
+  of the [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) shows each
+  NPS question's weighted score, with the share of answers in each bucket, apart
+  from the Final Rating and the count matrix.
+- **On the form they use their own answer scale.** Students answer from the
+  question's own Answer Options, like any other rated question.
+
+### Keeping scales and buckets consistent
+
+The Course Teacher Feedback dashboard groups questions by answer scale. Questions
+that share exactly the same answers and values are rated together under one
+**Scale**, with one **Final Rating** and one count matrix. Questions on a different
+scale get a separate Scale group with its own Final Rating, because averaging
+across different scales would not be comparable. NPS questions are grouped the same
+way into **Bucket sets**, one per distinct set of buckets.
+
+The labels count, not just the values: *5 = Excellent* and *5 = Very Good* make two
+different scales. So:
+
+- Give every question that should be rated together **identical** answers and
+  values, spelled the same way.
+- Give every NPS question on a survey the same buckets, so their scores sit in one
+  Bucket set and can be compared.
+
+<Callout type="info">
+  If the dashboard shows more Scale groups than you expected — each with one
+  question — the answers were typed slightly differently on each question. Edit the
+  questions so their Answer Options match exactly.
+</Callout>
+
+## Uploading Questions from Excel
+
+For a long survey, the **Upload Feedback Question** panel imports many questions at
+once.
+
+<Callout type="important">
+  Only **Objective** and **Descriptive** questions can be uploaded. **Linear Scale**
+  questions — and so every NPS question — must be added one at a time on the form.
+</Callout>
+
+The blank sheet is an Excel workbook with three tabs:
+
+| Tab | What it is for |
+| --- | --- |
+| **Feedback Questions** | The row data — one row per question. This is the only tab you fill in. |
+| **Feedback Type** | The list of valid Feedback Types, taken from your saved records. |
+| **Ans Option Type** | The two values the upload accepts, `Objective` and `Descriptive`. |
+
+The **Feedback Questions** tab has six columns:
+
+| Column | Notes |
+| --- | --- |
+| **Feedback Type** | Must match a value on the **Feedback Type** tab exactly. |
+| **Feedback Question** | The question text as students will see it. |
+| **Ans Option Type** | `Objective` or `Descriptive`. |
+| **Sequence No** | The question's position on the form. |
+| **Check for Mandatory** | `TRUE` or `FALSE`. |
+| **Answer Options** | All answers in one cell, as `Text:Value;Text:Value` — a colon between label and value, a semicolon between answers. Leave blank for Descriptive rows. |
+
+A filled-in sheet looks like this:
+
+| Feedback Type | Feedback Question | Ans Option Type | Sequence No | Check for Mandatory | Answer Options |
+| --- | --- | --- | --- | --- | --- |
+| Course Feedback SY 25-26 SEM II | The teacher explains the lesson clearly. | Objective | 1 | TRUE | `Excellent:5;Good:4;Average:3;Poor:2;Very Poor:1` |
+| Course Feedback SY 25-26 SEM II | What should the teacher keep doing? | Descriptive | 2 | FALSE | |
+
+<Steps>
+
+#### Download the blank sheet
+
+In the **Upload Feedback Question** panel, click **Download Blank Sheet**.
+
+#### Fill in the Feedback Questions tab
+
+Add one row per question using the six columns above. Copy Feedback Type values
+from the **Feedback Type** tab rather than retyping them, so they match exactly.
+
+#### Upload
+
+Choose the saved file with the file chooser, then click **Upload(Excel)**. Valid
+rows are created as questions and appear in the **Feedback Question List**.
+
+</Steps>
+
+<Callout type="important">
+  Invalid or incomplete rows are rejected outright — the upload does not create a
+  half-finished question from them. After uploading, compare the **Feedback Question
+  List** against your sheet, then fix and re-upload any rows that are missing.
+</Callout>
+
+## Editing a Question
+
+To change a saved question, click the edit icon in its **Action** column, make the
+change in the form, and click **Submit**.
+
+<Callout type="info">
+  Not every row in the list shows an edit icon. If a question you need to change has
+  no icon, raise a support ticket with the Feedback Type and the question text
+  rather than creating a duplicate.
+</Callout>
+
+**Changing the wording after responses exist.** Editing a question updates it for
+future submissions only. Responses already recorded against the original wording
+are kept as they are and continue to show under the original text in the export.
+If the old and new versions need to be reported side by side, don't edit — create a
+new question with the new wording, map it in place of the old one (tick the new
+question and the others that stay, untick the old one), and uncheck **Active
+Status** on the old one.
+
+**Retiring a question.** Questions are not deleted, because deleting one would
+orphan the responses already recorded against it. To stop using a question, edit
+it and uncheck **Active Status**. The list then shows it as **INACTIVE**.
+
+**Adding a question to a live survey.** Author it here, then map it to the same
+Type and Semester on
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping),
+ticking it **together with** the questions already mapped there — saving it on its
+own sets the others to **Inactive**. It
+appears straight away for students who have not yet submitted; students who already
+submitted are not asked again.
+
+<Callout type="warning">
+  Changing an NPS question's buckets changes its score — including for answers
+  already collected, because the score is always calculated from the current grid.
+  Settle the buckets before the survey opens, and treat any later change as a
+  deliberate re-scoring.
+</Callout>
+
+## Key Scenarios
+
+**Scenario 1 — Building a teacher evaluation with an NPS question**
+A college's academic affairs office is setting up the end-of-term teacher
+evaluation under a Feedback Type filed as Course Teacher Feedback. They write ten
+Objective questions, all with the same five answers valued 5 to 1, and one
+Descriptive question for comments. For the last rated question — *"On a scale of 0
+to 10, how likely are you to recommend this class to other students?"* — they
+choose **Linear Scale**, tick **Is this an NPS question?**, enter answers 0 to 10
+with matching values, and keep the default buckets. On the dashboard, the ten rated
+questions sit under one Scale with one Final Rating, and the recommendation
+question shows separately as a weighted NPS score.
+
+**Scenario 2 — Uploading a long general survey**
+The guidance office has a 40-question student wellness survey filed under General
+Feedback, all Objective or Descriptive. Rather than type each one in, they click
+**Download Blank Sheet**, paste the questions into the Feedback Questions tab with
+their answer options in `Text:Value;Text:Value` form, and upload. Three rows don't
+appear in the list afterwards — each had a Feedback Type spelled slightly
+differently from the picklist. They correct the spelling and upload those three
+rows again.
+
+**Scenario 3 — A school wants NPS on a five-point scale**
+A campus prefers a five-point agreement scale over 0–10 for its recommendation
+question. The admin chooses **Linear Scale**, ticks **Is this an NPS question?**,
+enters *Strongly Disagree* through *Strongly Agree* with values 1 to 5, then edits
+the bucket grid to 1–2 Detractor (−1), 3 Passive (0) and 4–5 Promoter (1). The
+student form shows the five worded answers, and the score is still calculated from
+the buckets.
+
+**Scenario 4 — A question was worded wrongly mid-survey**
+Halfway through the window, a department head notices a question says "laboratory"
+on a lecture-only survey. The answers so far still matter, so instead of editing
+the text, the admin creates a corrected question, maps it in place of the old one,
+and unchecks **Active Status** on the original. Both versions stay reportable.
+
+## Common Errors
+
+**The Feedback Type I need is not in the dropdown**
+The Type is either not created yet or set to Inactive. Only Active Types appear
+here. Check it on [Feedback Type](/docs/academics/feedback/feedback-type), and
+re-check **Active Status** if it was retired.
+
+**The "Is this an NPS question?" checkbox is not showing**
+Two things must both be true: the selected Feedback Type's Mode is **Course Teacher
+Feedback**, and **Ans. Option Type** is **Linear Scale**. NPS is not offered on
+General Feedback or Course Exit Feedback surveys — this is by design, not a fault.
+Check the Type's Mode on the Feedback Type page and the answer type on the form.
+
+**An NPS question will not save**
+One or more Answer Option rows has no **Value**. On an NPS question, Value is
+mandatory on every row. Fill in the missing values and click **Submit** again.
+
+**Linear Scale questions won't go through the Excel upload**
+Only Objective and Descriptive questions can be uploaded — the note on the
+**Upload Feedback Question** panel says so. Add Linear Scale
+questions, including all NPS questions, one at a time on the form.
+
+**Some questions are missing after an Excel upload**
+Those rows were rejected as invalid or incomplete. The usual causes are a Feedback
+Type that doesn't match the picklist exactly, an **Ans Option Type** other than
+`Objective` or `Descriptive`, a **Check for Mandatory** value other than `TRUE` or
+`FALSE`, or **Answer Options** not in `Text:Value;Text:Value` form. Fix the rows and
+upload them again.
+
+**Students see the wrong answers**
+The form shows whatever Answer Options are saved against the question here — for
+uploaded questions, whatever was in the sheet's **Answer Options** cell. Open the
+question and check its **Answers** and **Value** rows first.
+
+**A saved question is not on the student's form**
+Saving here is not enough. Check that the question is **Active**, that it is mapped
+for the student's Feedback Type and Semester on **FeedBack Question Mapping**, and
+that the matching Feedback Activity is Started and inside its window.
+
+**The dashboard splits questions into many small Scale groups**
+The questions' answers don't match exactly — a different label, spelling or value
+on even one answer makes a separate scale. Edit the questions so every question
+that should be rated together has identical Answer Options.
+
+**The top box shows the worst answer**
+The values run the wrong way. Top box % counts the highest-value answer, so the
+best answer must carry the highest value — as the note above the Answer Options
+table says, greater value means higher rating.
+
+## Frequently Asked Questions
+
+**What is the difference between Objective, Linear Scale and Descriptive?**
+**Objective** questions are answered by picking one answer from a list.
+**Linear Scale** questions are answered by picking a point on a numbered rating
+scale, where every answer has a numeric value; NPS questions use this type.
+**Descriptive** questions are answered in free text and have no answer options.
+
+**Do I have to fill in Value on every answer option?**
+It is enforced on NPS questions. Fill it in on any question you want scored anyway,
+because Top box % and Final Rating work from the values, and give the best answer
+the highest value.
+
+**Why can't I see the NPS checkbox?**
+It only appears on a Feedback Type whose Mode is **Course Teacher Feedback**, and
+only when **Ans. Option Type** is **Linear Scale**.
+
+**Do NPS questions count towards the Final Rating?**
+No. NPS questions are always excluded from **Top box %** and **Final Rating**, and
+shown with their own weighted scores in a separate NPS section of the Course Teacher
+Feedback dashboard.
+
+**Can I have more than three buckets, or different weights?**
+Yes. Click **+ Add Bucket** for as many rows as you need, delete the ones you don't,
+and set any weight. The score is calculated from whatever the grid holds.
+**Reset to classic NPS** puts the three defaults back.
+
+**Does an NPS question have to use a 0–10 scale?**
+No. The buckets divide whatever scale you enter in the question's Answer Options,
+and students see those answers, not a fixed 0–10 set. The default buckets are set
+for 0–10, so adjust them when you use a different scale.
+
+**If I change a bucket's weight, do I need to ask anyone to recalculate?**
+No. The score is read live from the grid, so it updates on its own.
+
+**What happened to the "Is Consider for Calculation?" checkbox?**
+It has been removed. It never affected any score. Scoring now works from each
+question's Answer Option values, with NPS questions scored separately through their
+buckets.
+
+**Can I upload NPS questions in bulk?**
+No. The Excel upload accepts only Objective and Descriptive questions, and NPS
+questions are Linear Scale. Add them one at a time on the form.
+
+**What happens to existing answers if I reword a question?**
+They are kept, and continue to show under the original wording in the export. The
+new wording applies to future submissions. To keep both versions reportable, create
+a new question and deactivate the old one instead.
+
+**Can I delete a question?**
+No — questions are kept so that their responses are not orphaned. Uncheck **Active
+Status** to retire one.

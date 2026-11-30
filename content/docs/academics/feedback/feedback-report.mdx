@@ -1,0 +1,288 @@
+---
+title: Feedback Report
+---
+
+# Feedback Report
+
+## Overview
+
+The **Feedback Report** is the formatted Excel download of Student Feedback Form
+results. It is not a page of its own: it is a **Report Type** on **Subject
+Registration Report**, the same Academics report page that produces the Retention
+Policy Report and other academic exports. You choose **Feedback Report**, narrow it
+to a session, campus and college, and the SIS downloads a multi-sheet workbook of
+the responses.
+
+The workbook holds the same responses laid out several ways:
+
+- **Feedback Report** — every submitted response in one sheet, across all
+  Feedback Modes, one column per question.
+- **Question Wise Feedback** — one row per student per question, with the question
+  text and the answer side by side. This is the sheet to use when you need to drill
+  into a single question.
+- **Course Teacher Feedback**, **General Feedback** and **Course Exit Feedback** —
+  one sheet per Feedback Mode. The **Course Teacher Feedback** sheet includes a
+  **SUBJECT** and a **TEACHER** column, so each response can be read against the
+  faculty member who taught the subject.
+
+Every sheet except **Question Wise Feedback** carries an **AVG_RATING** column for
+each response. The workbook is the output used for faculty review and
+accreditation submissions.
+
+This is the last stage of the [Survey / Feedback Module
+Process](/docs/processes/survey-feedback). Everything the report contains was set
+up on the earlier pages, from [Feedback Type](/docs/academics/feedback/feedback-type)
+through [FeedBack Form](/docs/academics/feedback/feedback-form).
+
+<Callout type="important">
+  The Feedback Report is one of several ways to get at survey results, and they
+  answer different questions. Use the [Feedback
+  Dashboard](/docs/academics/feedback/feedback-dashboard) to work on screen and to
+  see who has not submitted, the **Excel Report** on [Feedback
+  Activity](/docs/academics/feedback/feedback-activity) for the full raw dataset, and
+  this report for a filtered, formatted workbook. See [Choosing the Right
+  Output](#choosing-the-right-output) below.
+</Callout>
+
+## Prerequisites
+
+Before generating the report, make sure the following are in place:
+
+- The survey has been run end to end: a **Feedback Type** with mapped questions,
+  and a **Feedback Activity** scheduled for the college you are reporting on.
+- Students have **submitted** their responses on **FeedBack Form**. Only **Submit
+  Feedback** records a response for reporting; a form left at **Save Draft** does
+  not appear in the workbook. A submitted response appears in the report straight
+  away — there is no wait for the activity window to close.
+- You have access to **Subject Registration Report**.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Sectioning**.
+3. From the dropdown, select **Subject Registration Report**.
+4. In **Report Type**, select **Feedback Report**.
+
+## Understanding the Page
+
+### Feedback Report filters
+
+Selecting **Feedback Report** in **Report Type** shows these filters:
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Report Type** | Yes | Set to **Feedback Report**. The other values on this dropdown produce unrelated academic reports |
+| **Session** | Yes | The academic session the survey ran in, for example *SY 25-26 SEM I* |
+| **Campus** | Yes | The campus to report on |
+| **College** | Yes | The college to report on |
+| **Course** | No | Narrows the report to one or more courses within the college. Leave blank for the whole college |
+| **Semester** | No | Narrows the report to a year-semester such as **Y1S1** |
+| **Subject Type** | No | Narrows the report by the type of subject |
+| **Subjects** | No | Narrows the report to specific subjects — most useful for **Course Teacher Feedback**, which is answered per subject |
+
+### The workbook
+
+The download is a single Excel workbook named **Feedback Report**. Its sheets, in
+order:
+
+| Sheet | Rows | Columns |
+| --- | --- | --- |
+| **Feedback Report** | One per submitted response, across every Feedback Mode in scope | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK MODE**, **FEEDBACK TYPE**, **SUBJECT**, then **Q1**, **Q2** … for each question, then **AVG_RATING** |
+| **Question Wise Feedback** | One per student per question | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **Question**, **Answer** |
+| **Course Teacher Feedback** | One per student per subject | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **SUBJECT**, **TEACHER**, **AVG_RATING**, then the answers |
+| **General Feedback** | One per submitted response | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **AVG_RATING**, then **Q1**, **Q2** … |
+| **Course Exit Feedback** | One per submitted response | Same layout as **General Feedback** |
+
+On the **Feedback Report** sheet, columns that do not apply to a row are left
+blank — a General Feedback response has no **SUBJECT**, for instance, and each
+survey only fills the question columns it has.
+
+### How answers are written
+
+| Answer type | How it appears | Example |
+| --- | --- | --- |
+| Objective, on the **Q1**, **Q2** … columns | The option's label, a hyphen, then its value from [Feedback Question Master](/docs/academics/feedback/feedback-question-master) | *Good - 5*, *Better - 1* |
+| Objective, on **Question Wise Feedback** | The option's label only | *Good* |
+| Descriptive | The text the student typed | *The guidance sessions were helpful.* |
+
+<Callout type="info">
+  The **Q1**, **Q2** … headers carry only a number, not the question text. To see
+  which question a column is, look the question up on **Question Wise Feedback**,
+  where each row names its question in full.
+</Callout>
+
+### What the workbook scores
+
+Each response carries an **AVG_RATING** — a single average rating for that
+student's response (for that subject, on **Course Teacher Feedback**).
+
+The headline figures — **Top-box %** per question, the **Final Rating**, and NPS
+scores — are not in the workbook. They are calculated on the [Feedback
+Dashboard](/docs/academics/feedback/feedback-dashboard).
+
+## Generating the Feedback Report
+
+<Steps>
+
+#### Choose the report type
+
+On **Subject Registration Report**, select **Feedback Report** in **Report Type**.
+
+#### Set the scope
+
+Select the **Session**, **Campus** and **College**. All three are required.
+
+#### Narrow it down (optional)
+
+To report on less than the whole college, pick one or more **Course**,
+**Semester**, **Subject Type** or **Subjects** values. Leave them blank to include
+everything in the college for that session.
+
+#### Generate and download
+
+Click **Report**. The SIS downloads the **Feedback Report** workbook. Open it and
+switch between the sheets with the tabs at the bottom of the window.
+
+</Steps>
+
+## Reading One Question Across Students
+
+The **Question Wise Feedback** sheet is the question-wise report: it puts every
+answer to every question in one long list, with the question text on each row.
+
+<Steps>
+
+#### Open the Question Wise Feedback sheet
+
+Generate the Feedback Report as above and switch to the **Question Wise Feedback**
+tab.
+
+#### Filter to one survey
+
+Filter the **FEEDBACK TYPE** column to the survey you want.
+
+#### Filter to one question
+
+Filter the **Question** column to the question you want. What remains is one row
+per student who answered it, with their **Answer** alongside.
+
+</Steps>
+
+<Callout type="warning">
+  The workbook only contains **submitted** responses. To see which students have
+  **not** answered yet, use the **Student Feedback Status** table on the [Feedback
+  Dashboard](/docs/academics/feedback/feedback-dashboard), which lists every
+  eligible student as **Submitted** or **Pending** — or download that list from the
+  dashboard's **Excel Report** tab.
+</Callout>
+
+## Choosing the Right Output
+
+Survey results come out in several forms. Pick by what you need to do with them:
+
+| Output | Where | What it gives you | Use it for |
+| --- | --- | --- | --- |
+| **Feedback Dashboard** | [Others → Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) | On-screen completion figures, reminders to pending students, and charts of the answers by Feedback Mode — Top-box %, Final Rating and NPS for Course Teacher Feedback | Monitoring a survey while it is open, chasing non-respondents, and reading the headline results |
+| Dashboard **Excel Report** tab | On the Feedback Dashboard | A **Student Wise** report of every eligible student with their submission **Status**, and a **Course Wise** report of completion per course and semester — each downloadable with **Download Excel** | A list of who has and has not submitted, or completion by course |
+| Descriptive answers **Export** | On the Feedback Dashboard, per descriptive question | The free-text responses to one question, without student names | Reading or sharing comments on a single open-ended question |
+| **Excel Report** on Feedback Activity | [Others → Feedback Activity](/docs/academics/feedback/feedback-activity) | The complete raw response dataset across every Type, Session, College and Course — the page's dropdowns do not narrow it | Your own analysis in Excel, when you want everything and will filter it yourself |
+| **Feedback Report** | Sectioning → Subject Registration Report → **Report Type: Feedback Report** | A formatted, multi-sheet workbook for one session, campus and college, with **TEACHER** on Course Teacher Feedback, a **Question Wise Feedback** sheet, and **AVG_RATING** per response | Faculty review and accreditation submissions |
+
+<Callout type="warning">
+  Do not use the **Excel Report** on Feedback Activity when you need a single
+  college's results. Selecting a College on that page does not filter the export.
+  Generate the Feedback Report for that college instead.
+</Callout>
+
+## Key Scenarios
+
+**Scenario 1 — Preparing course teacher results for faculty review**
+At the end of the semester, a dean's office needs each teacher's Course Teacher
+Feedback for the college. The admin opens Subject Registration Report, selects
+**Feedback Report**, picks the session, campus and college, and clicks **Report**.
+On the **Course Teacher Feedback** sheet they filter the **TEACHER** column to one
+faculty member at a time and save each view for the dean. The headline Final
+Rating for each teacher is read from the Feedback Dashboard alongside it.
+
+**Scenario 2 — Assembling evidence for an accreditation visit**
+An accreditation team asks for student feedback for one program. The admin
+generates the Feedback Report for the college and narrows it with **Course** so
+only that program's responses are included, then submits the workbook as is,
+without building a filtered copy of the full dataset by hand.
+
+**Scenario 3 — Reading every answer to one key question**
+A college wants to see how graduating students answered a question about their
+internship placement. The admin generates the Feedback Report, opens **Question
+Wise Feedback**, and filters **Question** to that question. To chase the students
+who have not answered yet, they turn to the Feedback Dashboard's **Student
+Feedback Status** table and send reminders from there.
+
+## Common Errors
+
+**The report has no responses, or fewer than expected**
+The report only holds **submitted** responses. Check that a Feedback Activity was
+scheduled for the **Session** and **College** you selected. Then check the
+optional filters: a **Course**, **Semester** or **Subjects** selection outside the
+activity's scope removes rows. Finally, check completion on the Feedback
+Dashboard; responses still at **Save Draft** are not counted.
+
+**A student says they finished the survey but is not in the report**
+They most likely clicked **Save Draft** rather than **Submit Feedback**. A draft
+holds their answers but does not record them for reporting. While the activity
+window is open, the student can open **FeedBack Form** again and submit; once the
+window has closed, the draft counts as unsubmitted.
+
+**I can't tell which question a Q column is**
+The **Q1**, **Q2** … headers are numbered, not labelled. Find the question text on
+the **Question Wise Feedback** sheet.
+
+**A question's text in the report does not match the current wording**
+The question was edited on Feedback Question Master after some students had
+answered. Responses already recorded keep the original wording. If you need both
+versions reported side by side, the question should have been replaced with a new
+one and the old one deactivated rather than edited — see the [process
+page](/docs/processes/survey-feedback#what-happens-when-a-question-or-activity-needs-to-change).
+
+**The download contains every college, not the one selected**
+That file came from the **Excel Report** button on Feedback Activity, which always
+exports the full dataset. Generate the Feedback Report from Subject Registration
+Report for a filtered workbook.
+
+## Frequently Asked Questions
+
+**Why is the Feedback Report on Subject Registration Report and not on a feedback page?**
+Subject Registration Report is where the SIS keeps its academic report types, and
+the Feedback Report is one of them. Open the page and select **Feedback Report** in
+**Report Type**.
+
+**What is the difference between the Feedback Report and the Excel Report on Feedback Activity?**
+The Feedback Report is filtered — by Session, Campus and College, plus any of the
+optional filters — and laid out as a multi-sheet workbook, with **TEACHER** on the
+Course Teacher Feedback sheet and a **Question Wise Feedback** sheet. The Excel
+Report always exports the complete raw dataset across every survey, session,
+college and course, and has to be filtered in Excel afterwards.
+
+**Does the workbook include Top-box %, Final Rating or NPS scores?**
+No. Each response has its own **AVG_RATING**, but Top-box %, Final Rating and NPS
+scores are calculated on the [Feedback
+Dashboard](/docs/academics/feedback/feedback-dashboard).
+
+**Why do some answers show a number after the label?**
+On the **Q1**, **Q2** … columns, objective answers are written as the option's
+label and its value — *Good - 5* — using the values set on Feedback Question
+Master. The **Question Wise Feedback** sheet shows the label alone.
+
+**How do I see how everyone answered one question?**
+Open the **Question Wise Feedback** sheet and filter the **Question** column to
+that question.
+
+**Does the workbook show students who haven't answered?**
+No — it holds submitted responses only. For the list of pending students, use the
+**Student Feedback Status** table on the Feedback Dashboard, or download it from
+the dashboard's **Excel Report** tab.
+
+**How soon after a student submits does their response appear?**
+Immediately. Generate the report again and the new response is included.
+
+**Do draft responses appear in the report?**
+No. Only responses submitted with **Submit Feedback** are included.

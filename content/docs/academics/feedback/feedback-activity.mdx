@@ -1,0 +1,473 @@
+---
+title: Feedback Activity
+---
+
+# Feedback Activity
+
+## Overview
+
+The **Feedback Activity** page is where a survey is scheduled. It is Stage 4 of
+the [Survey / Feedback Module Process](/docs/processes/survey-feedback): once a
+survey has been defined on [Feedback Type](/docs/academics/feedback/feedback-type),
+its questions written on
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master), and
+those questions mapped to semesters on
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping), a
+school admin uses this page to decide **when** the survey is open and **for whom**.
+
+A Feedback Activity record ties together:
+
+- **which survey** — the Feedback Type and Session;
+- **which students** — a Campus, one or more Colleges on it, and the Courses and
+  Semesters within them;
+- **when** — a Start and End Date and Time;
+- **whether it is live** — the **Activity Status** toggle, **Started** or
+  **Stopped**;
+- **how students are told** — the **SIS Notification** and **Email Notification**
+  toggles under **Notification Settings**.
+
+Students only see the survey on the
+[FeedBack Form](/docs/academics/feedback/feedback-form) while a matching activity
+is **Started** and the current date and time fall inside its window.
+
+The page also carries the **Excel Report** button, which downloads the complete
+response dataset.
+
+<Callout type="important">
+  Nothing a student sees on the FeedBack Form is decided on the form itself. If a
+  student cannot see a survey, or sees it at the wrong time, the answer is almost
+  always in the activity's scope, window or status on this page — or one stage
+  earlier, in the Mapping.
+</Callout>
+
+## Prerequisites
+
+Before scheduling an activity, make sure the following are in place:
+
+- The survey exists on **Feedback Type** and is **Active**. Inactive Types do not
+  appear in the **Feedback Type** dropdown here.
+- The survey's questions have been written on **Feedback Question Master**.
+- Those questions are mapped to the survey on **FeedBack Question Mapping** for
+  every semester you intend to target. The **Semester** list on this page only
+  shows semesters that have at least one Mapping under the selected Type.
+- You know the campus, colleges, courses and semesters the survey is for, and the
+  dates it should run between.
+- You have access to **Others → Feedback Activity**.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **Feedback Activity**.
+
+The page opens on the activity form, with the **Feedback Activity List** below it.
+
+<Callout type="info">
+  The heading on the page itself is misspelled **Feedback Activty**. It is the same
+  page.
+</Callout>
+
+## Understanding the Page
+
+### The activity form
+
+The fields are gated top to bottom: several lists stay empty, or show a prompt,
+until the field they depend on has been set. Required fields carry a red asterisk.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Feedback Type** | Yes | The survey being scheduled. Only **Active** Types from Feedback Type appear. Choosing a Type is what fills the **Semester** list. |
+| **Session** | Yes | The academic session the activity runs in, for example *SY 25-26 SEM I*. |
+| **Campus** | Yes | Comes **before** College. Selecting a campus is what fills the **College** list. |
+| **College** | Yes | Multi-select — pick one or more colleges on the selected campus. Each chosen college shows as a removable tag in the field. |
+| **Course** | Yes | Checkbox list — tick one or more courses. Shows *"Select College first"* until a College is chosen, then lists the courses of **every** selected college. |
+| **Semester** | Yes | Checkbox list — tick one or more year-semesters (for example **Y1S1**, **Y2S2**). Shows *"Select Feedback Type"* until a Type is chosen, then lists only the semesters that have at least one Mapping under that Type. |
+| **Start Date** | Yes | The first day the survey is open, in **DD/MM/YYYY** (type it, or use the calendar button). Also the day the automatic notification goes out. |
+| **End Date** | Yes | The last day of the window, in **DD/MM/YYYY**. |
+| **Start Time** | — | Time of day the window opens on the Start Date. Pre-filled with **12:00 AM**; change it with the clock button. |
+| **End Time** | — | Time of day the window closes on the End Date. Pre-filled with **12:00 AM**; change it with the clock button. Together with the End Date, it drives the closing date students see. |
+| **Activity Status** | Yes | Toggle, on (**Started**) by default. **Started**: students in scope see the form inside the window. **Stopped**: the form is blocked, even inside the window. |
+
+Below the dates, a **Notification Settings** section holds two toggles. Both are
+**on** by default.
+
+| Toggle | Notes |
+| --- | --- |
+| **SIS Notification** | On: students in scope get a notice in the SIS when the activity opens. |
+| **Email Notification** | On: students in scope get an email when the activity opens. |
+
+The buttons under the form are:
+
+| Button | What it does |
+| --- | --- |
+| **Submit** | Saves the activity. A green *"Activity saved successfully."* message confirms it, the form clears, and the activity appears in the list. |
+| **Excel Report** | Downloads the complete response dataset — see [Excel Report](#excel-report) below. |
+| **Cancel** | Clears the form without saving. |
+
+<Callout type="info">
+  Dates are entered day-first: **05/10/2026** is 5 October 2026, not 10 May. The
+  list shows them as **DD-MM-YYYY**. Check them in the **Feedback Activity List**
+  after saving — a swapped day and month moves the whole window, and the
+  notification with it, to a different date.
+</Callout>
+
+### Feedback Activity List
+
+Below the form, the **Feedback Activity List** shows every saved activity. Use
+**Search** to filter it and **Show entries** (10, 50, 100 or **All**) to set how
+many rows appear per page.
+
+| Column | Description |
+| --- | --- |
+| **Show** | Expand icon. Opens the activity's mapped **Course** and **Semester** rows underneath it. |
+| **Edit** | Loads the activity back into the form above so it can be changed. |
+| **Feedback Type** | The survey. |
+| **Campus** | The campus the activity covers. |
+| **College** | The college the activity covers — one per row. |
+| **Session** | The academic session. |
+| **Start Date** / **End Date** | The window's dates, as **DD-MM-YYYY**. |
+| **Start Time** / **End Time** | The window's times, for example **12:00 AM**. |
+| **Activity Status** | **STARTED** or stopped. |
+| **SIS Notification** | **ON** when the SIS notice is enabled for the activity. |
+| **Email Notification** | **ON** when the email is enabled for the activity. |
+
+Use **Show** to confirm the scope — exactly which courses and semesters will see
+the form — before the window opens.
+
+### Excel Report
+
+The **Excel Report** button downloads the full response dataset: every response,
+across every Feedback Type, Session, College and Course.
+
+<Callout type="warning">
+  **The dropdowns on this page do not filter the Excel Report.** Feedback Type,
+  Session, Campus, College and Course are scheduling controls for creating an
+  activity — whatever they are set to, the Excel Report exports the complete
+  dataset. Apply filters in Excel after download, or use the formatted
+  [Feedback Report](/docs/academics/feedback/feedback-report) when you need output
+  for one session and college.
+</Callout>
+
+## Scheduling a Feedback Activity
+
+<Steps>
+
+#### Choose the survey and session
+
+Select the **Feedback Type** and the **Session**. Choosing the Type fills the
+**Semester** list further down.
+
+#### Choose the campus and colleges
+
+Select the **Campus**, then one or more **Colleges**. The **College** list only
+shows colleges on the selected campus, and the **Course** list stays on *"Select
+College first"* until at least one college is chosen.
+
+#### Tick the courses and semesters
+
+In the **Course** list, tick every course that should take the survey. With several
+colleges selected, the list holds the courses of all of them, so you can pick
+courses across colleges in one activity. In the **Semester** list, tick the
+year-semesters to target.
+
+If a semester you expect is missing, there is no Mapping for it under this Type —
+add one on [FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping)
+first, then come back.
+
+#### Set the window
+
+Enter the **Start Date** and **End Date** as **DD/MM/YYYY**, then pick the **Start
+Time** and **End Time** if the survey should open or close at a particular time
+of day. Both are pre-filled with **12:00 AM**.
+
+<Callout type="important">
+  Check the **End Time** before submitting. Left at its default it is **12:00 AM** — the very
+  start of the End Date — so an activity ending *20/10/2026* closes as 20 October
+  begins, not at the end of it. Students are told the same: the notice reads
+  *closes 2026-10-20 12:00 AM*. To give students the whole of the last day, set the
+  End Time to late that evening, for example **11:59 PM**.
+</Callout>
+
+#### Choose how students are notified
+
+Under **Notification Settings**, leave **SIS Notification** and **Email
+Notification** on, or switch off the channels you don't want. The notice goes out
+on the **Start Date** — not today — so it is safe to set this up well in advance.
+See [How the activation notification works](#how-the-activation-notification-works)
+below.
+
+#### Check the Activity Status and submit
+
+Leave **Activity Status** on **Started** for the survey to open automatically when
+the window begins, then click **Submit**.
+
+The activity appears in the **Feedback Activity List**. Click its **Show** icon and
+check that the Course and Semester rows are the ones you intended.
+
+</Steps>
+
+## Changing an Existing Activity
+
+<Steps>
+
+#### Open the activity
+
+In the **Feedback Activity List**, find the activity — **Search** helps on a long
+list — and click its **Edit** icon. The activity loads into the form above.
+
+#### Make the change
+
+Change the dates, times, courses, semesters, **Activity Status** or notification
+toggles as needed. The **College** field is greyed out while editing an activity.
+
+#### Submit
+
+Click **Submit**. The list row updates to the new values.
+
+</Steps>
+
+## How the Activation Notification Works
+
+The **SIS Notification** and **Email Notification** toggles control the automatic
+"form is open" notice sent to the students in the activity's scope.
+
+**It fires on the Start Date, not when the activity is saved.** The system checks
+saved activities against their Start Date in the background and sends the notice
+when that date arrives. An activity saved on the 20th with a Start Date of the
+28th sends nothing on the 20th; students are notified on the 28th, the day the form
+opens. This means an admin can schedule a whole term's surveys ahead of time
+without students being notified early.
+
+**There is no advance countdown.** The notice is a same-day "the form is open"
+message. Students are not warned in the days before the Start Date, and the
+activation notice is not repeated during the window. Students already get the
+full activity window — typically 10 to 15 days — to respond.
+
+**Each toggle is a channel.**
+
+| SIS Notification | Email Notification | What students get on the Start Date |
+| --- | --- | --- |
+| On | On | A notice in the SIS and an email (the default) |
+| On | Off | A notice in the SIS only |
+| Off | On | An email only |
+| Off | Off | No automatic notice. Students find the form when they next log in. |
+
+### What the email says
+
+The email comes from the SIS's no-reply address, with a subject beginning
+**Feedback Activity Now Open** followed by the survey's Feedback Mode. It greets the
+student by name and tells them that the survey (named by its Feedback Mode, for
+example *General Feedback*) is now open for them. Under **Feedback Details** it
+lists:
+
+- **Session Name** — for example *SY 25-26 SEM I*
+- **Semester Name** — for example *Y1S1*
+- **College Name**
+- **Branch Name** — the student's course
+- **Feedback Mode Name** and **Feedback Type Name**
+- **Start Date** and **End Date**, each with its time — for example
+  *25-09-2026 12:00 AM*
+
+A **Feedback Period** line repeats the window (*start* **To** *end*), and the email
+closes by asking the student to complete the feedback within that period.
+
+### What the SIS notice looks like
+
+The SIS notice appears under the **bell icon** at the top right of the student's
+SIS home page. The bell's panel has a **Feedback Form** section, separate from the
+**Approval Statuses** section above it, with one line per open survey: the Feedback
+Type name, then *Form is now open -closes* and the closing date and time — for
+example *General Form is now open -closes 2026-09-26 12:00 AM*. Unlike the email,
+the SIS notice shows only the closing date, not the start.
+
+Following up with students who have not answered is a separate, manual step: use
+**Send Reminder** on the **Student Feedback Status** table of the
+[Feedback Dashboard](/docs/academics/feedback/feedback-dashboard). Reminders choose
+their channel — SIS, email, or both — each time they are sent, rather than reusing
+the activity's toggles.
+
+<Callout type="info">
+  **SIS Notification** notices land in the student's in-SIS notification tray —
+  the same tray that carries approval and pending-status notifications such as
+  enlistment, add/drop and INC approvals. **Email Notification** goes to the
+  student's email instead, so leave both on when you want students who rarely log
+  in to be told as well.
+</Callout>
+
+## The Closing Bar on the Student Form
+
+The activity's **End Date** and **End Time** also appear on the student side. A
+bar at the top of the [FeedBack Form](/docs/academics/feedback/feedback-form) tells
+the student when the survey closes — for example *"Form is now open - closes Oct.
+20, 2026"*. It is read live from the activity, so it updates by itself for every
+activity: there is nothing to copy or set up per rollout. If the bar shows the
+wrong date, correct the End Date and End Time here.
+
+## Covering Several Colleges
+
+**College** is a multi-select, so one submission can cover several colleges on
+the same campus. Select every college the survey is for, then tick the courses you
+want from the combined **Course** list — a mix of courses from different colleges
+is fine.
+
+When you click **Submit**, the SIS saves **one activity per selected college**: the
+**Feedback Activity List** shows a separate row for each college, with the same
+Type, Session, window and settings. From then on each row is its own record — use
+**Edit** on a college's row to change its window or stop it without touching the
+other colleges. (The **College** field is locked while a row is being edited.)
+
+## Pausing and Resuming an Activity
+
+Setting **Activity Status** to **Stopped** (through **Edit**, then **Submit**)
+blocks new submissions straight away, even if today is still inside the activity's
+window. Use it when:
+
+- a question turns out to be miswritten;
+- the wrong courses or semesters were mapped;
+- the school needs to halt collection for any other reason.
+
+To resume, edit the activity again and set **Activity Status** back to
+**Started**. The date and time window stays as saved, so it does not need to be
+re-entered — the form reopens for the rest of the original window.
+
+<Callout type="info">
+  Stopping an activity does not extend its window. If collection was paused for
+  several days and students need that time back, change the **End Date** as well
+  as resuming.
+</Callout>
+
+## Key Scenarios
+
+**Scenario 1 — Scheduling ahead of the term**
+A school admin sets up the Course Teacher Feedback survey on the 20th of the month
+for a window that opens on the 28th and closes ten days later, leaving both
+notification toggles on and the status **Started**. Nothing reaches students on
+the 20th. On the 28th the form appears on their accounts, an email arrives listing
+the session, semester, college, course and the start and end dates, and the bell
+icon shows the survey under **Feedback Form** with its closing date.
+
+**Scenario 2 — One survey across three colleges**
+A campus wants the same General Feedback survey in three of its colleges, over the
+same window. The admin selects the campus, adds all three colleges in the
+**College** field, ticks the relevant courses from the combined **Course** list,
+and submits once. The list then shows three rows, one per college. When one
+college asks for an extra week, the admin clicks **Edit** on that college's row
+and moves its End Date — the other two are unchanged.
+
+**Scenario 3 — A semester is missing from the list**
+An admin selects a Feedback Type and finds that **Y2S1** is not in the **Semester**
+list. The questions were mapped to Y1S1 and Y1S2 only. The admin adds a Mapping
+for Y2S1 on FeedBack Question Mapping, returns, re-selects the Type, and Y2S1 now
+appears.
+
+**Scenario 4 — Pulling every response for an accreditation review**
+A supervisor clicks **Excel Report** with one college selected in the form,
+expecting that college's responses. The download contains every Type, Session,
+College and Course. They filter it in Excel — or generate the
+[Feedback Report](/docs/academics/feedback/feedback-report) for the one college
+instead.
+
+## Common Errors
+
+**The Semester list is empty, or reads "Select Feedback Type"**
+No Feedback Type has been chosen yet, or the chosen Type has no Mappings. Select
+the Type first. If the list is still empty, map questions to the Type for the
+semesters you need on
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping).
+
+**The Course list reads "Select College first"**
+Choose at least one **College**. If the College list is itself empty, choose the
+**Campus** first — College only lists colleges on the selected campus.
+
+**The survey I want is not in the Feedback Type dropdown**
+The Type is **Inactive**. Open [Feedback Type](/docs/academics/feedback/feedback-type),
+edit it, and tick **Active Status**.
+
+**I can't change the College on an existing activity**
+The **College** field is greyed out in edit mode. Create a new activity for the
+college you need, and stop the old one if it should no longer run.
+
+**Students say they were never notified**
+Check, in order:
+
+1. Has the **Start Date** arrived? The notice goes out on the Start Date, not on the
+   day the activity was saved.
+2. Is **SIS Notification** and/or **Email Notification** **ON** for the activity in
+   the list? With both off, no notice is sent.
+3. For email, ask students to check their spam or junk folder — it comes from a
+   no-reply address.
+4. For the SIS notice, ask students to open the **bell icon** on their SIS home
+   page and look under **Feedback Form**.
+
+To reach students who missed it, send a reminder from the **Student Feedback
+Status** table on the [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard).
+
+**Students cannot see the form**
+Check that the activity is **Started**, that the current date and time are inside
+its window, and — using the **Show** icon on the list — that the student's course
+and semester are in its scope. If all three are right, check the Mapping for that
+Type and Semester.
+
+**The form closed a day early**
+The **End Time** was left unset, so it ran at **12:00 AM** and the window ended as
+the End Date began. Extend the **End Date** or set a later **End Time**.
+
+**The closing date shown to students is wrong**
+The closing bar and the SIS notice both read the activity's **End Date** and **End
+Time**. Correct them on the activity; the form follows.
+
+**The Excel Report contains other colleges and sessions**
+That is how it works — the Excel Report always exports the full dataset, whatever
+the form says. Filter in Excel after download.
+
+## Frequently Asked Questions
+
+**When exactly do students get the "form is open" notice?**
+On the activity's **Start Date**. Saving the activity sends nothing; the system
+picks it up when the Start Date arrives. An activity saved on the 20th with a start
+of the 28th notifies students on the 28th.
+
+**Do students get a reminder before the survey opens?**
+No. There is no countdown or advance notice. The activation notice is a same-day
+message that the form is open. Reminders during the window are sent manually from
+the [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard).
+
+**What does the notice tell the student?**
+The email lists the session, semester, college, course, Feedback Mode and Type, and
+the start and end dates and times. The SIS notice under the bell icon names the
+Feedback Type and says when the form closes.
+
+**Can I send the notification by both SIS and email?**
+Yes — that is the default. Both toggles under **Notification Settings** start on;
+switch off either or both.
+
+**Can one activity cover several colleges?**
+Yes. **College** is a multi-select. Pick every college on the campus that should
+take the survey, then tick their courses from the combined **Course** list. On
+**Submit** the SIS saves one row per college, so each college can later be edited
+or stopped on its own.
+
+**Can one activity cover several courses and semesters?**
+Yes. Tick as many as you need in the **Course** and **Semester** lists.
+
+**Why do I have to pick a Campus before the College?**
+**Campus** comes before **College** so that the College list only shows the
+colleges on one campus. Pick the campus first, then the colleges.
+
+**How do I change an activity after saving it?**
+Click **Edit** on its row in the **Feedback Activity List**, change the form, and
+click **Submit**. The College cannot be changed this way.
+
+**If I stop an activity, do I lose the dates?**
+No. **Stopped** only blocks the form. The window stays as saved, and setting the
+activity back to **Started** reopens it for the rest of that window.
+
+**Where does the closing date on the student form come from?**
+From this page — the activity's **End Date** and **End Time**. Change them here and
+the bar on the FeedBack Form updates.
+
+**Why does Excel Report download everything even when I have a College selected?**
+The fields on this page set up an activity; they do not narrow the export. The
+**Excel Report** always contains the complete response dataset. For a filtered,
+formatted workbook, use the
+[Feedback Report](/docs/academics/feedback/feedback-report).

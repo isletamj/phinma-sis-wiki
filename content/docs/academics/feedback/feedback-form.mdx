@@ -1,0 +1,471 @@
+---
+title: FeedBack Form
+---
+
+# FeedBack Form
+
+## Overview
+
+The **FeedBack Form** page is where survey responses are actually submitted. It is
+Stage 5 of the [Survey / Feedback Module Process](/docs/processes/survey-feedback):
+everything configured on the earlier pages — the survey, its questions, the
+semesters they are mapped to, and the window the survey is open — comes together
+here as the form a student fills in.
+
+The page serves two audiences:
+
+- **Students** open it from their own SIS account to answer the surveys assigned to
+  them. Their details are already loaded; they pick the survey and answer it.
+- **Admins** open it to submit a response **on a student's behalf** — for example
+  when a student cannot get online before the window closes. The admin first
+  searches for the student by registration number, then answers for them.
+
+Either way, the result is the same: one response recorded against the student's
+ID, which then shows up on the
+[Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) and in the
+[Feedback Report](/docs/academics/feedback/feedback-report).
+
+The form takes one of two layouts, decided by the survey's **Feedback Mode**:
+
+- **Course Teacher Feedback** — a grid. Questions run down the left, and every
+  subject the student is taking has its own column, headed by the subject and its
+  teacher. The student answers each question once per subject.
+- **General Feedback** and **Course Exit Feedback** — a single stacked list of
+  questions, each answered once.
+
+<Callout type="important">
+  The FeedBack Form has nothing to configure. Which questions appear, how their
+  answers are laid out, and when the form is open are all decided on the earlier
+  pages. If a form is missing, incomplete or showing the wrong answer choices, the
+  fix is almost always upstream — see [Common Errors](#common-errors).
+</Callout>
+
+## Prerequisites
+
+A survey only appears for a student when **all** of the following are true:
+
+- A [Feedback Type](/docs/academics/feedback/feedback-type) exists for the survey
+  and is **Active**.
+- Questions for that Type have been written on
+  [Feedback Question Master](/docs/academics/feedback/feedback-question-master),
+  with their **Answer Options** saved, and are **Active**.
+- Those questions are mapped to the student's **Semester** on
+  [FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping).
+  Only mapped questions are shown.
+- A [Feedback Activity](/docs/academics/feedback/feedback-activity) covers the
+  student — the student's **College** is one of the activity's colleges, and their
+  **Course** and **Semester** are among those ticked on it.
+- That activity's **Activity Status** is **Started**.
+- The current date and time are **inside** the activity's Start Date/Time and End
+  Date/Time window.
+
+For a **Course Teacher Feedback** survey, the teachers should also be assigned to
+each subject on [Block Section Teacher](/docs/academics/block-section-teacher).
+That page is where the form takes the teacher's name it shows under each subject.
+
+For an admin submitting on a student's behalf, you also need:
+
+- Access to **FeedBack Form** with the student search.
+- The student's registration number, in the format `##-####-######`.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **FeedBack Form**.
+
+The path is the same for students and admins.
+
+Students are also told when a survey opens. If the activity has **SIS
+Notification** turned on, the notification appears under the bell icon at the top
+right of the student's SIS home page, in a **Feedback Form** panel that lists each
+open survey and when it closes — for example *"General Form is now open -closes
+2026-09-26 12:00 AM"*. If **Email Notification** is on, the student also receives
+an email. Both go out on the activity's Start Date.
+
+<Callout type="info">
+  The page heading reads **FeedBack Form** in some builds and **Feedback Form** in
+  others. They are the same page.
+</Callout>
+
+## Understanding the Page
+
+### Search Student by Reg No (admin only)
+
+An admin sees a search row at the top of the page. Students do not — their own
+details are loaded automatically.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Search Student by Reg No** | Yes | The student's registration number, in the format `##-####-######`. |
+
+| Button | What it does |
+| --- | --- |
+| **Search** | Finds the student and loads their detail cards. |
+| **Clear** | Resets the page, ready for another student. |
+
+### Student detail cards
+
+Two cards show who the form is being answered for. A student sees their own
+details; an admin sees the details of the student they searched for.
+
+| Card | Shows |
+| --- | --- |
+| Left | **Student ID**, **Student Name**, **Campus**, **College** |
+| Right | **Course**, **Session**, **Semester** |
+
+### Choosing the survey
+
+Below the detail cards is a row of four controls. Nothing else loads until a
+**Feedback Type** is picked.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Session** | Yes | The academic session of the survey, for example *SY 25-26 SEM I*. |
+| **Feedback Type** | Yes | The survey to answer. Lists only the surveys open to this student right now — a Type drops out of the list once its activity's window has passed. The list can be searched. |
+| **Feedback Mode** | — | Read-only. Fills in from the chosen Type: **Course Teacher Feedback**, **General Feedback** or **Course Exit Feedback**. It decides the layout below. |
+| **Completion Status** | — | A progress bar that fills as questions are answered and shows the percentage reached, up to **100%**. A saved draft reopens with the bar where it was left. |
+
+### Closing-date bar
+
+Beside the **Student Feedback** heading, a line with a bell icon shows when the
+survey closes, for example:
+
+> Student Feedback Form is now open - closes 29-Oct-2026 12:00 AM
+
+The date and time come from the **End Date** and **End Time** of the matching
+[Feedback Activity](/docs/academics/feedback/feedback-activity). They are read
+from the activity itself, so the line always shows that activity's real closing
+time — if the admin changes the End Date, the line changes with it.
+
+<Callout type="warning">
+  Read the time as well as the date. An activity whose End Time is left at the
+  default **12:00 AM** closes at the very **start** of its End Date — so *"closes
+  29-Oct-2026 12:00 AM"* means the last chance to submit is the night of 28
+  October.
+</Callout>
+
+### Course Teacher Feedback layout
+
+The **Student Feedback** section is a grid:
+
+| Column | What it holds |
+| --- | --- |
+| **SR NO** | The question number. |
+| **QUESTION** | The question text, with a badge showing its type — **Objective**, **Descriptive** or **LinearScale**. |
+| One column per subject | Headed by the subject code and title, with the **teacher's name** in blue beneath it. Each cell takes the answer for that question about that subject. |
+
+The teacher's name is read from
+[Block Section Teacher](/docs/academics/block-section-teacher) — there is no
+separate teacher list to maintain for the survey. When the student has more
+subjects than fit on screen, the grid scrolls sideways.
+
+How each cell is answered depends on the question's type:
+
+| Question type | How it is answered |
+| --- | --- |
+| **Objective** | A **-- Select --** dropdown listing the question's saved **Answer Options**. |
+| **LinearScale** | A **-- Select --** dropdown listing the scale saved in the question's **Answer Options** — for example 0 to 10. |
+| **Descriptive** | A text box. It can be resized to fit a longer answer. |
+
+**NPS questions** are Linear Scale questions, and look exactly like any other on
+the form: the student picks a value from that question's own scale. Their
+**Detractor / Passive / Promoter** buckets are only used to score them on the
+[Feedback Dashboard](/docs/academics/feedback/feedback-dashboard).
+
+Below the buttons, a **List** table repeats the student's subjects with their
+teachers — **Sr.No.**, **Subject** and **Teacher** columns, with **Search** and
+**Export**. Use it to check every teacher at a glance.
+
+### General Feedback and Course Exit Feedback layout
+
+The **Student Feedback** section is a single stacked list. Each question is a
+block:
+
+- a `Q N.` line with the question number and its text, then
+- an **Ans:** line directly beneath, where the answer goes.
+
+Questions with answer choices show them on the **Ans:** line as a horizontal row
+of radio buttons — pick one. **Descriptive** questions show a text input instead.
+There are no type badges in this layout, and no subject columns: each question is
+answered once.
+
+### Mandatory questions
+
+A red asterisk (`*`) in front of a question means it is mandatory — the
+question was saved with **Check for Mandatory** ticked on Feedback Question
+Master. Questions without the asterisk are optional and can be left blank.
+
+### Buttons
+
+| Button | What it does |
+| --- | --- |
+| **Save Draft** | Stores the answers entered so far **without submitting**, and confirms with *"Draft saved successfully."* The form can be reopened and finished later. |
+| **Submit Feedback** | First asks *"Once submitted, you cannot change your answers. Proceed?"* — click **OK** to submit or **Cancel** to go back. On **OK**, the response is recorded and the page confirms *"Feedback submitted successfully."* |
+
+Once a survey is submitted, reopening it shows the answers read-only, **Save
+Draft** greyed out, the submit button reading **Submitted**, and a green banner
+naming the survey and when it was sent — for example *"Feedback already
+submitted for General. Submitted on: 24/9/2026, 4:35:46 pm"*.
+
+<Callout type="warning">
+  **Save Draft is not a submission.** A form still sitting in draft when the
+  activity's End Date/Time passes counts as **unsubmitted** — it does not appear in
+  the Feedback Dashboard or the Feedback Report, and the student is counted as
+  pending. Always finish with **Submit Feedback**.
+</Callout>
+
+## Answering a Survey (Students)
+
+<Steps>
+
+#### Open the form
+
+Log in to your SIS account, click **Others** in the top navigation, and select
+**FeedBack Form**. Your **Student ID**, **Student Name**, **Campus**, **College**,
+**Course**, **Session** and **Semester** are shown on the detail cards — check
+that they are right.
+
+#### Choose the survey
+
+Pick the **Session**, then the survey from **Feedback Type**. The list only shows
+surveys that are open to you right now. **Feedback Mode** fills in by itself, and
+the questions load below.
+
+#### Check the closing date
+
+Read the line beside **Student Feedback** — for example *"Student Feedback Form is
+now open - closes 29-Oct-2026 12:00 AM"*. That is your deadline. A closing time of
+12:00 AM means midnight at the start of that date. After it passes, the survey
+leaves the Feedback Type list and nothing more can be submitted.
+
+#### Answer each question
+
+Questions marked with a red `*` must be answered; the others are optional.
+
+- **Course Teacher Feedback** — work across each row, answering the question for
+  every subject. Check the teacher's name under each subject code so you rate the
+  right person. Choose from the **-- Select --** dropdown, or type in the text box
+  for a Descriptive question.
+- **General** or **Course Exit Feedback** — work down the list. Click one radio
+  button on each **Ans:** line, or type your answer where there is a text input.
+
+Watch the **Completion Status** bar fill as you go.
+
+#### Save a draft if you need to stop
+
+If you cannot finish in one sitting, click **Save Draft**. Your answers are kept,
+and the Completion Status bar shows how far you got when you come back.
+
+#### Submit
+
+When every mandatory question is answered, click **Submit Feedback**, then **OK**
+on the *"Once submitted, you cannot change your answers. Proceed?"* prompt. After
+*"Feedback submitted successfully."*, the button reads **Submitted** and the
+survey cannot be changed.
+
+</Steps>
+
+## Submitting on a Student's Behalf (Admins)
+
+<Steps>
+
+#### Search for the student
+
+Open **Others → FeedBack Form**. In **Search Student by Reg No**, enter the
+student's registration number in the format `##-####-######` and click
+**Search**.
+
+#### Check the detail cards
+
+The two detail cards load. Compare the **Student ID**, **Student Name**,
+**College**, **Course** and **Semester** with the student who asked for help
+**before** answering anything — the response will be recorded against this
+student's ID. If it is the wrong student, click **Clear** and search again.
+
+#### Choose the survey
+
+Pick the **Session** and the **Feedback Type**. The survey's questions load in the
+**Student Feedback** section, with the closing date beside it and the
+**Completion Status** bar above.
+
+#### Enter the answers
+
+Fill in each question as the student tells you. On a **Course Teacher Feedback**
+form, read the teacher's name under each subject code back to the student so each
+rating goes to the right teacher.
+
+If you are interrupted, click **Save Draft** and come back to it — but finish it
+before the activity closes.
+
+#### Submit
+
+Click **Submit Feedback**, then **OK** on the confirmation prompt. The response is
+recorded against the student's ID and counts as **submitted** on the Feedback
+Dashboard like any response the student entered themselves. Click **Clear** to
+start on the next student.
+
+</Steps>
+
+## When a Survey Appears — and When It Doesn't
+
+| Situation | In the student's Feedback Type list? |
+| --- | --- |
+| Activity **Started**, inside its window, student's college, course and semester all covered, questions mapped | **Yes** |
+| Before the activity's Start Date/Time | No — the survey is not open yet |
+| After the activity's End Date/Time | No — the Type drops out of the list; any draft stays unsubmitted |
+| Activity set to **Stopped** | No — blocked even inside the date window |
+| Student's college is not one of the activity's colleges | No |
+| Student's Course or Semester was not ticked on the activity | No |
+| No questions mapped for the Feedback Type + the student's Semester | No questions to show |
+| Student has already submitted | Opens read-only, with the *"Feedback already submitted"* banner |
+
+If an activity is **Stopped** and then set back to **Started** while still inside
+its window, the survey becomes available again — the dates do not need to be
+re-entered.
+
+## Key Scenarios
+
+**Scenario 1 — A student finishes a Course Teacher survey across two sittings**
+A first-year student opens a Course Teacher Feedback survey covering eight
+subjects and gets through half the grid between classes — the Completion Status
+bar reads 50%. She clicks **Save Draft**, comes back that evening, picks the same
+Session and Feedback Type, and the grid reopens with her answers and the bar where
+she left it. She finishes the rest, clicks **Submit Feedback** and confirms. Only
+that last step counts: had she left it in draft past the closing time, she would
+have shown as pending on the dashboard.
+
+**Scenario 2 — An admin enters a response for a student without access**
+A student's account is locked the day before the survey closes. The registrar
+opens **Others → FeedBack Form**, enters the student's registration number, clicks
+**Search**, and checks that the name, college, course and semester on the cards
+match the student at the counter. She picks the Session and Feedback Type, enters
+the student's answers, and clicks **Submit Feedback**. The response counts toward
+the course's completion exactly as if the student had submitted it.
+
+**Scenario 3 — A question is added while the survey is open**
+A department head asks for one more question after the activity has started. The
+admin writes it on Feedback Question Master and maps it to the same Type and
+Semester on FeedBack Question Mapping, ticking it together with the questions
+already mapped there. Students who have not submitted yet see the
+new question straight away. Students who already submitted are not asked again.
+
+**Scenario 4 — The wrong teacher's name appears under a subject**
+A student points out that the name under one subject code is a teacher who left
+mid-term. The form reads the name from Block Section Teacher, so the registrar
+updates the subject's teacher on that page. The form shows the new name from then
+on.
+
+## Common Errors
+
+**The survey is not in the Feedback Type list**
+One of the conditions in [Prerequisites](#prerequisites) is not met. Check the
+[Feedback Activity](/docs/academics/feedback/feedback-activity) first: is its
+**Activity Status** **Started**, is today inside its Start/End Date and Time, and
+are the student's **College**, **Course** and **Semester** all on it? Then check
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping)
+for a mapping between the activity's Feedback Type and the student's Semester.
+
+**Students say the survey closed a day early**
+The activity's End Time is **12:00 AM**, which is midnight at the **start** of the
+End Date. The closing-date line shows it — *"closes 30-Sep-2026 12:00 AM"* ends as
+29 September turns into 30 September. If the survey should run through the End
+Date, the admin sets a later End Time, or moves the End Date one day on, on the
+Feedback Activity.
+
+**A question is missing from the form**
+The form only shows questions that are mapped for the student's Feedback Type and
+Semester, and that are **Active**. Check the mapping, then check the question's
+**Active Status** on Feedback Question Master. This is almost never a fault on the
+form itself.
+
+**The answer choices are wrong, or a question shows the wrong scale**
+The choices are exactly the **Answer Options** saved against that question on
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master).
+Correct the options there. This applies to NPS questions too: their scale comes
+from their own Answer Options, not a fixed 0–10.
+
+**The closing date shown is wrong**
+The line shows the **End Date** and **End Time** saved on the Feedback Activity.
+Correct them there, and the form follows.
+
+**A teacher's name is missing or wrong under a subject**
+The name comes from [Block Section Teacher](/docs/academics/block-section-teacher).
+Check that a teacher is assigned to that subject for the student's block section
+and term, and that it is the right person. Fix the assignment on that page — there
+is nothing to change on the form. The **List** table under the form shows every
+subject's teacher at once.
+
+**Submit Feedback will not go through**
+A mandatory question is still unanswered. Look for questions marked with a red
+`*` that are still blank — on a Course Teacher form, check every subject column
+— answer them, and submit again.
+
+**The answers cannot be changed**
+The survey has been submitted — the button reads **Submitted** and a green
+*"Feedback already submitted"* banner shows when it was sent. Submitted answers
+are final; the confirmation prompt says so before submitting.
+
+**A student answered, but shows as pending on the dashboard**
+The answers were saved with **Save Draft** and never submitted. If the activity is
+still open, the student (or an admin on their behalf) can reopen the form and click
+**Submit Feedback**. Once the End Date/Time passes, a draft stays unsubmitted.
+
+## Frequently Asked Questions
+
+**Why does the Course Teacher form look different from the General form?**
+The layout follows the survey's **Feedback Mode**. A Course Teacher Feedback
+survey rates each subject's teacher, so it is a grid with one column per subject.
+General and Course Exit Feedback surveys ask each question once, so they are a
+stacked list.
+
+**Does a student have to finish the survey in one sitting?**
+No. **Save Draft** keeps the answers entered so far, and the form reopens with the
+Completion Status bar where it left off. Only **Submit Feedback** records the
+response.
+
+**Can a student change their answers after submitting?**
+No. The prompt before submitting warns *"Once submitted, you cannot change your
+answers."* Afterwards the form opens read-only with the submission date and time.
+
+**What happens to a draft when the survey closes?**
+It counts as unsubmitted. The survey drops out of the Feedback Type list, the
+response does not appear on the Feedback Dashboard or in the Feedback Report, and
+the student shows as pending.
+
+**Can an admin submit feedback on behalf of a student?**
+Yes. Search the student by registration number, check the two detail cards, pick
+the **Session** and **Feedback Type**, answer the questions, and click **Submit
+Feedback**. The response is recorded against the student's ID.
+
+**Where does the closing date come from?**
+From the **End Date** and **End Time** of the matching Feedback Activity. It
+updates automatically for every activity — nobody types it onto the form.
+
+**Where does the teacher's name under each subject come from?**
+From [Block Section Teacher](/docs/academics/block-section-teacher). It appears on
+**Course Teacher Feedback** forms, under each subject code and again in the
+**List** table.
+
+**Why do two questions on the same form have different answer choices?**
+Each question carries its own **Answer Options** from Feedback Question Master, so
+one question can use a 4-point scale and another a 0–10 scale. The form shows
+whatever was saved for each question.
+
+**What does an NPS question look like to a student?**
+Like any other Linear Scale question: the student picks one value from the scale
+saved in that question's own Answer Options. Nothing on the form marks it as NPS;
+the Detractor, Passive and Promoter buckets are only used to score it on the
+Feedback Dashboard.
+
+**The survey was stopped while a student was answering. Can they still submit?**
+No. While **Activity Status** is **Stopped**, nothing can be submitted, even
+inside the date window. Once it is set back to **Started**, the survey is
+available again.
+
+**How do students know a survey is open?**
+On the activity's Start Date, students get an SIS notification under the bell icon
+on their home page and/or an email, depending on the activity's **SIS
+Notification** and **Email Notification** settings. Admins can chase students who
+have not answered from the **Student Feedback Status** table on the
+[Feedback Dashboard](/docs/academics/feedback/feedback-dashboard).

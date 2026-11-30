@@ -1,0 +1,345 @@
+---
+title: Feedback Type
+---
+
+# Feedback Type
+
+## Overview
+
+The **Feedback Type** page is where every student survey starts. Each record
+names one survey — for example *Course Teacher*, *General* or *Exit Feedback* —
+and files it under one of three **Feedback Modes**. School admins use it once per survey they
+intend to run, before any question is written or any schedule is set.
+
+It is Stage 1 of the
+[Survey / Feedback Module Process](/docs/processes/survey-feedback). Everything
+after it hangs off the Type saved here:
+
+- [Feedback Question Master](/docs/academics/feedback/feedback-question-master)
+  — questions are written under a Type.
+- [FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping)
+  — questions are attached to a Type + Semester combination.
+- [Feedback Activity](/docs/academics/feedback/feedback-activity) — a Type is
+  scheduled for a campus, college, courses and semesters.
+- [FeedBack Form](/docs/academics/feedback/feedback-form),
+  [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) and
+  [Feedback Report](/docs/academics/feedback/feedback-report) — responses are
+  collected and read back by Type.
+
+<Callout type="important">
+  Only **Active** Types appear in the **Feedback Type** dropdowns on Feedback
+  Question Master, FeedBack Question Mapping and Feedback Activity. A Type that is
+  missing, or left **Inactive**, leaves those dropdowns empty and blocks the rest
+  of the workflow.
+</Callout>
+
+## Prerequisites
+
+Before using this page, make sure the following are in place:
+
+- You have access to **Others → Feedback Type**.
+- You know which of the three Feedback Modes the survey belongs to — see
+  [Feedback Type vs Feedback Mode](#feedback-type-vs-feedback-mode). The Mode
+  decides how the survey behaves on later pages, so settle it before you save.
+- You have agreed a naming convention for Types. The name you type here is the
+  exact text that appears in every Feedback Type dropdown downstream, on the
+  student's form, and in the **FEEDBACK TYPE** column of the Feedback Report. Short
+  names such as *Course Teacher* or *Exit Feedback* work while a school runs one
+  survey of each kind; once several run side by side, a name that says what each
+  one is for is easier to pick out than a generic one (*Survey 1*).
+
+Nothing else in the survey process needs to exist first — this is the first page
+in the chain.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **Feedback Type**.
+
+The page opens with the entry form at the top and the list of saved Types
+below it.
+
+## Understanding the Page
+
+### The form
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Feedback Type** | Yes | Free text. The name of this specific survey, exactly as it will appear in the Feedback Type dropdowns on every page downstream. |
+| **Feedback Mode** | Yes | Picklist: **Course Exit Feedback**, **Course Teacher Feedback** or **General Feedback**. These three values are fixed — see below. |
+| **Active Status** | — | Checked by default. Controls whether this Type appears in downstream dropdowns. Unchecking it is how a survey is retired. |
+
+Leaving **Feedback Type** or **Feedback Mode** blank stops the record from saving
+and shows an alert for the missing field.
+
+### Add Note
+
+**Add Note** opens a **Note** box under the form (*Enter note here...*) where
+you can attach free-text notes to the Type —
+for example who requested the survey, which accreditation cycle it serves, or
+which cohort it is meant for. Notes are optional and for internal reference
+only: they are never shown to students on the
+[FeedBack Form](/docs/academics/feedback/feedback-form).
+
+A saved note is read back from the list, through the **View** button in that
+Type's **Note** column.
+
+### The list
+
+Below the form, the list shows every saved Type with these columns:
+
+| Column | Description |
+| --- | --- |
+| **Feedback Type** | The survey name. |
+| **Feedback Mode** | The Mode the Type is filed under. |
+| **Active Status** | Whether the Type is Active (available downstream) or Inactive (retired). |
+| **Note** | A **View** button that opens the note saved against the Type. |
+
+**Search** finds a Type in the list, and **Export** downloads it. Inactive
+Types stay in the list — retiring a Type does not hide it here, only from the
+dropdowns on other pages.
+
+## Feedback Type vs Feedback Mode
+
+The two fields sound alike but do different jobs:
+
+- **Feedback Type** is the *name* you type in — one record per survey you intend
+  to run. It is the value every downstream page filters on.
+- **Feedback Mode** is the *category* the Type is filed under, picked from three
+  fixed values. It decides how the survey behaves later in the process.
+
+Several Types can share one Mode: two different course-teacher surveys are two
+Types, both set to **Course Teacher Feedback**. You can create as many Types as
+you need, but there are only ever three Modes.
+
+The pairing is visible on the student's
+[FeedBack Form](/docs/academics/feedback/feedback-form). Next to the **Feedback
+Type** dropdown sits a read-only **Feedback Mode** field, which fills in from the
+Type chosen: picking the Type *General* shows *General Feedback*, and picking
+*Course Teacher* shows *Course Teacher Feedback*.
+
+<Callout type="important">
+  The three Modes are hardcoded. There is no configuration page behind the
+  **Feedback Mode** list, so a fourth Mode cannot be added. If none of the three
+  fits a survey, pick the closest one and let the Type name say what the survey
+  actually is.
+</Callout>
+
+### What the Mode changes downstream
+
+The Mode chosen here is not just a label. It follows the survey through every
+later stage. Note that the dashboard tabs and report sheets are named after the
+**Mode**, while the dropdowns and the report's **FEEDBACK TYPE** column show the
+**Type** name:
+
+| Where | Course Teacher Feedback | Course Exit Feedback / General Feedback |
+| --- | --- | --- |
+| [Feedback Question Master](/docs/academics/feedback/feedback-question-master) | The **Is this an NPS question?** checkbox is shown, so questions can be scored as NPS items with their own buckets. | The NPS checkbox does not appear. |
+| [FeedBack Form](/docs/academics/feedback/feedback-form) | A grid with one column per subject the student is enrolled in, and the teacher's name under each subject code, taken from [Block Section Teacher](/docs/academics/block-section-teacher). Each question is answered once per subject. | A single list of questions, each answered once. No subjects and no teacher names. |
+| [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) | Results are read on the **Course Teacher Feedback** tab: **Top-box %** per question, a **Final Rating**, the option count matrix by teacher or college, and a separate NPS section. | Both Modes share the **General / Course Exit** tab, where the Type chosen in the **Feedback Type** filter picks the survey: participation strip, submissions over time, and one card per question. There is no overall score. |
+| [Feedback Report](/docs/academics/feedback/feedback-report) | Rows land on the **Course Teacher Feedback** sheet, which includes a **Teacher** column. | Rows land on the sheet for their Mode, such as **General Feedback**. |
+
+<Callout type="warning">
+  Choose the Mode before you start writing questions. A survey that needs NPS
+  questions, teacher names on the form, or a teacher-level rating has to be filed
+  under **Course Teacher Feedback** — none of those exist under the other two
+  Modes.
+</Callout>
+
+## Creating a Feedback Type
+
+<Steps>
+
+#### Enter the Type name
+
+In **Feedback Type**, type the name of the survey as you want it to appear in
+every downstream dropdown — for example *Course Teacher*.
+
+#### Choose the Feedback Mode
+
+Pick **Course Exit Feedback**, **Course Teacher Feedback** or **General
+Feedback** from **Feedback Mode**. Check the table above if you are unsure which
+one the survey needs.
+
+#### Leave Active Status checked
+
+**Active Status** is checked by default. Leave it checked so the Type shows up on
+Feedback Question Master, FeedBack Question Mapping and Feedback Activity.
+
+#### Add a note (optional)
+
+Click **Add Note** and type any internal reference you want kept with the Type
+into the **Note** box that opens.
+Students never see it.
+
+#### Submit
+
+Click **Submit**. The Type appears in the list below the form, and is now
+available in the **Feedback Type** dropdown on
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master),
+where its questions are written next.
+
+</Steps>
+
+## Editing a Feedback Type
+
+<Steps>
+
+#### Find the Type
+
+Use **Search** on the list to find the Type you want to change.
+
+#### Open it for editing
+
+Click the edit icon on its row. The form above fills with the saved values.
+
+#### Make the change
+
+Correct the name, change the Mode, update the note, or check or uncheck **Active
+Status**.
+
+#### Submit
+
+Click **Submit** to save. The list updates with the new values.
+
+</Steps>
+
+<Callout type="info">
+  Renaming a Type changes how it reads in every downstream dropdown, but it is
+  still the same record — its questions, mappings, activities and responses stay
+  attached to it. Changing the **Feedback Mode** is a bigger change: it alters how
+  the survey behaves on every later page (see
+  [What the Mode changes downstream](#what-the-mode-changes-downstream)), so
+  settle the Mode before questions are written rather than after.
+</Callout>
+
+## Retiring a Feedback Type
+
+Feedback Types are not deleted. Deleting one would orphan everything built on
+it — the questions written under it, the mappings, the activities, and the
+responses students have already submitted. Retiring is done with **Active
+Status** instead.
+
+<Steps>
+
+#### Find and edit the Type
+
+Search for the Type in the list and click the edit icon on its row.
+
+#### Uncheck Active Status
+
+Clear the **Active Status** checkbox.
+
+#### Submit
+
+Click **Submit**. The list shows the Type as Inactive.
+
+</Steps>
+
+An Inactive Type disappears from the **Feedback Type** dropdowns on Feedback
+Question Master, FeedBack Question Mapping and Feedback Activity, so no new
+questions, mappings or activities can be built on it. Its questions and response
+history are kept. To bring the survey back, edit the Type and check **Active
+Status** again.
+
+<Callout type="warning">
+  Retire a Type once its survey window has closed, not to stop a survey that is
+  still running. To pause collection mid-window, set the
+  [Feedback Activity](/docs/academics/feedback/feedback-activity)'s **Activity
+  Status** to **Stopped** — that is the control built for it, and it can be set
+  back to **Started** without re-entering the window.
+</Callout>
+
+## Key Scenarios
+
+### Running the same survey every term
+
+A Type does not have to be recreated each term. The term is chosen later, as the
+**Session** on [Feedback Activity](/docs/academics/feedback/feedback-activity),
+and the dashboard and report are filtered by Session as well as Type — so one
+*Exit Feedback* Type can be scheduled in SY 25-26 SEM I and again in SEM II, with
+each term's results kept apart by Session.
+
+Create a new Type instead when the questions change. Questions are written under
+a Type and mapped to a Type + Semester, not to a Session, so editing them in
+place changes the survey for every term that uses the Type. A new Type (for
+example *Course Teacher SY 26-27*) gets its own question set, and the old one can
+be retired once its last window has closed.
+
+### A survey that needs NPS questions
+
+NPS questions are only possible under **Course Teacher Feedback**. Create the
+Type with that Mode, then flag the question on
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master)
+with **Is this an NPS question?**. If the checkbox is missing there, the Type was
+saved under a different Mode.
+
+### A survey that does not fit any Mode
+
+For example, a campus-services or event survey. There is no way to add a new
+Mode, so file it under the closest fit — usually **General Feedback** — and make
+the Type name carry the meaning (for example *Library Services*). Its results
+appear on the dashboard's **General / Course Exit** tab.
+
+### A course exit survey
+
+Create a Type such as *Exit Feedback* under **Course Exit Feedback**. Its results
+are read on the dashboard's **General / Course Exit** tab, alongside General
+Feedback surveys, picked out by its Type name in the **Feedback Type** filter.
+
+## Common Errors
+
+| Problem | Likely cause | What to do |
+| --- | --- | --- |
+| An alert appears and the Type does not save. | **Feedback Type** or **Feedback Mode** was left blank. | Fill in both required fields and click **Submit** again. |
+| A Type is missing from the **Feedback Type** dropdown on Feedback Question Master, FeedBack Question Mapping or Feedback Activity. | The Type is **Inactive**. | Edit the Type, check **Active Status**, and click **Submit**. |
+| **Is this an NPS question?** does not appear on Feedback Question Master. | The Type's Mode is **Course Exit Feedback** or **General Feedback**. | NPS is only available under **Course Teacher Feedback**. Use a Type filed under that Mode. |
+| A survey's results show on the dashboard's **General / Course Exit** tab instead of **Course Teacher Feedback** (or the other way round). | The Type was filed under the wrong Mode. | The dashboard follows the Mode. Check the **Feedback Mode** column in the list. |
+| A Type is missing from the **Feedback Type** dropdown on the FeedBack Form. | No activity for that Type is open for the student right now — its window has ended, or it does not cover the student's college, course or semester. | This is not an Active Status problem. Check the activity on [Feedback Activity](/docs/academics/feedback/feedback-activity). |
+| You need a Mode that is not in the list. | The three Modes are hardcoded. | Use the closest Mode and name the Type to describe the survey. |
+
+## Frequently Asked Questions
+
+**What is the difference between Feedback Type and Feedback Mode?**
+The **Feedback Type** is the name you type in — one record per survey, and the
+value every downstream page filters on. The **Feedback Mode** is the category
+that Type is filed under, picked from three fixed values: Course Exit Feedback,
+Course Teacher Feedback and General Feedback. Many Types can share one Mode.
+
+**Can I add a new Feedback Mode?**
+No. The three Modes are hardcoded and there is no page to configure them. Pick
+the closest one and let the Type name describe the survey.
+
+**Why can't I delete a Feedback Type?**
+Because everything downstream — questions, mappings, activities and submitted
+responses — is attached to it. Deleting it would orphan that history. Uncheck
+**Active Status** instead; the Type drops out of the downstream dropdowns and its
+history is kept.
+
+**I unchecked Active Status by mistake. Is anything lost?**
+No. Edit the Type, check **Active Status** again, and click **Submit**. It
+reappears in the downstream dropdowns with its questions and history intact.
+
+**Do students see the note I added?**
+No. Notes added through **Add Note** are for internal reference only. They are
+read back through the **View** button in the list's **Note** column and never
+appear on the FeedBack Form.
+
+**Why does the Mode matter if it is just a category?**
+It changes how the survey behaves later: whether its questions can be NPS items,
+whether the form is a per-subject grid with teacher names, which dashboard tab its
+results land on, and which sheet of the Feedback Report its rows go to. See
+[What the Mode changes downstream](#what-the-mode-changes-downstream).
+
+**I created a Type, but Feedback Activity shows no semesters for it. Why?**
+Feedback Activity needs at least one
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping)
+under that Type before its Semester list fills. Write the questions on Feedback
+Question Master, map them, then schedule the activity. If the Type is missing
+from the Feedback Type dropdown itself, check that it is **Active**.
+
+**A Type disappeared from the student's FeedBack Form. Did someone deactivate it?**
+Probably not. The FeedBack Form's **Feedback Type** dropdown only lists Types with
+an activity open for that student. Once the activity's end date passes, its Type
+drops out of the student's dropdown even though it is still **Active** here.

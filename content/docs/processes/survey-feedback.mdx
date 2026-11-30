@@ -27,17 +27,20 @@ response collection to reporting.
 ## The Pages in This Process
 
 The Survey / Feedback workflow spans five configuration and collection pages
-under **Academics**, plus the reporting pages used once responses start coming
-in.
+in the **Academics** module, reached from the **Others** menu in the top
+navigation, plus the reporting pages used once responses start coming
+in. Each page has its own full guide, linked from the table and from the end of
+each stage below. This page shows how they fit together; the page guides cover
+every field, button and error in detail.
 
 | Stage | SIS Page | Who Acts | What Happens |
 | --- | --- | --- | --- |
-| 1 — Define | Academics → **Feedback Type** | School Admin | Names the survey, classifies it under a Feedback Mode, and becomes the parent record for everything below |
-| 2 — Author | Academics → **Feedback Question Master** | School Admin | Writes the individual questions and their answer format |
-| 3 — Wire | Academics → **FeedBack Question Mapping** | School Admin | Attaches saved questions to a Feedback Type + Semester combination |
-| 4 — Schedule | Academics → **Feedback Activity** | School Admin | Sets when the survey is live and for which college, courses and semesters |
-| 5 — Collect | Academics → **FeedBack Form** | Student / Admin | Where responses are actually submitted |
-| 6 — Review | Academics → **Feedback Dashboard** · **Subject Registration Report** | Supervisor / Admin | Monitors completion and exports the response data |
+| 1 — Define | Others → [**Feedback Type**](/docs/academics/feedback/feedback-type) | School Admin | Names the survey, classifies it under a Feedback Mode, and becomes the parent record for everything below |
+| 2 — Author | Others → [**Feedback Question Master**](/docs/academics/feedback/feedback-question-master) | School Admin | Writes the individual questions and their answer format |
+| 3 — Wire | Others → [**FeedBack Question Mapping**](/docs/academics/feedback/feedback-question-mapping) | School Admin | Attaches saved questions to a Feedback Type + Semester combination |
+| 4 — Schedule | Others → [**Feedback Activity**](/docs/academics/feedback/feedback-activity) | School Admin | Sets when the survey is live and for which college, courses and semesters |
+| 5 — Collect | Others → [**FeedBack Form**](/docs/academics/feedback/feedback-form) | Student / Admin | Where responses are actually submitted |
+| 6 — Review | Others → [**Feedback Dashboard**](/docs/academics/feedback/feedback-dashboard) · Sectioning → [**Subject Registration Report**](/docs/academics/feedback/feedback-report) | Supervisor / Admin | Monitors completion and exports the response data |
 
 <Callout type="info">
   Think of Stages 1–3 as building the survey from the ground up — a survey
@@ -62,13 +65,15 @@ hangs off.
 | **Feedback Mode** | Yes | Picklist classifying what kind of survey this is — **Course Exit Feedback**, **Course Teacher Feedback**, or **General Feedback**. These three values are hardcoded; new Modes cannot be added from any configuration page |
 | **Active Status** | — | Checked by default. Controls whether this Type appears in downstream dropdowns |
 
-An optional **Add Note** sidebar accepts internal-reference text that does not
-surface to students; saved notes are read back through the **View** button in the
+An optional **Add Note** button opens a **Note** box for internal-reference text
+that does not surface to students; saved notes are read back through the **View** button in the
 **Note** column of the list below.
 
 The list below the form shows **Feedback Type**, **Feedback Mode**, **Active
 Status** and **Note** for every saved record, with **Search** and **Export**
 available.
+
+Full guide: [Feedback Type](/docs/academics/feedback/feedback-type).
 
 <Callout type="important">
   Feedback Type and Feedback Mode are not the same thing. The **Type** is the name
@@ -94,21 +99,23 @@ and creates each question.
 | Field | Required | Notes |
 | --- | --- | --- |
 | **Feedback Type** | Yes | The parent Type from Stage 1 — only Active Types appear |
-| **Ans. Option Type** | Yes | **Objective** for MCQ-style answers, **Descriptive** for free text |
+| **Ans. Option Type** | Yes | **Objective** to pick one answer from a list, **Descriptive** for free text, **Linear Scale** for a numbered rating scale (for example 0–10) |
 | **Feedback Question** | Yes | The question text as students will see it — maximum 500 characters |
 | **Sequence No.** | Yes | Controls the order questions appear in on the form |
-| **Is this an NPS question?** | — | Shown only when the Type's Feedback Mode is **Course Teacher Feedback**. Turns the question into an NPS item — see **NPS questions** below |
+| **Is this an NPS question?** | — | Shown only when the Type's Feedback Mode is **Course Teacher Feedback** and **Ans. Option Type** is **Linear Scale**. Turns the question into an NPS item — see **NPS questions** below |
 | **Check for Mandatory** | — | Checked by default. Makes the question required before a student can submit |
 | **Active Status** | — | Checked by default. Unchecking takes the question out of circulation without deleting it |
 
-When **Ans. Option Type** is set to **Objective**, an **Answer Options** table
-appears where the admin defines each choice label and its internal value (for
-example `Excellent : 5`, `Good : 4`).
+When **Ans. Option Type** is **Objective** or **Linear Scale**, an **Answer
+Options** table appears where the admin defines each answer's label and its
+**Value** (for example *Excellent* = 5, *Good* = 4). Give the best answer the
+highest value — the dashboard's scores are read from these values.
 
-**NPS questions.** Ticking **Is this an NPS question?** opens a **Bucket Configuration** grid under
-the question, with **Bucket Name**, **Min Value**, **Max Value** and **Weight**
-columns. Rows can be added and removed freely. On a fresh 0–10 scale the grid
-starts with the classic NPS buckets:
+**NPS questions.** Ticking **Is this an NPS question?** opens an **NPS Bucket
+Configuration** grid under the question, with **Bucket Name**, **Min Value**,
+**Max Value** and **Weight** columns. **+ Add Bucket** adds a row, with no limit,
+and **Reset to classic NPS** puts back the defaults. The grid starts with the
+classic NPS buckets:
 
 | Bucket | Range | Weight |
 | --- | --- | --- |
@@ -121,19 +128,21 @@ the scale and its labels are not fixed to 0–10. On an NPS question, **Value** 
 mandatory on every Answer Option row.
 
 The NPS score for each question is the sum of each bucket's weight multiplied by
-the percentage of respondents in that bucket. Weights and ranges are read live
+the percentage of the question's respondents in that bucket. Weights and ranges are read live
 from the grid, so changing a bucket changes the score with no other setup. NPS
 questions are always left out of the **Top-box %** and **Final Rating**
 calculations and get their own section on the Course Teacher Feedback dashboard.
 
-The **Feedback Question List** below the form shows Feedback Type, Feedback
-Question, Ans. Option Type, Seq. No., Mandatory and Active Status for every saved
-question, with **Search** and **Export** available.
+The **Feedback Question List** below the form shows every saved question, with
+its type, sequence, mandatory, NPS and active flags, an edit action, and **Search**
+and **Export**.
 
 For bulk authoring, the **Upload Feedback Question** sidebar provides a three-tab
 Excel template — **Feedback Questions** for the row data, **Feedback Type** for
 the picklist of valid types, and **Ans Option Type** for `Objective` /
-`Descriptive`. The Feedback Questions sheet uses six columns:
+`Descriptive`. Only those two types can be uploaded — **Linear Scale** questions,
+and so every NPS question, are added one at a time on the form. The Feedback
+Questions sheet uses six columns:
 
 | Column | Notes |
 | --- | --- |
@@ -144,7 +153,7 @@ the picklist of valid types, and **Ans Option Type** for `Objective` /
 | **Check for Mandatory** | `TRUE` or `FALSE` |
 | **Answer Options** | Format `Text:Value;Text:Value` — e.g. `Excellent:5;Good:4;Average:3;Poor:2;Very Poor:1`. Leave blank for Descriptive rows |
 
-Download the blank sheet, populate it, and click **Upload (Excel)** to import all
+Click **Download Blank Sheet**, populate it, and click **Upload(Excel)** to import all
 rows at once. Invalid or incomplete rows are rejected rather than creating partial
 question records.
 
@@ -155,20 +164,33 @@ question records.
   the question here first.
 </Callout>
 
+Full guide: [Feedback Question Master](/docs/academics/feedback/feedback-question-master).
+
 #### School Admin maps questions to Type + Semester
 
 On **FeedBack Question Mapping**, the admin picks a **Feedback Type**, picks the
-target **Semester** (e.g. **Y1S1**, **Y1S2**, **Y2 Summer**), and uses the
+target **Semester** (e.g. **Y1S1**, **Y1S2**, **Y2S2**), and uses the
 multi-select **Feedback Question** dropdown to attach one or more questions from
-Stage 2. The dropdown is filtered by Type, so only questions authored under the
-selected Type appear.
+Stage 2, then clicks **Submit**. The dropdown is filtered by Type, so only
+questions authored under the selected Type appear.
+
+Each question saved for a Semester becomes its own row in the **Questions** list
+below the form, with its own **Active Status**.
+
+<Callout type="important">
+  **Submit** saves the whole Type + Semester set at once. Ticked questions are saved
+  with the form's **Active Status**; any question already mapped to that Type and
+  Semester but left unticked is set to **Inactive**. When adding or changing one
+  question, tick every question that should stay live — **Select all** is the
+  quickest way — and check the **Questions** list afterwards.
+</Callout>
 
 The mapping is what determines which questions a Feedback Activity actually
 presents when it goes live for that Type + Semester combination.
 
 <Callout type="info">
   A single question can be mapped to multiple semesters — one mapping row per
-  semester. This is how a school reuses a question like "How would you rate the
+  question per semester. This is how a school reuses a question like "How would you rate the
   course content?" across Y1S1 and Y1S2 without re-authoring it.
 </Callout>
 
@@ -178,10 +200,12 @@ presents when it goes live for that Type + Semester combination.
   and that Semester.
 </Callout>
 
+Full guide: [FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping).
+
 #### School Admin schedules a Feedback Activity
 
 On **Feedback Activity**, the admin selects the **Feedback Type** and **Session**,
-picks a **Campus** and then a **College**, chooses the target population from the
+picks a **Campus** and then one or more **Colleges**, chooses the target population from the
 **Course** and **Semester** listboxes, and sets the **Start Date / End Date / Start
 Time / End Time** window. Dates are entered as **DD/MM/YYYY**; both dates are
 required, and the time fields default to 12:00 AM.
@@ -189,9 +213,10 @@ required, and the time fields default to 12:00 AM.
 The selections are gated top to bottom:
 
 - **Campus** is required, and the **College** list only shows colleges under the
-  selected campus.
+  selected campus. College is a multi-select, so one activity can cover several
+  colleges.
 - **Course** shows *"Select College first"* until a College is chosen, then lists
-  that college's courses.
+  the courses of every selected college.
 - **Semester** shows *"Select Feedback Type"* until a Type is chosen, then lists
   only semesters that have at least one Mapping under that Type.
 
@@ -200,57 +225,69 @@ The **Activity Status** toggle controls whether the survey is live. When set to
 between the start and end times. When set to **Stopped**, the form is blocked even
 inside the date window.
 
-The **SIS Notification** and **Email Notification** checkboxes choose how students
-are told the survey is open. The notice goes out on the activity's **Start Date**,
-not on the day the activity is saved, and includes the start and end dates. Tick
-either, both, or neither.
+The **SIS Notification** and **Email Notification** toggles under **Notification
+Settings** choose how students are told the survey is open. The notice goes out on
+the activity's **Start Date**, not on the day the activity is saved, and includes
+the start and end dates. Turn on either, both, or neither.
 
-After submission, the activity appears in the **Feedback Activity List** below the
-form, showing Feedback Type, College, Session, the date and time window, and
-Activity Status. The **Show** (expand) icon on each row reveals the mapped Course
-and Semester rows so the admin can verify the scope before the window opens.
+After **Submit**, the activity appears in the **Feedback Activity List** below the
+form, showing Feedback Type, College, Session, the date and time window, Activity
+Status and the two notification settings. The **Show** (expand) icon on each row
+reveals the mapped Course and Semester rows so the admin can verify the scope
+before the window opens, and **Edit** loads the activity back into the form to
+change it — for example to stop it.
 
 <Callout type="info">
-  One activity covers one college. The Course listbox is filtered by the selected
-  College, so you can pick multiple courses within a college but not span
-  colleges. To cover several colleges, create one Feedback Activity per college
-  using the same Feedback Type and date window.
+  One submission can cover several colleges. Select every college that should take
+  the survey, then tick the courses to include from the combined Course list. The
+  SIS saves one row per college in the Feedback Activity List, so each college can
+  later be edited or stopped on its own.
 </Callout>
+
+Full guide: [Feedback Activity](/docs/academics/feedback/feedback-activity).
 
 #### Student or admin submits responses
 
-**FeedBack Form** is the live collection page. The page looks slightly different
-depending on who opens it.
+**FeedBack Form** is the live collection page. A student opens it from **Others**
+in their own SIS account; an admin opens the same page to submit on a student's
+behalf.
 
-**Student view.** When a student logs in to their own SIS account, the form
-surfaces automatically for any active activity assigned to their college, course
-and semester. Their own details are already loaded, so there is no search row —
-the page opens straight onto the detail cards and the questions.
+**Student view.** The student's details are already loaded in two cards — Student
+ID, Student Name, Campus and College on the left; Course, Session and Semester on
+the right. Below them the student picks the **Session** and the **Feedback Type**
+to answer. The Feedback Type list holds only the surveys open to them right now —
+a Type drops out once its activity's window has passed. **Feedback Mode** fills in
+read-only from the chosen Type and decides the layout, and **Completion Status**
+shows how much of the form is answered.
 
 **Admin view.** An admin submitting on behalf of a student gets a **Search Student
 by Reg No** row at the top of the page. Enter the student's registration number
-(format `##-####-######`) and click **Search**; **Clear** resets the page. Two
-detail cards then render — Student ID, Student Name and College on the left,
-Courses, Session and Semester on the right — which should be checked against the
-student who made the request. The admin then picks the **Session** and **Feedback
-Type** from the dropdowns below, completes each question, and clicks **Submit
-Feedback**.
+(format `##-####-######`) and click **Search**; **Clear** resets the page. Check the
+detail cards against the student who made the request, then pick the **Session**
+and **Feedback Type** and complete the form as the student would.
 
-A bar at the top of the form shows when the survey closes — for example *"Form is
-now open - closes Oct. 20, 2026"* — taken from the activity's End Date and Time. On
-a **Course Teacher Feedback** form, each subject column also shows the teacher's
-name under the subject code, taken from **Block Section Teacher**.
+A line beside the **Student Feedback** heading shows when the survey closes — for
+example *"Student Feedback Form is now open - closes 29-Oct-2026 12:00 AM"* — taken
+from the activity's End Date and End Time. A red asterisk marks each mandatory
+question.
 
-The **Student Feedback** section is single-column and stacked: each question
-renders as a `* Q N.` block with an **Ans:** line directly beneath capturing the
-response. Objective questions display their saved Answer Options as horizontal
-radio buttons; Descriptive questions render a text input. A **Completion Status**
-bar above the questions starts empty and fills as answers are entered, so a
-half-finished form reads 50%.
+The layout depends on the Feedback Mode:
+
+- **Course Teacher Feedback** is a grid. Each row is a question, with a badge for
+  its type; each column is one of the student's subjects, headed by the subject
+  code and the **teacher's name**, taken from **Block Section Teacher**. Objective
+  and Linear Scale cells are **-- Select --** dropdowns; Descriptive cells are text
+  boxes. A **List** table below repeats the subjects and their teachers.
+- **General Feedback** and **Course Exit Feedback** are a single stacked list: each
+  question is a `Q N.` block with an **Ans:** line beneath. Choice questions show
+  their options as horizontal radio buttons; Descriptive questions show a text
+  input.
 
 Two buttons sit below the last question. **Save Draft** stores the answers entered
 so far without submitting, so the form can be picked up and finished later.
-**Submit Feedback** records the response and closes it.
+**Submit Feedback** asks for confirmation — answers cannot be changed afterwards —
+then records the response. A submitted survey reopens read-only, with a banner
+saying when it was submitted.
 
 <Callout type="info">
   A long survey does not have to be completed in one sitting. **Save Draft** is the
@@ -268,40 +305,50 @@ so far without submitting, so the form can be picked up and finished later.
   revisiting — not a fault on the form itself.
 </Callout>
 
+Full guide: [FeedBack Form](/docs/academics/feedback/feedback-form).
+
 #### Supervisor reviews and exports the results
 
 There are three reporting paths, each answering a different question.
 
-**Monitoring completion while the window is open — Feedback Dashboard.**
-**Academics → Feedback Dashboard** shows how far along collection is. The **Course
-Wise Report** lists each course with its submitted count against total eligible
-students and a **Completion %** column, calculated as Submitted / Total Eligible ×
-100 and shown with decimals rather than rounded to a whole number. The report can be reviewed on screen or
-exported to Excel. This is the page to use when the question is *"who still needs
+**Monitoring and reading results on screen — Feedback Dashboard.** **Others →
+Feedback Dashboard** loads a survey by **Session** and **Feedback Type** (with
+optional **Campus** and **College**) and lays it out on three tabs.
+
+The **Dashboard** tab shows how far along collection is: **TOTAL ELIGIBLE**,
+**SUBMITTED**, **PENDING** and **COMPLETION %** tiles — completion is Submitted /
+Total Eligible × 100, shown with decimals rather than rounded — and a **Completion
+by College** chart. This is the tab to use when the question is *"who still needs
 to be followed up before the window closes?"*
 
-The **Student Feedback Status** table on the same dashboard is where that
-follow-up happens. Use **Send Reminder** on a row to chase one pending student, or
-select several rows (or all of them) to remind them in one go. Each send asks which
-channel to use — SIS, email, or both — and the **Last Reminder Sent** column records
-when a student was last chased, so nobody is reminded twice in one day. A blank
-value means the student has never been reminded.
+The **Student Feedback Status** table on the same tab is where that follow-up
+happens. Use **Send Reminder** on a row to chase one pending student, or tick
+several rows (or all of them) and click **Send Reminder to Selected**. Each send
+asks which channel to use — SIS, email, or both — and the **Last Reminder Sent**
+column records when a student was last chased, so nobody is reminded twice in one
+day. A blank value means the student has never been reminded.
 
-**Reading the results — Feedback Dashboard by mode.** The dashboard also presents
-the answers themselves, laid out by Feedback Mode:
+The middle tab presents the answers themselves, laid out by Feedback Mode:
 
-- **Course Teacher Feedback** — pick a teacher or college and a subject (or *All
-  subjects*) to see the total respondents, a 100% stacked bar per question with
-  its **Top-box %** (the share choosing the highest-valued option), the overall
-  **Final Rating** (the average of those top-box percentages), and the option count
-  matrix. NPS questions appear in a separate section with their computed scores.
-- **General Feedback and Course Exit Feedback** — one dashboard serves both,
-  switched by the Feedback Type filter. It shows a participation strip (Total
-  Eligible, Submitted, Pending, Completion %), submissions over time across the
-  activity window, and one card per question: a stacked bar for ordered options, a
-  split bar for yes/no, and a searchable, exportable list for descriptive answers.
-  A College / Course / Year control re-splits the selected question. This dashboard
-  has no overall score.
+- **Course Teacher Feedback** — set **Grouping level** to **Teacher View** (one
+  teacher) or **College Summary**, and pick a **Subject** or leave it at
+  **Please Select** for all of them. Each question gets a 100% stacked bar and its
+  **Top Box** (the share of the students who answered it choosing the
+  highest-valued option). The **Final Rating** is the average of those top-box
+  percentages; when the form uses more than one answer scale, each **Scale** gets
+  its own panel and Final Rating rather than being averaged together. A **Count
+  matrix** and the **Descriptive answers** follow, and NPS questions appear in a
+  separate **NPS items** section with their weighted scores.
+- **General / Course Exit** — one layout serves both Modes, switched by the
+  Feedback Type filter. It shows the same participation tiles, submissions over
+  time across the activity window, and one card per question. **Breakdown by**
+  (College, Course or Year Level) adds a completion table split by that group, and
+  **Sort groups** orders it — for example **Weakest First** to find the groups to
+  chase. This tab has no overall score.
+
+The **Excel Report** tab holds two downloadable reports: **Student Wise**, every
+eligible student with their submission status, and **Course Wise**, completion per
+course and semester.
 
 **Pulling the full raw dataset — Excel Report on Feedback Activity.** The **Excel
 Report** button on **Feedback Activity** downloads the complete response dataset
@@ -314,19 +361,24 @@ across every Type, Session, College and Course.
   filters in Excel after download to slice it down.
 </Callout>
 
-**Generating the formatted report — Feedback Report.** **Academics → Subject
+**Generating the formatted report — Feedback Report.** **Sectioning → Subject
 Registration Report** with **Report Type** set to **Feedback Report** generates a
 multi-sheet workbook for a chosen **Session**, **Campus** and **College**, with
 optional **Course**, **Semester**, **Subject Type** and **Subjects** filters. The
-workbook contains a **Feedback Report** sheet alongside per-type sheets such as
-**Course Teacher Feedback** (which includes a **Teacher** column) and **General
-Feedback**. This is the output used for faculty review and accreditation
+workbook contains a **Feedback Report** sheet, a **Question Wise Feedback** sheet,
+and per-Mode sheets — **Course Teacher Feedback** (which includes a **TEACHER**
+column), **General Feedback** and **Course Exit Feedback** — each response with an
+**AVG_RATING**. This is the output used for faculty review and accreditation
 submissions.
 
-A **question-wise** report is also available for drilling into a single question:
-choose a survey and one of its questions, and the export lists every applicable
-student with their **Answer** and a **Status** of **Done** or **Pending**. Students
-who have not answered still appear, with the Answer left blank.
+The **Question Wise Feedback** sheet is the question-wise view: one row per student
+per question, with the question text and the student's **Answer**. Filter it by
+Feedback Type and Question to read one question across every student who answered
+it. It holds submitted responses only — pending students are listed on the
+dashboard's **Student Feedback Status** table and **Excel Report** tab.
+
+Full guides: [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) ·
+[Feedback Report](/docs/academics/feedback/feedback-report).
 
 </Steps>
 
@@ -346,7 +398,9 @@ place.
 **A question needs to be added mid-cycle → author it, then map it.** If a
 department head requests a new question while an activity is already live, the
 admin authors it on Feedback Question Master and then maps it to the same Type +
-Semester on FeedBack Question Mapping. The new mapping takes effect immediately
+Semester on FeedBack Question Mapping, ticking it together with the questions
+already mapped there — saving it on its own would set the others to **Inactive**.
+The new mapping takes effect immediately
 for any student who has not yet submitted. Students who already submitted are not
 re-prompted.
 
@@ -394,7 +448,8 @@ row data), **Feedback Type** (the picklist of valid types from your saved
 records), and **Ans Option Type** (Objective / Descriptive). Populate the Feedback
 Questions sheet using the six columns provided, noting that **Answer Options** uses
 the format `Text:Value;Text:Value` and is left blank for Descriptive rows, then
-click **Upload (Excel)**.
+click **Upload(Excel)**. Only Objective and Descriptive questions can be uploaded;
+**Linear Scale** and NPS questions are added on the form.
 
 **If I stop an activity mid-window, can a student still submit by working around the toggle?**
 No. When **Activity Status** is set to **Stopped**, students cannot submit even if
@@ -420,26 +475,27 @@ Type, complete the questions, and click **Submit Feedback**. The response is
 recorded against the student's ID.
 
 **Can I assign one activity to multiple colleges?**
-Not in a single record. The Course listbox on Feedback Activity is filtered by the
-selected College, so you can pick multiple courses within one college per activity
-but not span colleges. To cover multiple colleges, create one Feedback Activity per
-college using the same Feedback Type and date window.
+Yes. **College** on Feedback Activity is a multi-select. Pick every college that
+should take the survey; the Course list then shows the courses of all of them, and
+you tick the ones to include.
 
 **Why does the Excel Report on Feedback Activity download the full dataset even when I have a College selected?**
 The Type / Session / College / Course dropdowns on Feedback Activity are
 **scheduling controls** for creating an activity — they do not narrow the export.
 That button always exports the complete response dataset. If you need a filtered,
-formatted output, generate the **Feedback Report** from Academics → Subject
+formatted output, generate the **Feedback Report** from Sectioning → Subject
 Registration Report instead, or apply filters in Excel after download.
 
 **What is the difference between the Feedback Dashboard and the Feedback Report?**
 The Dashboard is for working on screen — completion counts, reminders, and charts
-of the answers by Feedback Mode. The Feedback Report is the formatted workbook of
-the actual response data, used for review and submission.
+of the answers by Feedback Mode, including the Top Box, Final Rating and NPS
+scores. The Feedback Report is the formatted workbook of the actual response data,
+with an **AVG_RATING** per response, used for review and submission.
 
 **How do I chase students who haven't answered yet?**
 Use the **Student Feedback Status** table on the Feedback Dashboard. Send a reminder
-to one pending student from their row, or select several rows and send in bulk,
+to one pending student from their row, or tick several rows and use **Send Reminder
+to Selected**,
 choosing SIS, email, or both each time. Check **Last Reminder Sent** first so the
 same student isn't reminded twice in a day.
 

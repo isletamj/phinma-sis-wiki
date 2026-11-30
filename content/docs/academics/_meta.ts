@@ -4,7 +4,8 @@
 // against, then the scheduling groundwork (time slots → rooms → sections →
 // offering → teachers) builds up to the timetable itself, followed by the
 // tools that adjust an existing term. Holiday/Event Entry and Auto Advising
-// Configuration come next, then the retention and scholarship pages.
+// Configuration come next, then the retention and scholarship pages, and last
+// the Survey / Feedback pages, grouped in their own folder.
 export default {
   index: 'Overview',
   'academic-session': 'Academic Session',
@@ -23,5 +24,6 @@ export default {
   'auto-advising-configuration': 'Auto Advising Configuration',
   'retention-policy': 'Retention Policy',
   'swu-retention-policy': 'SWU Retention Policy',
-  'external-bulk-scholarship-tagging': 'External Bulk Scholarship Tagging'
+  'external-bulk-scholarship-tagging': 'External Bulk Scholarship Tagging',
+  feedback: 'Survey / Feedback'
 }

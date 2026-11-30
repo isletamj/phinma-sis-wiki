@@ -1,0 +1,436 @@
+---
+title: FeedBack Question Mapping
+---
+
+# FeedBack Question Mapping
+
+## Overview
+
+The **FeedBack Question Mapping** page is the wiring step of the Survey / Feedback
+process. It takes questions already written on
+[Feedback Question Master](/docs/academics/feedback/feedback-question-master) and
+attaches them to a **Feedback Type** and a **Semester**. School admins use it once
+the survey and its questions exist, and before the survey is scheduled.
+
+A mapping answers one question: *when this survey runs for students in this
+semester, which questions do they get?* The saved mappings then drive two pages
+further down the process:
+
+- **[FeedBack Form](/docs/academics/feedback/feedback-form)** renders only the
+  questions mapped to the student's Feedback Type and Semester.
+- **[Feedback Activity](/docs/academics/feedback/feedback-activity)** only lists a
+  Semester if at least one mapping exists for the selected Type and that Semester.
+
+<Callout type="important">
+  A question that exists on Feedback Question Master but is not mapped here never
+  reaches a student. Writing a question and mapping it are two separate steps — a
+  question is only live once both are done.
+</Callout>
+
+This page is Stage 3 of the
+[Survey / Feedback Module Process](/docs/processes/survey-feedback). For how it
+fits with the other pages, start there.
+
+## Prerequisites
+
+Before using this page, make sure the following are in place:
+
+- The survey has a **Feedback Type** record on
+  [Feedback Type](/docs/academics/feedback/feedback-type), and that record is
+  **Active**. Inactive Types do not appear in the dropdown here.
+- At least one question has been written under that Type on
+  [Feedback Question Master](/docs/academics/feedback/feedback-question-master),
+  and is **Active**. Only Active questions authored under the selected Type are
+  offered for mapping.
+- You know which **Semester** (year-semester, such as **Y1S1** or **Y2S2**) each
+  set of questions is for.
+- You have access to **Others → FeedBack Question Mapping**.
+
+## How to Access
+
+1. Log in to the PHINMA SIS portal.
+2. From the top navigation, click **Others**.
+3. From the dropdown, select **FeedBack Question Mapping**.
+
+<Callout type="info">
+  The page is spelled **FeedBack Question Mapping**, with a capital **B**, in the
+  SIS. The other configuration pages — **Feedback Type**, **Feedback Question
+  Master** and **Feedback Activity** — use a lowercase **b**. They are all part of
+  the same module.
+</Callout>
+
+## Understanding the Page
+
+The page has a form at the top and a **Questions** list below it.
+
+### The form
+
+The fields are a cascade: the **Feedback Type** chosen first decides which questions
+can be picked.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **Feedback Type** | Yes | The survey to map questions for. Starts on **Please Select**. Only **Active** Types from the Feedback Type page appear. |
+| **Semester** | Yes | The year-semester the questions apply to — for example **Y1S1**, **Y1S2** or **Y2S2**. The list holds every year-semester code, including summer terms (**Y2 Summer**, **Y3 Summer** …) and the codes ending in **T** (**Y1S1T**, **Y2 SUM T** …). One Semester per save. Starts on **Please Select**. |
+| **Feedback Question** | Yes | Multi-select. Starts on **None Selected**. Lists only the **Active** questions authored under the selected Feedback Type on Feedback Question Master. Pick one or more. |
+| **Active Status** | — | Checked by default. An unchecked mapping is saved as **Inactive**. |
+
+The buttons are **Submit**, which saves the mapping, and **Cancel**, which clears
+the form. A successful save shows *"Feedback Question Mapping saved
+successfully!"*.
+
+<Callout type="info">
+  The **Feedback Question** list is filtered by Type, so a question written under a
+  different survey never appears here, even if its wording is identical. Questions
+  are not shared between Types — to ask the same thing in two surveys, author it
+  under each Type.
+</Callout>
+
+### The Questions list
+
+Every saved mapping appears in the **Questions** list below the form, **one row per
+question per Semester**. Picking four questions for **Y1S1** and clicking
+**Submit** produces four rows; mapping the same question to **Y1S1** and **Y1S2**
+produces two.
+
+| Column | Description |
+| --- | --- |
+| **Edit** | Loads the row's **Feedback Type** and **Semester** back into the form so the whole set can be changed — not just the question on that row. Check what the **Feedback Question** box has selected before you submit; see [How Submit saves a set](#how-submit-saves-a-set). |
+| **Feedback Type** | The survey the question is mapped under. |
+| **Semester** | The year-semester the mapping applies to. |
+| **Feedback Question** | The question text, as written on Feedback Question Master. |
+| **Active Status** | **Active** or **Inactive**. Only Active rows put the question on the form. |
+
+**Show entries** sets how many rows display per page, and **Previous** / **Next**
+page through the rest. **Search** filters on any column — for example, type a
+Feedback Type name to see only that survey's mappings, or part of a question's text
+to see every Semester it is mapped to. **Export** downloads the list.
+
+### What the mapping does not control
+
+The mapping decides *which* questions appear. It does not change how they look or
+behave on the form — those all come from the question's own record on Feedback
+Question Master:
+
+| Comes from Feedback Question Master | Effect on the form |
+| --- | --- |
+| **Sequence No.** | The order questions appear in |
+| **Ans. Option Type** and **Answer Options** | How the question is answered, and the answer scale shown |
+| **Check for Mandatory** | Whether the student must answer before submitting |
+| **Is this an NPS question?** | Whether the question is scored as NPS on the dashboard |
+
+If a mapped question shows the wrong answer scale or appears in the wrong position,
+fix it on Feedback Question Master, not here.
+
+### How Submit saves a set
+
+**Submit** saves the whole **Feedback Type + Semester** set at once, not one
+question at a time. For the Type and Semester in the form:
+
+- every question **ticked** in **Feedback Question** is saved with the **Active
+  Status** shown on the form, and
+- every question already mapped to that Type and Semester but **not ticked** is
+  set to **Inactive**.
+
+This is the same whether you start from a blank form or from **Edit**.
+
+<Callout type="important">
+  **Tick every question that should stay live, not just the one you are changing.**
+  Adding one new question on its own to a Semester that already has mappings turns
+  all the others **Inactive**. Use **Select all** at the top of the **Feedback
+  Question** list when every question should stay, then untick only the ones to
+  drop.
+</Callout>
+
+What the form shows when it loads is not a reliable guide to what is saved:
+
+- Selecting a Type and Semester on a blank form ticks nothing, even when questions
+  are already mapped to them.
+- **Edit** ticks every question in the set when all its rows share one status, but
+  ticks **none** (*None Selected*) when the set mixes **Active** and **Inactive**
+  rows.
+- **Active Status** always loads checked, even when the rows are **Inactive**.
+
+So before clicking **Submit**, open **Feedback Question** and make sure exactly the
+questions that should be live are ticked, with **Active Status** checked. Afterwards,
+search the **Questions** list for the Type to confirm the result.
+
+## Mapping Questions to a Semester
+
+<Steps>
+
+#### Select the Feedback Type
+
+Choose the survey from the **Feedback Type** dropdown. This loads the
+**Feedback Question** list with the Active questions written under that Type.
+
+#### Select the Semester
+
+Choose the **Semester** these questions are for, such as **Y1S1**.
+
+#### Pick the questions
+
+Open the **Feedback Question** multi-select and tick every question students in
+that semester should answer. You can pick as many as the Type has. If this Type and
+Semester already have questions mapped, tick those too — **Submit** replaces the
+set, and anything left unticked is saved as **Inactive**.
+
+#### Leave Active Status checked
+
+**Active Status** is checked by default. Leave it checked so the questions go live.
+Unchecking it saves **every** ticked question as **Inactive**.
+
+#### Submit
+
+Click **Submit**. The message *"Feedback Question Mapping saved successfully!"*
+appears, and each question is added to the **Questions** list as its own row with
+an **Active** status.
+
+</Steps>
+
+The mapping counts straight away: the Semester becomes available in the
+**Semester** list on Feedback Activity for this Type, and the questions are included
+on the FeedBack Form for students in that semester once a matching activity is
+live.
+
+## Reusing a Question Across Semesters
+
+A question is written once and can be mapped to as many semesters as needed. Each
+semester gets its own row, so reusing a question is a matter of repeating the steps
+above with a different **Semester**:
+
+<Steps>
+
+#### Map the first semester
+
+Select the **Feedback Type**, choose **Y1S1**, pick the questions, and click
+**Submit**.
+
+#### Map the next semester
+
+Select the same **Feedback Type**, choose **Y1S2**, pick the same questions — plus
+or minus any that only apply to that semester — and click **Submit**.
+
+#### Repeat for every semester the survey covers
+
+Continue until every Semester you intend to schedule on Feedback Activity has its
+own mappings. Search the **Questions** list by the Feedback Type name to check the
+full set.
+
+</Steps>
+
+This is how a school asks *"How would you rate the course content?"* of Y1S1 and
+Y1S2 students without re-authoring the question. Because every semester has its own
+rows, the question sets can differ: Y1S1 can carry ten questions while Y4S2 carries
+those ten plus two exit-specific ones.
+
+<Callout type="important">
+  A Semester without a mapping does not appear on Feedback Activity for that Type.
+  If you plan to schedule the survey for five year-semesters, map all five here
+  first.
+</Callout>
+
+## Adding a Question Mid-Cycle
+
+A department head sometimes asks for an extra question while a survey is already
+open. There is no need to stop the activity or create a new survey.
+
+<Steps>
+
+#### Author the question
+
+On Feedback Question Master, write the question under the **same Feedback Type** as
+the running survey, and leave it **Active**.
+
+#### Map it to the same Type and Semester
+
+Back on **FeedBack Question Mapping**, select that **Feedback Type** and the
+**Semester** the live activity covers. In **Feedback Question**, tick the new
+question **and every question already mapped** to that Semester — **Select all**
+is the quickest way when all of them should stay. Leave **Active Status** checked
+and click **Submit**, then search the **Questions** list to confirm every row for
+that Semester is **Active**. If the activity covers several semesters, repeat for
+each one that should receive the question.
+
+#### Check who sees it
+
+The question takes effect immediately for every student who has **not yet
+submitted**. Students who already clicked **Submit Feedback** are not re-prompted,
+so their responses will not include an answer to it.
+
+</Steps>
+
+<Callout type="warning">
+  A question added mid-cycle has fewer respondents than the rest of the survey —
+  everyone who submitted before it was mapped has no answer to it. Keep this in mind
+  when comparing it against the other questions on the
+  [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) and in the
+  [Feedback Report](/docs/academics/feedback/feedback-report).
+</Callout>
+
+## Taking a Question Out of a Survey
+
+Mapping records are not deleted, by design — deleting one would orphan responses
+already recorded against it. To stop a question from appearing, deactivate it
+instead:
+
+- **For one Semester**, click **Edit** on any of that Semester's rows in the
+  **Questions** list (**Search** by the Type name helps). Open **Feedback
+  Question**, tick every question that should **stay**, untick the one to drop,
+  leave **Active Status** checked, and click **Submit**. The unticked question
+  turns **Inactive** for that Semester; the others stay **Active**, and its
+  mappings to other Semesters are unaffected.
+
+- **For every Semester at once**, uncheck **Active Status** on the question itself
+  on Feedback Question Master. This takes it out of circulation everywhere it is
+  mapped.
+
+To bring a question back, **Edit** the Semester again, tick it **along with** the
+questions already live, keep **Active Status** checked, and click **Submit**.
+Responses already submitted are kept either way.
+
+<Callout type="info">
+  Unchecking **Active Status** deactivates every ticked question at once. Use it to
+  switch off a Semester's whole set; to drop a single question, untick it instead
+  and keep **Active Status** checked.
+</Callout>
+
+## Key Scenarios
+
+**One survey, the same questions for every year level.**
+Map the same set of questions to each Semester the survey covers. The questions are
+written once on Feedback Question Master; the **Questions** list shows one row per
+question per Semester.
+
+**One survey, a few extra questions for graduating students.**
+Map the shared questions to every Semester, and add the extra questions only to
+the final year-semesters. Each Semester's form shows only its own set.
+
+**A new survey for a new school year.**
+Create a new Feedback Type, author or bulk-upload its questions under that Type,
+then map them here. Questions written under last year's Type do not appear in this
+Type's **Feedback Question** list.
+
+**A question was added after some students submitted.**
+Expected. The question applies to students who have not submitted yet; those who
+already submitted are not asked again. See
+[Adding a Question Mid-Cycle](#adding-a-question-mid-cycle).
+
+**A question should be dropped for one year level only.**
+**Edit** that Semester and untick the question, keeping every other question
+ticked and **Active Status** checked. Only that Semester's row turns **Inactive**;
+the question's rows for other Semesters stay **Active**. See
+[Taking a Question Out of a Survey](#taking-a-question-out-of-a-survey).
+
+## Troubleshooting a Missing Question
+
+A student reports that a question their classmates answered is not on their form.
+This is almost always a mapping or scope issue, not a fault on the form. Work
+through the chain in order:
+
+<Steps>
+
+#### Check the question itself
+
+On Feedback Question Master, confirm the question is **Active** and was written
+under the **Feedback Type** the student is answering.
+
+#### Check the mapping for the student's Semester
+
+On **FeedBack Question Mapping**, type part of the question's text into **Search**
+on the **Questions** list. Confirm there is a row for the right **Feedback Type**
+and the **student's Semester**, and that it shows **Active**. A question mapped to
+**Y1S1** does not appear for a **Y1S2** student. If the row is missing or
+**Inactive**, **Edit** that Semester, tick the question along with every other
+question that should stay, keep **Active Status** checked, and **Submit**.
+
+#### Check the activity
+
+On Feedback Activity, confirm the activity for that Type is **Started**, the current
+date and time are inside its window, and its **College**, **Course** and
+**Semester** scope include the student. Use the **Show** icon on the activity row
+to see the mapped courses and semesters.
+
+#### Check whether the student already submitted
+
+If the question was mapped after the student submitted, it will never appear for
+them — students are not re-prompted. This is expected behaviour.
+
+</Steps>
+
+If every question is missing — the form shows nothing for the student — start at
+the activity step: either no activity covers the student, or it is **Stopped** or
+outside its window.
+
+## Common Errors
+
+No page-specific error messages have been reported for FeedBack Question Mapping.
+The problems below are the ones that come from the way the stages depend on each
+other.
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| The **Feedback Type** dropdown does not list the survey | The Type is **Inactive**, or was never created | Check the record on [Feedback Type](/docs/academics/feedback/feedback-type) and set **Active Status** on |
+| The **Feedback Question** list is empty | No Active questions exist under the selected Type | Author questions under that Type on [Feedback Question Master](/docs/academics/feedback/feedback-question-master), or reactivate existing ones |
+| A specific question is not in the **Feedback Question** list | It was written under a different Type, or it is **Inactive** | Check its **Feedback Type** and **Active Status** on Feedback Question Master |
+| A mapped question is not on the form | Its row in the **Questions** list shows **Inactive** | **Edit** the Semester, tick it together with the other questions that should stay, keep **Active Status** checked, and **Submit** |
+| Other questions in a Semester turned **Inactive** after adding or editing one | **Submit** saved the set with only some of its questions ticked — unticked questions are set to **Inactive** | **Edit** the Semester, use **Select all** (or tick every question that should be live), keep **Active Status** checked, and **Submit** |
+| A Semester is missing from the **Semester** list on Feedback Activity | No mapping exists for that Type and Semester | Map at least one question to that Semester here, then return to Feedback Activity |
+| A question is missing from a student's form | The question is not mapped to the student's Semester, or the activity does not cover the student | Follow [Troubleshooting a Missing Question](#troubleshooting-a-missing-question) |
+| A newly mapped question never appears for some students | Those students submitted before the question was mapped | Expected — submitted students are not re-prompted |
+
+## Frequently Asked Questions
+
+**What is the difference between Feedback Question Master and FeedBack Question Mapping?**
+Feedback Question Master is where a question is *written* — its text, answer
+format, order and whether it is mandatory. FeedBack Question Mapping is where it is
+*assigned* to a Feedback Type and Semester. A question needs both before any
+student sees it.
+
+**Can I map several questions in one go?**
+Yes. The **Feedback Question** field is multi-select — pick every question for that
+Type and Semester and click **Submit** once. Each question then gets its own row in
+the **Questions** list.
+
+**Can I map one question to several semesters?**
+Yes, one Semester at a time. Select the same Type and question again, choose the
+next **Semester**, and click **Submit**. The question is not re-authored, and the
+list shows one row for each Semester.
+
+**Can I map a question from one survey to a different Feedback Type?**
+No. The **Feedback Question** list only shows questions authored under the selected
+Type. Author the question again under the other Type on Feedback Question Master.
+
+**Why is a Semester missing on Feedback Activity?**
+Because nothing is mapped to it yet for that Type. Feedback Activity only lists
+Semesters that have at least one mapping under the selected Feedback Type. Map it
+here first.
+
+**Does the order I pick questions in decide the order on the form?**
+No. The order on the form comes from each question's **Sequence No.** on Feedback
+Question Master.
+
+**How do I see everything mapped for one survey?**
+Type the Feedback Type's name into **Search** on the **Questions** list. Use
+**Export** to download the list.
+
+**I added a question while the survey was open. Will students who already submitted be asked it?**
+No. The new mapping takes effect immediately for students who have not yet
+submitted. Students who already submitted are not re-prompted.
+
+**How do I remove a question from a survey?**
+Mappings are not deleted, so that past responses stay intact. To drop it from one
+Semester, **Edit** that Semester, untick the question while keeping every other
+question ticked, and **Submit** with **Active Status** checked. To retire it
+everywhere, uncheck **Active Status** on the question on Feedback Question Master.
+
+**I added one question and the rest of the semester disappeared. What happened?**
+**Submit** saves the whole Type + Semester set, and any mapped question that is not
+ticked is set to **Inactive**. **Edit** the Semester, use **Select all** (or tick
+every question that should be live), keep **Active Status** checked, and
+**Submit** again.
+
+**Do NPS questions need anything special here?**
+No. An NPS question is mapped like any other. Its NPS behaviour comes from the
+**Is this an NPS question?** setting on Feedback Question Master, which is only
+available on Types filed under **Course Teacher Feedback**.
