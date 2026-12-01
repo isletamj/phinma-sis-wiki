@@ -75,7 +75,7 @@ bottom.
 | **Feedback Type** | Yes | The survey the question belongs to. Lists only **Active** Types from the Feedback Type page. |
 | **Feedback Question** | Yes | The question text exactly as students will see it. Maximum 500 characters — the box reads *Please Enter Feedback Question (Max. 500 char)* until you type. |
 | **Ans. Option Type :** | Yes | How the question is answered: **Objective**, **Descriptive** or **Linear Scale**. See the table below. |
-| **Sequence No. :** | Yes | The question's position on the form. Questions are shown in Sequence No. order. |
+| **Sequence No. :** | Yes | The question's position on the form. Questions are shown in Sequence No. order. Give each question in a Type its own number — the [Feedback Report](/docs/academics/feedback/feedback-report) names its **Q1**, **Q2** … columns by Sequence No., so two questions sharing a number share one column. |
 | **Active Status** | — | Checked by default. Unchecking it takes the question out of circulation without deleting it. |
 | **Check for Mandatory** | — | Checked by default. A mandatory question must be answered before the student can submit. Uncheck it to make the question optional. |
 | **Is this an NPS question?** | — | Appears only when the selected Feedback Type's Mode is **Course Teacher Feedback** and **Ans. Option Type** is **Linear Scale**. Ticking it turns the question into an NPS item and opens the **NPS Bucket Configuration** grid. See [NPS Questions](#nps-questions). |
@@ -177,7 +177,7 @@ page:
 
 | Column | Notes |
 | --- | --- |
-| **Action** | The edit icon, which opens the question in the form above. |
+| **Action** | The edit icon, which opens the question in the form above. It shows only until a student saves an answer to the question — see [Editing a Question](#editing-a-question). |
 | **Feedback Type** | The survey the question belongs to. |
 | **Feedback Question** | The question text. |
 | **Ans. Option Type** | **Objective**, **Descriptive** or **LinearScale**. |
@@ -221,7 +221,8 @@ for a numbered rating scale, or **Descriptive** for a free-text answer.
 
 #### Set its position and rules
 
-Enter the **Sequence No.** for where the question should sit on the form. Leave
+Enter the **Sequence No.** for where the question should sit on the form — a
+number no other question in this Type uses. Leave
 **Check for Mandatory** ticked if every student must answer it, and leave **Active
 Status** ticked so it can be mapped and shown.
 
@@ -434,23 +435,26 @@ rows are created as questions and appear in the **Feedback Question List**.
 To change a saved question, click the edit icon in its **Action** column, make the
 change in the form, and click **Submit**.
 
-<Callout type="info">
-  Not every row in the list shows an edit icon. If a question you need to change has
-  no icon, raise a support ticket with the Feedback Type and the question text
-  rather than creating a duplicate.
+<Callout type="important">
+  **A question locks once any student has saved an answer to it** — a submitted
+  response or just a draft. From then on its row has no edit icon, so its wording,
+  answer options, NPS buckets and **Active Status** can no longer be changed here.
+  This keeps every recorded answer tied to the question exactly as the student saw
+  it. Check questions carefully before the survey opens.
 </Callout>
 
-**Changing the wording after responses exist.** Editing a question updates it for
-future submissions only. Responses already recorded against the original wording
-are kept as they are and continue to show under the original text in the export.
-If the old and new versions need to be reported side by side, don't edit — create a
-new question with the new wording, map it in place of the old one (tick the new
-question and the others that stay, untick the old one), and uncheck **Active
-Status** on the old one.
+**Changing a question that students have answered.** Create a new question with
+the correct wording or options, then swap it in on
+[FeedBack Question Mapping](/docs/academics/feedback/feedback-question-mapping):
+tick the new question together with the others that stay, and untick the old one.
+Answers already given stay with the old question, under its original text; new
+answers go to the new one.
 
 **Retiring a question.** Questions are not deleted, because deleting one would
-orphan the responses already recorded against it. To stop using a question, edit
-it and uncheck **Active Status**. The list then shows it as **INACTIVE**.
+orphan the responses already recorded against it. If no student has answered it
+yet, edit it and uncheck **Active Status** — the list then shows it as
+**INACTIVE**. Once it has answers it is locked, so take it out of the survey on
+FeedBack Question Mapping instead, in every Semester it is mapped to.
 
 **Adding a question to a live survey.** Author it here, then map it to the same
 Type and Semester on
@@ -499,9 +503,11 @@ the buckets.
 
 **Scenario 4 — A question was worded wrongly mid-survey**
 Halfway through the window, a department head notices a question says "laboratory"
-on a lecture-only survey. The answers so far still matter, so instead of editing
-the text, the admin creates a corrected question, maps it in place of the old one,
-and unchecks **Active Status** on the original. Both versions stay reportable.
+on a lecture-only survey. Students have already answered it, so it is locked and
+has no edit icon. The admin creates a corrected question and, on FeedBack Question
+Mapping, ticks it in place of the original for each Semester. Answers given so far
+stay with the original question; new students answer the corrected one. Both
+versions stay reportable.
 
 ## Common Errors
 
@@ -544,8 +550,9 @@ that the matching Feedback Activity is Started and inside its window.
 
 **The dashboard splits questions into many small Scale groups**
 The questions' answers don't match exactly — a different label, spelling or value
-on even one answer makes a separate scale. Edit the questions so every question
-that should be rated together has identical Answer Options.
+on even one answer makes a separate scale. Give every question that should be
+rated together identical Answer Options — edit the ones nobody has answered yet,
+and replace any that are already locked before the next survey.
 
 **The top box shows the worst answer**
 The values run the wrong way. Top box % counts the highest-value answer, so the
@@ -553,6 +560,11 @@ best answer must carry the highest value — as the note above the Answer Option
 table says, greater value means higher rating.
 
 ## Frequently Asked Questions
+
+**Why is there no edit icon on some questions?**
+Those questions already have answers saved against them — submitted or in draft —
+so they are locked. To change one, create a replacement question and swap it in on
+FeedBack Question Mapping; to drop it, untick it there.
 
 **What is the difference between Objective, Linear Scale and Descriptive?**
 **Objective** questions are answered by picking one answer from a list.
@@ -596,10 +608,10 @@ buckets.
 No. The Excel upload accepts only Objective and Descriptive questions, and NPS
 questions are Linear Scale. Add them one at a time on the form.
 
-**What happens to existing answers if I reword a question?**
-They are kept, and continue to show under the original wording in the export. The
-new wording applies to future submissions. To keep both versions reportable, create
-a new question and deactivate the old one instead.
+**Can I reword a question after students have answered it?**
+No. Once any student saves an answer — even a draft — the question is locked. Create
+a corrected question and swap it in on FeedBack Question Mapping. Answers already
+given stay under the original wording; new answers go to the new question.
 
 **Can I delete a question?**
 No — questions are kept so that their responses are not orphaned. Uncheck **Active

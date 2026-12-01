@@ -371,8 +371,10 @@ optional **Course**, **Semester**, **Subject Type** and **Subjects** filters. Th
 workbook contains a **Feedback Report** sheet, a **Question Wise Feedback** sheet,
 and per-Mode sheets — **Course Teacher Feedback** (which includes a **TEACHER**
 column), **General Feedback** and **Course Exit Feedback** — each response with an
-**AVG_RATING**. This is the output used for faculty review and accreditation
-submissions.
+**AVG_RATING** (the average of its scored answers' Values), plus a closing
+**Question Master** sheet listing every question's options and Values. The **Q1**,
+**Q2** … columns are numbered by each question's Sequence No. This is the output
+used for faculty review and accreditation submissions.
 
 The **Question Wise Feedback** sheet is the question-wise view: one row per student
 per question, with the question text and the student's **Answer**. Filter it by
@@ -391,12 +393,13 @@ The process has no formal "withdraw and resubmit" path the way other SIS
 workflows do. Course corrections happen one of three ways, depending on what needs
 to change.
 
-**The wording of a question is wrong → edit the question.** Editing a question on
-Feedback Question Master updates it for future submissions. Responses already
-recorded against the original wording are retained as-is and continue to display
-under the original text in the export. If both versions need to be reportable side
-by side, create a new question and deactivate the old one instead of editing in
-place.
+**The wording of a question is wrong → edit it, or replace it once answered.** A
+question can be edited on Feedback Question Master only until a student saves an
+answer to it — submitted or draft. After that it is locked and shows no edit icon.
+To correct a locked question, create a new one and swap it in on FeedBack Question
+Mapping (tick the new question with the others that stay, untick the old one).
+Answers already given stay under the original text; new answers go to the new
+question.
 
 **A question needs to be added mid-cycle → author it, then map it.** If a
 department head requests a new question while an activity is already live, the
@@ -418,7 +421,8 @@ resume — the date and time window does not need to be re-entered.
   Records on Feedback Type, Feedback Question Master and FeedBack Question Mapping
   are not deleted by design — deletion would orphan historical responses. To take a
   record out of circulation without losing history, edit it and uncheck **Active
-  Status**.
+  Status**. A question that students have already answered is locked, so take it
+  out on FeedBack Question Mapping instead.
 </Callout>
 
 ## Frequently Asked Questions
@@ -458,12 +462,10 @@ click **Upload(Excel)**. Only Objective and Descriptive questions can be uploade
 No. When **Activity Status** is set to **Stopped**, students cannot submit even if
 the current date and time fall inside the activity's window.
 
-**What happens to existing responses if I edit a question's wording after some students have already submitted?**
-Editing updates the question for future submissions only. Responses already
-recorded against the original wording are retained as-is and continue to display
-under the original text in the export. If both versions need to be reportable side
-by side, create a new question and deactivate the old one instead of editing in
-place.
+**Can I edit a question's wording after some students have already answered?**
+No. A question locks as soon as any student saves an answer to it, even as a
+draft, and its edit icon disappears. Create a corrected question and swap it in on
+FeedBack Question Mapping. Answers already given stay under the original text.
 
 **Does a student have to finish the survey in one sitting?**
 No. **Save Draft** stores the answers entered so far without submitting, and the

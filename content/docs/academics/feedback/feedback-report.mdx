@@ -25,8 +25,9 @@ The workbook holds the same responses laid out several ways:
   **SUBJECT** and a **TEACHER** column, so each response can be read against the
   faculty member who taught the subject.
 
-Every sheet except **Question Wise Feedback** carries an **AVG_RATING** column for
-each response. The workbook is the output used for faculty review and
+The response sheets carry an **AVG_RATING** column — the average of each
+response's scored answers — and a **Question Master** sheet at the end lists every
+question with its answer options and Values. The workbook is the output used for faculty review and
 accreditation submissions.
 
 This is the last stage of the [Survey / Feedback Module
@@ -88,10 +89,11 @@ order:
 | Sheet | Rows | Columns |
 | --- | --- | --- |
 | **Feedback Report** | One per submitted response, across every Feedback Mode in scope | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK MODE**, **FEEDBACK TYPE**, **SUBJECT**, then **Q1**, **Q2** … for each question, then **AVG_RATING** |
-| **Question Wise Feedback** | One per student per question | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **Question**, **Answer** |
+| **Question Wise Feedback** | One per student per question | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **SUBJECT**, **Question**, **Answer** |
 | **Course Teacher Feedback** | One per student per subject | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **SUBJECT**, **TEACHER**, **AVG_RATING**, then the answers |
 | **General Feedback** | One per submitted response | **SRNO**, **STUDENT ID**, **STUDENT NAME**, **SESSION**, **COLLEGE**, **FEEDBACK TYPE**, **AVG_RATING**, then **Q1**, **Q2** … |
 | **Course Exit Feedback** | One per submitted response | Same layout as **General Feedback** |
+| **Question Master** | One per answer option of every question | **SRNO**, **FEEDBACK MODE**, **FEEDBACK TYPE**, **QUESTION NO**, **QUESTION NAME**, **ANSWER** (the option, or *Descriptive*), **VALUE** — the key to the **Q1**, **Q2** … columns |
 
 On the **Feedback Report** sheet, columns that do not apply to a row are left
 blank — a General Feedback response has no **SUBJECT**, for instance, and each
@@ -106,15 +108,37 @@ survey only fills the question columns it has.
 | Descriptive | The text the student typed | *The guidance sessions were helpful.* |
 
 <Callout type="info">
-  The **Q1**, **Q2** … headers carry only a number, not the question text. To see
-  which question a column is, look the question up on **Question Wise Feedback**,
-  where each row names its question in full.
+  The **Q1**, **Q2** … headers carry only a number, not the question text. The
+  number is the question's **Sequence No.** on Feedback Question Master — **Q3** is
+  the question at Sequence No. 3. To read the question text, use **Question Wise
+  Feedback**, where each row names its question in full.
+</Callout>
+
+<Callout type="important">
+  **Give every question in a survey its own Sequence No.** Two questions saved with
+  the same Sequence No. share one **Q** column, so only one of their answers shows
+  there. Both answers still appear on **Question Wise Feedback** and still count in
+  **AVG_RATING**.
 </Callout>
 
 ### What the workbook scores
 
-Each response carries an **AVG_RATING** — a single average rating for that
-student's response (for that subject, on **Course Teacher Feedback**).
+Each response carries an **AVG_RATING** — the plain average of the **Values** of
+every scored answer in that response (for that subject, on **Course Teacher
+Feedback**). Objective and Linear Scale answers count, NPS questions included;
+descriptive answers are left out. A response with only descriptive answers shows
+**0.00**.
+
+For example, a response answering *Good* (Value 3), *Average* (Value 2) and **9**
+on a 0–10 NPS question has an AVG_RATING of (3 + 2 + 9) ÷ 3 = **4.67**.
+
+<Callout type="warning">
+  AVG_RATING adds Values as they are, whatever scale they come from. On a survey
+  that mixes a 1–4 scale with a 0–10 NPS question, the NPS answer weighs far more
+  than the others. Read AVG_RATING alongside the per-question answers, and use the
+  [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) for scores that
+  keep scales apart.
+</Callout>
 
 The headline figures — **Top-box %** per question, the **Final Rating**, and NPS
 scores — are not in the workbook. They are calculated on the [Feedback
@@ -233,14 +257,20 @@ window is open, the student can open **FeedBack Form** again and submit; once th
 window has closed, the draft counts as unsubmitted.
 
 **I can't tell which question a Q column is**
-The **Q1**, **Q2** … headers are numbered, not labelled. Find the question text on
-the **Question Wise Feedback** sheet.
+The **Q1**, **Q2** … headers are numbered by each question's **Sequence No.**, not
+labelled. Find the question text on the **Question Wise Feedback** sheet.
 
-**A question's text in the report does not match the current wording**
-The question was edited on Feedback Question Master after some students had
-answered. Responses already recorded keep the original wording. If you need both
-versions reported side by side, the question should have been replaced with a new
-one and the old one deactivated rather than edited — see the [process
+**A Q column shows one answer where the survey asked two questions**
+Both questions were saved with the same **Sequence No.**, so they share one **Q**
+column. The other answer is still on **Question Wise Feedback** and still counts in
+**AVG_RATING**. Give each question its own Sequence No. on Feedback Question Master
+before the survey opens.
+
+**The same question appears twice with different wording**
+The question was corrected mid-survey. Answered questions are locked, so a
+correction is a new question swapped in on FeedBack Question Mapping — answers
+given before the swap stay under the original text, later answers under the new
+one. Both appear in the workbook. See the [process
 page](/docs/processes/survey-feedback#what-happens-when-a-question-or-activity-needs-to-change).
 
 **The download contains every college, not the one selected**
