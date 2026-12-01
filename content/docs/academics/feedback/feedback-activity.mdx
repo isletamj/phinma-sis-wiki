@@ -231,11 +231,12 @@ Click **Submit**. The list row updates to the new values.
 The **SIS Notification** and **Email Notification** toggles control the automatic
 "form is open" notice sent to the students in the activity's scope.
 
-**It fires on the Start Date, not when the activity is saved.** The system checks
-saved activities against their Start Date in the background and sends the notice
-when that date arrives. An activity saved on the 20th with a Start Date of the
-28th sends nothing on the 20th; students are notified on the 28th, the day the form
-opens. This means an admin can schedule a whole term's surveys ahead of time
+**It fires when the activity opens, not when it is saved.** The system checks
+saved activities in the background and sends the notice when the **Start Date and
+Start Time** arrive — the same moment the form opens. An activity saved on the 20th
+with a start of the 28th at 8:00 AM sends nothing on the 20th; students are notified
+at 8:00 AM on the 28th. Left at the default **12:00 AM**, the notice goes out at the
+start of the Start Date. This means an admin can schedule a whole term's surveys ahead of time
 without students being notified early.
 
 **There is no advance countdown.** The notice is a same-day "the form is open"
@@ -390,8 +391,8 @@ college you need, and stop the old one if it should no longer run.
 **Students say they were never notified**
 Check, in order:
 
-1. Has the **Start Date** arrived? The notice goes out on the Start Date, not on the
-   day the activity was saved.
+1. Have the **Start Date** and **Start Time** arrived? The notice goes out when the
+   activity opens, not on the day it was saved.
 2. Is **SIS Notification** and/or **Email Notification** **ON** for the activity in
    the list? With both off, no notice is sent.
 3. For email, ask students to check their spam or junk folder — it comes from a
@@ -423,9 +424,9 @@ the form says. Filter in Excel after download.
 ## Frequently Asked Questions
 
 **When exactly do students get the "form is open" notice?**
-On the activity's **Start Date**. Saving the activity sends nothing; the system
-picks it up when the Start Date arrives. An activity saved on the 20th with a start
-of the 28th notifies students on the 28th.
+When the activity's **Start Date** and **Start Time** arrive — the moment the form
+opens. Saving the activity sends nothing. An activity saved on the 20th with a
+start of the 28th at 8:00 AM notifies students at 8:00 AM on the 28th.
 
 **Do students get a reminder before the survey opens?**
 No. There is no countdown or advance notice. The activation notice is a same-day

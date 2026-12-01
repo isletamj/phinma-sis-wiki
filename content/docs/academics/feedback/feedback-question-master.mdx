@@ -281,9 +281,16 @@ both work. Students see exactly these answers on the form, not a fixed 0–10 se
 
 Make the buckets cover the scale you entered. Edit **Min Value**, **Max Value** and
 **Weight** on each row, click **+ Add Bucket** for extra buckets, and delete any you
-don't need. Every answer value should fall in exactly one bucket, with no gaps and
-no overlaps. If the grid gets muddled, **Reset to classic NPS** restores the three
-defaults.
+don't need. Every answer value should fall in exactly one bucket. The SIS does
+**not** check this — it saves buckets with gaps or overlaps without a warning — so
+check the ranges yourself before clicking **Submit**:
+
+- **No gaps** — with Detractor 0–6 and Passive 8–8, an answer of **7** falls in no
+  bucket and adds nothing to the score.
+- **No overlaps** — with Detractor 0–6 and Passive 6–8, an answer of **6** falls in
+  both buckets.
+
+If the grid gets muddled, **Reset to classic NPS** restores the three defaults.
 
 #### Submit
 
@@ -300,9 +307,11 @@ score**:
 > **NPS score = Σ (bucket weight × % of respondents in that bucket)**
 
 The percentages are out of the students who answered that question. The weights
-and ranges are read live from the question's **NPS Bucket Configuration** grid each
-time the score is calculated. Nothing is hardcoded: change a bucket's weight or
-range and the score changes with it, with no other setup.
+and ranges come from the question's own **NPS Bucket Configuration** grid — nothing
+is hardcoded, so each NPS question can use its own buckets and weights. Set them
+before the survey opens: once a student saves an answer the question is locked, so
+the buckets cannot be changed afterwards and recorded responses are never
+re-scored.
 
 With the default buckets, the weights are −1, 0 and +1, so the formula comes out to
 the familiar *% Promoters − % Detractors*, on a scale from −100 to +100.
@@ -453,8 +462,9 @@ answers go to the new one.
 **Retiring a question.** Questions are not deleted, because deleting one would
 orphan the responses already recorded against it. If no student has answered it
 yet, edit it and uncheck **Active Status** — the list then shows it as
-**INACTIVE**. Once it has answers it is locked, so take it out of the survey on
-FeedBack Question Mapping instead, in every Semester it is mapped to.
+**INACTIVE** (edit it again and tick **Active Status** to bring it back). Once a
+question has answers it is locked, so take it out of the survey on FeedBack Question Mapping instead, in every
+Semester it is mapped to.
 
 **Adding a question to a live survey.** Author it here, then map it to the same
 Type and Semester on
@@ -465,10 +475,10 @@ appears straight away for students who have not yet submitted; students who alre
 submitted are not asked again.
 
 <Callout type="warning">
-  Changing an NPS question's buckets changes its score — including for answers
-  already collected, because the score is always calculated from the current grid.
-  Settle the buckets before the survey opens, and treat any later change as a
-  deliberate re-scoring.
+  Settle an NPS question's buckets and weights before the survey opens. Once any
+  student saves an answer, the question is locked and its buckets cannot be changed.
+  To score differently, create a new NPS question with the new buckets and swap it in
+  on FeedBack Question Mapping — answers already recorded stay with the original.
 </Callout>
 
 ## Key Scenarios
@@ -510,6 +520,13 @@ stay with the original question; new students answer the corrected one. Both
 versions stay reportable.
 
 ## Common Errors
+
+**The NPS score ignores some answers, or counts one twice**
+The bucket ranges have a gap or an overlap. With Detractor 0–6 and Passive 8–8,
+an answer of 7 belongs to no bucket and adds nothing to the score; with Detractor
+0–6 and Passive 6–8, an answer of 6 sits in both. The SIS saves such ranges
+without a warning. Fix them before the survey opens — once a student answers, the
+question is locked.
 
 **The Feedback Type I need is not in the dropdown**
 The Type is either not created yet or set to Inactive. Only Active Types appear
@@ -596,8 +613,10 @@ No. The buckets divide whatever scale you enter in the question's Answer Options
 and students see those answers, not a fixed 0–10 set. The default buckets are set
 for 0–10, so adjust them when you use a different scale.
 
-**If I change a bucket's weight, do I need to ask anyone to recalculate?**
-No. The score is read live from the grid, so it updates on its own.
+**Can I change a bucket's weight after students have answered?**
+No. Once any student saves an answer, the question is locked, and responses already
+submitted are recorded as they are. Settle the buckets before the survey opens; to
+use different buckets later, create a new NPS question and swap it in.
 
 **What happened to the "Is Consider for Calculation?" checkbox?**
 It has been removed. It never affected any score. Scoring now works from each

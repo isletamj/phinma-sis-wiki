@@ -128,8 +128,9 @@ the scale and its labels are not fixed to 0–10. On an NPS question, **Value** 
 mandatory on every Answer Option row.
 
 The NPS score for each question is the sum of each bucket's weight multiplied by
-the percentage of the question's respondents in that bucket. Weights and ranges are read live
-from the grid, so changing a bucket changes the score with no other setup. NPS
+the percentage of the question's respondents in that bucket. Weights and ranges come
+from each question's own grid, so they must be settled before the survey opens —
+once a student saves an answer, the question is locked. NPS
 questions are always left out of the **Top-box %** and **Final Rating**
 calculations and get their own section on the Course Teacher Feedback dashboard.
 
@@ -226,8 +227,9 @@ between the start and end times. When set to **Stopped**, the form is blocked ev
 inside the date window.
 
 The **SIS Notification** and **Email Notification** toggles under **Notification
-Settings** choose how students are told the survey is open. The notice goes out on
-the activity's **Start Date**, not on the day the activity is saved, and includes
+Settings** choose how students are told the survey is open. The notice goes out
+when the activity's **Start Date** and **Start Time** arrive, not on the day the
+activity is saved, and includes
 the start and end dates. Turn on either, both, or neither.
 
 After **Submit**, the activity appears in the **Feedback Activity List** below the
