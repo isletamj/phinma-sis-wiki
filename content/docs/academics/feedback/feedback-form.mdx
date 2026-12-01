@@ -16,12 +16,13 @@ The page serves two audiences:
 
 - **Students** open it from their own SIS account to answer the surveys assigned to
   them. Their details are already loaded; they pick the survey and answer it.
-- **Admins** open it to submit a response **on a student's behalf** — for example
-  when a student cannot get online before the window closes. The admin first
-  searches for the student by registration number, then answers for them.
+- **Admins** open it to **look up** a student's form — search by registration
+  number to see the survey the student is answering, how far they have got, and,
+  once they have submitted, their answers and when they were sent.
 
-Either way, the result is the same: one response recorded against the student's
-ID, which then shows up on the
+Only the student can answer: **Save Draft** and **Submit Feedback** appear only
+when a student opens the form from their own account. A submitted response is
+recorded against the student's ID and then shows up on the
 [Feedback Dashboard](/docs/academics/feedback/feedback-dashboard) and in the
 [Feedback Report](/docs/academics/feedback/feedback-report).
 
@@ -63,7 +64,7 @@ For a **Course Teacher Feedback** survey, the teachers should also be assigned t
 each subject on [Block Section Teacher](/docs/academics/block-section-teacher).
 That page is where the form takes the teacher's name it shows under each subject.
 
-For an admin submitting on a student's behalf, you also need:
+For an admin looking up a student's form, you also need:
 
 - Access to **FeedBack Form** with the student search.
 - The student's registration number, in the format `##-####-######`.
@@ -112,7 +113,7 @@ details; an admin sees the details of the student they searched for.
 | Card | Shows |
 | --- | --- |
 | Left | **Student ID**, **Student Name**, **Campus**, **College** |
-| Right | **Course**, **Session**, **Semester** |
+| Right | **Course** (labelled **Courses** on the admin view), **Session**, **Semester** |
 
 ### Choosing the survey
 
@@ -198,10 +199,16 @@ Master. Questions without the asterisk are optional and can be left blank.
 
 ### Buttons
 
+Both buttons appear only when a **student** opens the form from their own account.
+An admin who searches for a student sees the questions but no buttons.
+
 | Button | What it does |
 | --- | --- |
-| **Save Draft** | Stores the answers entered so far **without submitting**, and confirms with *"Draft saved successfully."* The form can be reopened and finished later. |
-| **Submit Feedback** | First asks *"Once submitted, you cannot change your answers. Proceed?"* — click **OK** to submit or **Cancel** to go back. On **OK**, the response is recorded and the page confirms *"Feedback submitted successfully."* |
+| **Save Draft** | Stores the answers entered so far **without submitting**, and confirms with *"Draft saved successfully."* It does **not** check mandatory questions, so a half-finished form can always be saved and finished later. |
+| **Submit Feedback** | First checks that every mandatory question is answered — if any is blank it stops with *"Please answer all mandatory questions marked with \*"*. It then asks *"Once submitted, you cannot change your answers. Proceed?"* — click **OK** to submit or **Cancel** to go back. On **OK**, the response is recorded and the page confirms *"Feedback submitted successfully."* |
+
+Once the activity's window has closed, both buttons are hidden and the page warns
+*"Feedback activity has ended. Submission is no longer allowed."*
 
 Once a survey is submitted, reopening it shows the answers read-only, **Save
 Draft** greyed out, the submit button reading **Submitted**, and a green banner
@@ -266,7 +273,13 @@ survey cannot be changed.
 
 </Steps>
 
-## Submitting on a Student's Behalf (Admins)
+## Looking Up a Student's Form (Admins)
+
+Admins use FeedBack Form to check where a student stands — for example when a
+student says the survey is missing, or to confirm that a response went through.
+The admin view is for looking only: it has no **Save Draft** or **Submit
+Feedback** button, so a student who cannot answer must do so from their own
+account.
 
 <Steps>
 
@@ -279,31 +292,22 @@ student's registration number in the format `##-####-######` and click
 #### Check the detail cards
 
 The two detail cards load. Compare the **Student ID**, **Student Name**,
-**College**, **Course** and **Semester** with the student who asked for help
-**before** answering anything — the response will be recorded against this
-student's ID. If it is the wrong student, click **Clear** and search again.
+**College**, **Courses** and **Semester** with the student you are looking for.
+If it is the wrong student, click **Clear** and search again.
 
 #### Choose the survey
 
-Pick the **Session** and the **Feedback Type**. The survey's questions load in the
-**Student Feedback** section, with the closing date beside it and the
-**Completion Status** bar above.
+Pick the **Session** and the **Feedback Type**. The **Feedback Type** list holds
+the surveys open to that student, so a survey missing here is one the student
+cannot see either — see
+[When a Survey Appears](#when-a-survey-appears--and-when-it-doesnt).
 
-#### Enter the answers
+#### Read the form
 
-Fill in each question as the student tells you. On a **Course Teacher Feedback**
-form, read the teacher's name under each subject code back to the student so each
-rating goes to the right teacher.
-
-If you are interrupted, click **Save Draft** and come back to it — but finish it
-before the activity closes.
-
-#### Submit
-
-Click **Submit Feedback**, then **OK** on the confirmation prompt. The response is
-recorded against the student's ID and counts as **submitted** on the Feedback
-Dashboard like any response the student entered themselves. Click **Clear** to
-start on the next student.
+The questions load in the **Student Feedback** section, with the closing date
+beside it. If the student has submitted, the answers show read-only under a green
+*"Feedback already submitted … Submitted on: …"* banner. Otherwise the form is
+blank or shows the student's saved draft.
 
 </Steps>
 
@@ -397,9 +401,16 @@ is nothing to change on the form. The **List** table under the form shows every
 subject's teacher at once.
 
 **Submit Feedback will not go through**
-A mandatory question is still unanswered. Look for questions marked with a red
-`*` that are still blank — on a Course Teacher form, check every subject column
-— answer them, and submit again.
+The page shows *"Please answer all mandatory questions marked with \*"*. A
+mandatory question is still blank. Look for questions marked with a red `*` — on
+a Course Teacher form, check every subject column — answer them, and submit
+again.
+
+**There is no Save Draft or Submit Feedback button**
+Either the form was opened from an **admin** account — the buttons appear only in
+the student's own login — or the survey is already submitted (a green *"Feedback
+already submitted"* banner shows) or its window has closed (*"Feedback activity
+has ended. Submission is no longer allowed."*).
 
 **The answers cannot be changed**
 The survey has been submitted — the button reads **Submitted** and a green
@@ -408,7 +419,7 @@ are final; the confirmation prompt says so before submitting.
 
 **A student answered, but shows as pending on the dashboard**
 The answers were saved with **Save Draft** and never submitted. If the activity is
-still open, the student (or an admin on their behalf) can reopen the form and click
+still open, the student can reopen the form from their own account and click
 **Submit Feedback**. Once the End Date/Time passes, a draft stays unsubmitted.
 
 ## Frequently Asked Questions
@@ -434,9 +445,14 @@ response does not appear on the Feedback Dashboard or in the Feedback Report, an
 the student shows as pending.
 
 **Can an admin submit feedback on behalf of a student?**
-Yes. Search the student by registration number, check the two detail cards, pick
-the **Session** and **Feedback Type**, answer the questions, and click **Submit
-Feedback**. The response is recorded against the student's ID.
+No. An admin can search for the student and see their form, but **Save Draft** and
+**Submit Feedback** appear only when the student opens the form from their own
+account. The student has to answer it themselves.
+
+**Can a student save a draft without answering the mandatory questions?**
+Yes. **Save Draft** does not check mandatory questions. The check happens on
+**Submit Feedback**, which will not go through until every question marked `*` is
+answered.
 
 **Where does the closing date come from?**
 From the **End Date** and **End Time** of the matching Feedback Activity. It

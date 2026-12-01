@@ -9,8 +9,8 @@ title: Survey / Feedback Module Process
 The **Survey / Feedback Module Process** is the end-to-end workflow for
 collecting structured feedback from students inside SIS — from the school admin
 defining feedback types and questions, through scheduling the survey window for
-the right college and courses, to students (or admins on their behalf) submitting
-responses and a supervisor reviewing the results on the dashboard or exporting
+the right college and courses, to students submitting responses from their own
+accounts and a supervisor reviewing the results on the dashboard or exporting
 the consolidated dataset.
 
 This guide is the map for the whole process. It shows how the pages connect, who
@@ -39,7 +39,7 @@ every field, button and error in detail.
 | 2 — Author | Others → [**Feedback Question Master**](/docs/academics/feedback/feedback-question-master) | School Admin | Writes the individual questions and their answer format |
 | 3 — Wire | Others → [**FeedBack Question Mapping**](/docs/academics/feedback/feedback-question-mapping) | School Admin | Attaches saved questions to a Feedback Type + Semester combination |
 | 4 — Schedule | Others → [**Feedback Activity**](/docs/academics/feedback/feedback-activity) | School Admin | Sets when the survey is live and for which college, courses and semesters |
-| 5 — Collect | Others → [**FeedBack Form**](/docs/academics/feedback/feedback-form) | Student / Admin | Where responses are actually submitted |
+| 5 — Collect | Others → [**FeedBack Form**](/docs/academics/feedback/feedback-form) | Student (Admin looks up) | Where students submit their responses; admins can look up a student's form |
 | 6 — Review | Others → [**Feedback Dashboard**](/docs/academics/feedback/feedback-dashboard) · Sectioning → [**Subject Registration Report**](/docs/academics/feedback/feedback-report) | Supervisor / Admin | Monitors completion and exports the response data |
 
 <Callout type="info">
@@ -246,11 +246,11 @@ change it — for example to stop it.
 
 Full guide: [Feedback Activity](/docs/academics/feedback/feedback-activity).
 
-#### Student or admin submits responses
+#### Student submits responses
 
 **FeedBack Form** is the live collection page. A student opens it from **Others**
-in their own SIS account; an admin opens the same page to submit on a student's
-behalf.
+in their own SIS account to answer; an admin opens the same page to look up a
+student's form.
 
 **Student view.** The student's details are already loaded in two cards — Student
 ID, Student Name, Campus and College on the left; Course, Session and Semester on
@@ -260,11 +260,12 @@ a Type drops out once its activity's window has passed. **Feedback Mode** fills 
 read-only from the chosen Type and decides the layout, and **Completion Status**
 shows how much of the form is answered.
 
-**Admin view.** An admin submitting on behalf of a student gets a **Search Student
-by Reg No** row at the top of the page. Enter the student's registration number
-(format `##-####-######`) and click **Search**; **Clear** resets the page. Check the
-detail cards against the student who made the request, then pick the **Session**
-and **Feedback Type** and complete the form as the student would.
+**Admin view.** An admin gets a **Search Student by Reg No** row at the top of
+the page. Enter the student's registration number (format `##-####-######`) and
+click **Search**; **Clear** resets the page. After picking the **Session** and
+**Feedback Type**, the admin sees the student's form — blank, in draft, or
+read-only once submitted. The admin view has no **Save Draft** or **Submit
+Feedback** button: only the student can answer, from their own account.
 
 A line beside the **Student Feedback** heading shows when the survey closes — for
 example *"Student Feedback Form is now open - closes 29-Oct-2026 12:00 AM"* — taken
@@ -283,16 +284,17 @@ The layout depends on the Feedback Mode:
   their options as horizontal radio buttons; Descriptive questions show a text
   input.
 
-Two buttons sit below the last question. **Save Draft** stores the answers entered
-so far without submitting, so the form can be picked up and finished later.
-**Submit Feedback** asks for confirmation — answers cannot be changed afterwards —
-then records the response. A submitted survey reopens read-only, with a banner
+Two buttons sit below the last question in the student's view. **Save Draft**
+stores the answers entered so far without submitting — it does not check mandatory
+questions — so the form can be picked up and finished later. **Submit Feedback**
+first checks every mandatory question (*"Please answer all mandatory questions
+marked with \*"*), then asks for confirmation — answers cannot be changed
+afterwards — and records the response. A submitted survey reopens read-only, with a banner
 saying when it was submitted.
 
 <Callout type="info">
   A long survey does not have to be completed in one sitting. **Save Draft** is the
-  right button when a student runs out of time or an admin is interrupted
-  mid-entry — the draft holds the answers and the Completion Status bar picks up
+  right button when a student runs out of time mid-entry — the draft holds the answers and the Completion Status bar picks up
   where it left off. Only **Submit Feedback** records the response for reporting,
   so a survey left in draft when the activity window closes counts as unsubmitted.
 </Callout>
@@ -325,8 +327,8 @@ The **Student Feedback Status** table on the same tab is where that follow-up
 happens. Use **Send Reminder** on a row to chase one pending student, or tick
 several rows (or all of them) and click **Send Reminder to Selected**. Each send
 asks which channel to use — SIS, email, or both — and the **Last Reminder Sent**
-column records when a student was last chased, so nobody is reminded twice in one
-day. A blank value means the student has never been reminded.
+column records the date a student was last chased. The SIS does not stop a second
+reminder on the same day, so check it first to avoid chasing anyone twice. A blank value means the student has never been reminded.
 
 The middle tab presents the answers themselves, laid out by Feedback Mode:
 
@@ -342,8 +344,9 @@ The middle tab presents the answers themselves, laid out by Feedback Mode:
 - **General / Course Exit** — one layout serves both Modes, switched by the
   Feedback Type filter. It shows the same participation tiles, submissions over
   time across the activity window, and one card per question. **Breakdown by**
-  (College, Course or Year Level) adds a completion table split by that group, and
-  **Sort groups** orders it — for example **Weakest First** to find the groups to
+  (College, Course or Year Level) adds a completion table split by that group and
+  splits every question card into one row per group, and **Sort groups** orders
+  them — for example **Weakest First** to find the groups to
   chase. This tab has no overall score.
 
 The **Excel Report** tab holds two downloadable reports: **Student Wise**, every
@@ -469,10 +472,9 @@ Feedback** records the response — a survey still sitting in draft when the act
 window closes counts as unsubmitted and will not appear in the reports.
 
 **Can an admin submit feedback on behalf of a student?**
-Yes. On FeedBack Form, search for the student by registration number, confirm the
-student details card matches the right student, pick the Session and Feedback
-Type, complete the questions, and click **Submit Feedback**. The response is
-recorded against the student's ID.
+No. An admin can search for the student on FeedBack Form and see their form, but
+**Save Draft** and **Submit Feedback** appear only in the student's own login. The
+student has to answer it themselves.
 
 **Can I assign one activity to multiple colleges?**
 Yes. **College** on Feedback Activity is a multi-select. Pick every college that

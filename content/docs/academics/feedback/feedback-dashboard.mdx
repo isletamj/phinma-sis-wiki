@@ -166,7 +166,8 @@ Every reminder, single or bulk, opens the **Send reminder** modal:
 | **Email Notification** | Sends the reminder to the student's registered email address. |
 | **Cancel** / **Send** | Close without sending, or send. |
 
-Tick either channel or both. The choice is made each time you send; it does not
+Both channels are ticked each time the modal opens — untick the one you do not
+want. The choice is made each time you send; it does not
 follow the **SIS Notification** / **Email Notification** settings on the Feedback
 Activity, which govern only the automatic "form is open" notice on the
 activity's Start Date.
@@ -183,7 +184,8 @@ Status**. **Search** narrows the list.
 #### Check Last Reminder Sent
 
 If **LAST REMINDER SENT** already shows today's date, the student has been
-chased today — leave them for another day.
+chased today — leave them for another day. The SIS does not stop a second
+reminder on the same day, so this check is yours to make.
 
 #### Click Send Reminder
 
@@ -192,7 +194,7 @@ with *1 selected student* under **Recipients**.
 
 #### Choose the channel and send
 
-Tick **SIS Notification**, **Email Notification**, or both, and click **Send**.
+Both channels start ticked. Untick the one you do not want, then click **Send**.
 A confirmation reports how many students the reminder was saved for and how many
 emails were sent — for example *Reminder saved for 1 student(s) - 1 email(s)
 sent*. Click **OK**. **LAST REMINDER SENT** now shows today's date.
@@ -221,7 +223,7 @@ The **Send reminder** modal opens with the number of selected students under
 
 #### Choose the channel and send to the selection
 
-Tick **SIS Notification**, **Email Notification**, or both, and click **Send**.
+Both channels start ticked. Untick the one you do not want, then click **Send**.
 The channel applies to every selected student. Confirm the message with **OK**;
 **LAST REMINDER SENT** updates on each of their rows.
 
@@ -468,9 +470,11 @@ hover explanations.
 
 ### Breakdown by and Sort groups
 
-Choosing **College**, **Course** or **Year Level** in **Breakdown by** adds a
-**Completion by College** (or **by Course**, or **by Year Level**) table below the
-tiles. The header shows how many groups it holds, for example *6 courses*.
+Choosing **College**, **Course** or **Year Level** in **Breakdown by** does two
+things: it adds a **Completion by College** (or **by Course**, or **by Year
+Level**) table below the tiles, and it splits every question card into one row per
+group — see [Question cards under a breakdown](#question-cards-under-a-breakdown).
+The table header shows how many groups it holds, for example *6 courses*.
 
 | Column | Notes |
 | --- | --- |
@@ -480,13 +484,14 @@ tiles. The header shows how many groups it holds, for example *6 courses*.
 | **PENDING** | Eligible − Submitted. |
 | **COMPLETION** | A progress bar and the group's completion percentage. |
 
-**Sort groups** reorders the group rows; **All students** always stays at the
-top.
+**Sort groups** reorders the group rows, in this table and in every question
+card; **All students** always stays at the top. It is greyed out while **Breakdown
+by** is **None**, and left at **Please Select** it sorts weakest first.
 
 | Sort groups | Order |
 | --- | --- |
-| **Weakest First** | Lowest completion first — the groups to chase. |
-| **Strongest First** | Highest completion first. |
+| **Weakest First** | Lowest first — lowest completion in the table, lowest top box (or Yes %) in a question card. The groups to chase. |
+| **Strongest First** | Highest first. |
 | **Most Respondents** | Most submissions first. |
 | **Name A–Z** | Alphabetical by group name. |
 
@@ -506,11 +511,35 @@ Each question gets its own card, headed with its **Q number** and text:
 
 | Question's answers | What the card shows |
 | --- | --- |
-| **Options** (objective) | The number of respondents, a **TOP BOX** figure — the share choosing the highest-valued option — and a 100% stacked bar with one chip per option giving its count and share. A two-option question (*Yes / No*) shows as a two-segment bar. |
+| **Options** (objective) | The number of respondents, a **TOP BOX** figure — the share choosing the highest-valued option — and a 100% stacked bar with one chip per option giving its count and share. A two-option question (*Yes / No*) shows as a two-segment bar. If any option has no **Value** on Feedback Question Master, the options are treated as unordered: the bar keeps the configured order and there is no **TOP BOX**. |
 | **Descriptive** (free text) | No chart. The number of responses, a scrollable list of the answers, a **Search responses** box, and an **Export** button that downloads the answers to Excel. |
 
 The **TOP BOX** on each card is read on its own. It is not rolled up with other
 questions into any overall figure on this tab.
+
+### Question cards under a breakdown
+
+With **Breakdown by** set, each objective card shows an **All respondents** row
+followed by one row per college, course or year level:
+
+| Part of a row | What it shows |
+| --- | --- |
+| Group name | The college, course or year level. Groups with **fewer than 10 respondents** carry a **low n** tag and are always listed last — one answer moves their percentage a lot, so they are not ranked against the rest. |
+| **n** | Respondents in that group. |
+| Bar | The group's answers as a 100% stacked bar. |
+| **Top box** (or **Yes**) | The group's share for the ranking figure, with **± pts** beneath — the group's percentage minus the **All respondents** percentage, in percentage points. Hover for the working. |
+
+The ranking figure is the **Top box** when every option has a **Value**, or
+**Yes** % for a two-option question whose options have no Values but one is
+labelled *Yes*. A question with neither has no ranking figure; **Weakest First**
+and **Strongest First** then fall back to most respondents first.
+
+A **Course** breakdown shows the first **10** courses on each card, with a **Show
+all** link for the rest. **College** and **Year Level** are never cut short.
+
+**Descriptive** cards gain a filter listing each group and its number of
+responses, so the answers can be read one college, course or year level at a
+time. **Search responses** works within the filter.
 
 ## Excel Report Tab
 
@@ -624,8 +653,9 @@ only control the automatic notice on the Start Date.
 The student has never been reminded.
 
 **How often should I remind a student?**
-Not more than once a day. Check **LAST REMINDER SENT** before sending — that is
-what the column is for.
+Not more than once a day. The SIS will send a second reminder on the same day if
+you ask it to — it does not block repeats — so check **LAST REMINDER SENT**
+(which records the date only) before sending.
 
 **What is the difference between Teacher View and College Summary?**
 They are the same report, grouped differently. **Teacher View** shows one
