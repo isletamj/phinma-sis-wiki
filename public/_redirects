@@ -1,0 +1,96 @@
+# Cloudflare Pages redirects. Next copies public/ into out/ at build time, and
+# Pages reads this file from there — `npm run dev` and `npx serve out` both
+# ignore it, so test with `npx wrangler pages dev out`.
+#
+# 2026-12: Configuration and Academics pages moved into topic subfolders. These
+# keep old bookmarks and shared links working. Links inside the wiki point at the
+# new paths directly; these lines are only for links saved outside it.
+#
+# Each page needs two lines. Rules match the path exactly, so `/old/` does not
+# match `/old` — and before the move Pages answered `/old/` with a 308 to `/old`,
+# so links saved with a trailing slash worked and must keep working.
+# Format: <old path> <new path> <status>
+
+/docs/configuration/add-student /docs/configuration/students/add-student 301
+/docs/configuration/add-student/ /docs/configuration/students/add-student 301
+
+/docs/configuration/terms-and-conditions-configuration /docs/configuration/students/terms-and-conditions-configuration 301
+/docs/configuration/terms-and-conditions-configuration/ /docs/configuration/students/terms-and-conditions-configuration 301
+
+/docs/configuration/employee-masters /docs/configuration/employees/employee-masters 301
+/docs/configuration/employee-masters/ /docs/configuration/employees/employee-masters 301
+
+/docs/configuration/add-employee /docs/configuration/employees/add-employee 301
+/docs/configuration/add-employee/ /docs/configuration/employees/add-employee 301
+
+/docs/configuration/user-creation /docs/configuration/user-management/user-creation 301
+/docs/configuration/user-creation/ /docs/configuration/user-management/user-creation 301
+
+/docs/configuration/bulk-employee-user-creation /docs/configuration/user-management/bulk-employee-user-creation 301
+/docs/configuration/bulk-employee-user-creation/ /docs/configuration/user-management/bulk-employee-user-creation 301
+
+/docs/configuration/change-password /docs/configuration/user-management/change-password 301
+/docs/configuration/change-password/ /docs/configuration/user-management/change-password 301
+
+/docs/configuration/role-based-access /docs/configuration/user-management/role-based-access 301
+/docs/configuration/role-based-access/ /docs/configuration/user-management/role-based-access 301
+
+/docs/configuration/ai-agent-access-configuration /docs/configuration/user-management/ai-agent-access-configuration 301
+/docs/configuration/ai-agent-access-configuration/ /docs/configuration/user-management/ai-agent-access-configuration 301
+
+/docs/configuration/user-log-details /docs/configuration/user-activity/user-log-details 301
+/docs/configuration/user-log-details/ /docs/configuration/user-activity/user-log-details 301
+
+/docs/configuration/user-journey /docs/configuration/user-activity/user-journey 301
+/docs/configuration/user-journey/ /docs/configuration/user-activity/user-journey 301
+
+/docs/configuration/admin-multiple-login /docs/configuration/user-activity/admin-multiple-login 301
+/docs/configuration/admin-multiple-login/ /docs/configuration/user-activity/admin-multiple-login 301
+
+/docs/academics/academic-session /docs/academics/academic-calendar/academic-session 301
+/docs/academics/academic-session/ /docs/academics/academic-calendar/academic-session 301
+
+/docs/academics/intake-creation /docs/academics/academic-calendar/intake-creation 301
+/docs/academics/intake-creation/ /docs/academics/academic-calendar/intake-creation 301
+
+/docs/academics/holiday-event-entry /docs/academics/academic-calendar/holiday-event-entry 301
+/docs/academics/holiday-event-entry/ /docs/academics/academic-calendar/holiday-event-entry 301
+
+/docs/academics/time-slot-configurations /docs/academics/rooms-and-time-slots/time-slot-configurations 301
+/docs/academics/time-slot-configurations/ /docs/academics/rooms-and-time-slots/time-slot-configurations 301
+
+/docs/academics/room-configurations /docs/academics/rooms-and-time-slots/room-configurations 301
+/docs/academics/room-configurations/ /docs/academics/rooms-and-time-slots/room-configurations 301
+
+/docs/academics/sectioning /docs/academics/sections/sectioning 301
+/docs/academics/sectioning/ /docs/academics/sections/sectioning 301
+
+/docs/academics/section-offering /docs/academics/sections/section-offering 301
+/docs/academics/section-offering/ /docs/academics/sections/section-offering 301
+
+/docs/academics/copy-section-offer /docs/academics/sections/copy-section-offer 301
+/docs/academics/copy-section-offer/ /docs/academics/sections/copy-section-offer 301
+
+/docs/academics/subject-wise-capacity-change /docs/academics/sections/subject-wise-capacity-change 301
+/docs/academics/subject-wise-capacity-change/ /docs/academics/sections/subject-wise-capacity-change 301
+
+/docs/academics/attendance-configuration /docs/academics/class-schedules/attendance-configuration 301
+/docs/academics/attendance-configuration/ /docs/academics/class-schedules/attendance-configuration 301
+
+/docs/academics/block-section-teacher /docs/academics/class-schedules/block-section-teacher 301
+/docs/academics/block-section-teacher/ /docs/academics/class-schedules/block-section-teacher 301
+
+/docs/academics/create-class-schedule /docs/academics/class-schedules/create-class-schedule 301
+/docs/academics/create-class-schedule/ /docs/academics/class-schedules/create-class-schedule 301
+
+/docs/academics/conflict-management /docs/academics/class-schedules/conflict-management 301
+/docs/academics/conflict-management/ /docs/academics/class-schedules/conflict-management 301
+
+/docs/academics/auto-advising-configuration /docs/academics/enlistment-rules/auto-advising-configuration 301
+/docs/academics/auto-advising-configuration/ /docs/academics/enlistment-rules/auto-advising-configuration 301
+
+/docs/academics/retention-policy /docs/academics/enlistment-rules/retention-policy 301
+/docs/academics/retention-policy/ /docs/academics/enlistment-rules/retention-policy 301
+
+/docs/academics/swu-retention-policy /docs/academics/enlistment-rules/swu-retention-policy 301
+/docs/academics/swu-retention-policy/ /docs/academics/enlistment-rules/swu-retention-policy 301
